@@ -1,5 +1,5 @@
 // 파이썬 실행기(Web Worker): 화면과 분리된 곳에서 사용자의 코드를 실행합니다.
-// 화면 → {id, code, stdin, calls}   실행기 → {ready} / {progress} / {id, ...결과}
+// 화면 → {id, code, stdin, calls, walk(한 줄씩 기록할지)}   실행기 → {ready} / {progress} / {id, ...결과}
 importScripts('py/pyodide.js');
 
 // 1) 내려받은 양을 세어 화면에 진행률로 알려 줍니다.
@@ -63,7 +63,7 @@ function bundle(files) {
 
 // 3) 코드를 실행하고 출력, 에러, 채점용 값을 모으는 파이썬 함수입니다.
 const HARNESS = `
-import sys, json
+import sys, json, re, types
 
 class _TooLong(BaseException):
     pass
@@ -84,7 +84,75 @@ class _Out:
     def isatty(self):
         return False
 
-def _run(src, stdin, calls):
+class _Enough(BaseException):
+    pass
+
+def _peek(v, deep=0):
+    try:
+        kind = {list: "리스트", tuple: "튜플", dict: "딕셔너리", set: "집합", str: "글자"}.get(type(v))
+        if kind and len(v) > 40:
+            return f"{kind} (값 {len(v)}개)"
+        mine = type(v).__module__ == "__main__" and " at 0x" in repr(v)
+        if mine and deep < 2:
+            return type(v).__name__ + "(" + ", ".join(k + "=" + _peek(x, deep + 1) for k, x in vars(v).items()) + ")"
+        r = re.sub(r"<(?:__main__[.])?([^ <>]+)(?: [^<>]*(?:<[^<>]*>)?[^<>]*)? at 0x[0-9a-f]+>", r"<\\1>", repr(v))
+    except BaseException:
+        r = "<" + type(v).__name__ + ">"
+    return r if len(r) <= 160 else r[:160] + "…"
+
+# 한 줄을 실행할 때마다 변수와 출력을 적어 둡니다. 300걸음까지만 봅니다.
+def _tracer(out, steps):
+    now, bad = [0], [False]
+    hide = (types.ModuleType, types.FunctionType, types.BuiltinFunctionType, type)
+
+    def ours(f):
+        c = f.f_code
+        return c.co_filename == "main.py" and (c.co_name == "<module>" or c.co_flags & 1 and c.co_name[0] != "<")
+
+    def up(f):
+        while f and not ours(f):
+            f = f.f_back
+        return f
+
+    def rows(f):
+        return [[k, _peek(v)] for k, v in list(f.f_locals.items())
+                if k[:2] != "__" and k != "input" and not isinstance(v, hide) and not hasattr(v, "cache_info")]
+
+    def done(f, note=""):
+        if not now[0]:
+            return
+        stack, line, now[0] = [], now[0], 0
+        while f:
+            stack.append([f.f_code.co_name, rows(f)])
+            f = up(f.f_back)
+        steps.append([line, stack[::-1], sum(map(len, out.show)), note])
+        if len(steps) >= 300:
+            raise _Enough()
+
+    def trace(f, event, arg):
+        if not ours(f):
+            return None
+        if event == "call":
+            bad[0] = False
+            if f.f_code.co_name != "<module>":
+                done(f, "call")
+        elif event == "line":
+            bad[0] = False
+            done(f)
+            now[0] = f.f_lineno
+        elif event == "return":
+            if not bad[0]:
+                top = f.f_code.co_name == "<module>"
+                done(f, "" if top else "end" if arg is None else ["r", _peek(arg)])
+                back = up(f.f_back)
+                now[0] = back.f_lineno if back else 0
+        elif event == "exception" and not issubclass(arg[0], (StopIteration, GeneratorExit, _Enough)):
+            done(f, ["e", arg[0].__name__])
+            bad[0] = True
+        return trace
+    return trace
+
+def _run(src, stdin, calls, walk=False):
     out, lines = _Out(), stdin.split("\\n") if stdin else []
     res = {"values": [], "err": None}
 
@@ -100,9 +168,18 @@ def _run(src, stdin, calls):
     old = sys.stdout, sys.stderr
     sys.stdout = sys.stderr = out
     try:
-        exec(compile(src, "main.py", "exec"), g)
+        prog = compile(src, "main.py", "exec")
+        if walk:
+            res["steps"] = []
+            sys.settrace(_tracer(out, res["steps"]))
+        try:
+            exec(prog, g)
+        finally:
+            sys.settrace(None)
         for c in json.loads(calls):
             res["values"].append(repr(eval(c, g)))
+    except _Enough:
+        res["more"] = True
     except _TooLong:
         res["err"] = {"type": "TooLong", "msg": "", "line": 0}
     except SystemExit:
@@ -139,5 +216,5 @@ const boot = (async () => {
 
 self.onmessage = async ({data: d}) => {
   await boot;
-  if (run) postMessage({id: d.id, ...JSON.parse(run(d.code, d.stdin || '', JSON.stringify(d.calls || [])))});
+  if (run) postMessage({id: d.id, ...JSON.parse(run(d.code, d.stdin || '', JSON.stringify(d.calls || []), !!d.walk))});
 };
