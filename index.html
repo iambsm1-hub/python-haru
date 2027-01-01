@@ -49,6 +49,9 @@ pre,.code{font:500 .95rem/1.75 var(--mono)}
 .prb{padding:14px 0 18px;border-bottom:1px solid var(--line)}.even{grid-template-columns:1fr 1fr!important;margin-top:0}
 .wk{margin:26px 0 4px}.look{background:var(--bg)}
 #knew{padding:10px 16px}#knew small{display:block;font-weight:500;font-size:.82rem}
+/* 새로워진 점 */
+.nbox{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--tint);color:var(--blue);padding:14px 16px;margin-bottom:22px;border-radius:16px}.nbox svg{flex:none;width:24px;height:24px}.nbox span{flex:1;min-width:0}.nbox b,.nbox small{display:block}.nbox small{color:var(--ink);font-weight:500;font-size:.9rem;line-height:1.5}
+.nw{padding:26px 0;border-bottom:1px solid var(--line)}.nw h2{margin:0}.nw h2 em{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:8px;background:var(--hit);color:#1c0802;font:650 .8rem/1.6 inherit;font-style:normal;font-size:.8rem;vertical-align:3px}.nw .kind{margin:2px 0 0}.nw h3{font-size:1.05rem;margin-top:18px}.nw .wb{margin-top:10px}
 /* 개념 그림 */
 .fig{background:var(--card);border-radius:16px;padding:16px 12px;margin:0 0 14px;text-align:center}.les .fig p{margin:10px 0 0;font-size:.9rem;color:var(--mut)}
 .fr{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px 6px}.fr+.fr{margin-top:14px}
@@ -168,6 +171,7 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 <script src="gen.js"></script>
 <script src="walk.js"></script>
 <script src="fig.js"></script>
+<script src="news.js"></script>
 <script src="code-gen.js"></script>
 <script src="game.js"></script>
 <script src="easy.js"></script>
@@ -176,7 +180,7 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 const KIND={read:['실행 결과 맞히기','이 코드를 실행하면 무엇이 나올까요?'],bug:['버그 찾기','잘못된 줄을 찾아 누르세요.'],fill:['빈칸 채우기','결과가 아래처럼 나오려면 빈칸에 무엇이 들어가야 할까요?'],order:['코드 블록 맞추기','결과가 아래처럼 나오도록 블록을 순서대로 누르세요.']};
 
 // ───────── 상태와 저장 ─────────
-const VER=12;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
+const VER=13;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
 const APP=window.HaruApp;   // 안드로이드 앱 안에서만 있습니다
 const upState=()=>{try{return JSON.parse(APP.update('status'))}catch{return{}}};
 const upText=()=>{const u=upState();return u.last?'마지막 확인: '+new Date(u.last).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'앱을 열 때 자동으로 확인합니다.'};
@@ -430,15 +434,21 @@ function road(si){const t=STAGE[si],now=cur(),X=i=>i%2?84:16,N=t.z-t.a+1,H=100,n
 const row=c=>{const a=stars(c);return `<button class="ch" id="ch${c}" data-ch="${c}" aria-label="${c+1}장 ${CH[c].n}"><u class="${cleared(c)?'full':''}">${cleared(c)?ic('done'):c+1}</u><span><b>${CH[c].n}</b><small>${STAGE[stOf(c)].n} · 퀴즈 ${qn(c)}/${qs(c).length} · ${prs(c).length?`실습 ${pn(c)}/${prs(c).length}`:`코딩 ${mn(c)}/${ms(c).length}`}</small></span>${star3(c)}</button>`};
 const CATD={문법:'파이썬의 말과 규칙',데이터:'값을 담고 꺼내고 다듬기',설계:'튼튼하고 읽기 쉬운 코드','문제 해결':'생각하는 방법과 알고리즘','실무 도구':'PC에서 쓰는 VS Code와 라이브러리'};
 const bycat=()=>Object.keys(CATD).map(k=>{const L=CH.map((_,c)=>c).filter(c=>CAT[c]===k),n=L.filter(cleared).length;return `<h2 class="cath">${ic(k)}<span>${k}<small>${CATD[k]}</small></span><em>${n} / ${L.length}</em></h2>${L.map(row).join('')}`}).join('');
+// 새로워진 점(news.js): 어디까지 봤는지는 이 기기에만 적습니다
+let seenV=4;try{seenV=+localStorage.getItem('py5-news')||4}catch{}
+const fresher=()=>NEWS.filter(x=>x.n>seenV);
+const newsBox=()=>fresher().length&&(P.days.length||xp())?`<button class="nbox" id="news">${ic('star')}<span><b>새로워진 점</b><small>${esc(fresher().slice(0,3).map(x=>x.t).join(', '))}</small></span>${ic('go')}</button>`:'';
+function news(){return `<main class="sec" style="padding-top:0"><div class="bar"><button id="quit" aria-label="첫 화면으로">${ic('back')}</button></div><h1 tabindex="-1">새로워진 점</h1><p style="margin-top:8px">지금은 학습 내용 ${VER}판입니다. 최근에 바뀐 것부터 보여줍니다.</p>
+ ${NEWS.map(x=>`<section class="nw"><h2>${esc(x.t)}${x.n>V.was?'<em>새로움</em>':''}</h2><p class="kind">${x.n}판, ${x.d}</p>${x.l.map(([h,t,go,b])=>`<h3>${esc(h)}</h3><p>${esc(t)}</p>${go!==undefined?`<button class="wb" ${typeof go==='number'?`data-ch="${go}"`:`data-go="${go}"`}>${ic('go')}${esc(b)}</button>`:''}`).join('')}</section>`).join('')}</main>`}
 function home(){const w=wrong().length,ex=Object.keys(P.s).length>=10,now=cur(),x=xp(),l=lev(x),si=V.stage??(now<0?STAGE.length-1:stOf(now)),t=STAGE[si],all=P.g.d.includes(day());
  return `<div class="view"><header class="top"><div class="in"><div class="row"><h1 tabindex="-1">파이썬 하루 5문제</h1><span>${streak()}일 연속</span></div>
  <div class="lvl"><b class="ln">${l}</b><div><p><b>${rank(l)}</b><span>다음 레벨까지 ${need(l+1)-x}</span></p><div class="xp" role="img" aria-label="레벨 ${l}, 경험치 ${x}"><i style="width:${(x-need(l))/(need(l+1)-need(l))*100}%"></i></div></div></div>
  <button class="go" id="today">${nq()||w?'오늘의 5문제 풀기':'첫 수업 시작하기'}<small>${now<0?'배운 내용 섞어 풀기':`${STAGE[stOf(now)].n} ${now+1}장 ${CH[now].n}`}</small></button></div></header>
- <main class="sec">${upBox()}<section class="quest"><h2>오늘의 도전<em>${all?'완료':'모두 하면 경험치 +50'}</em></h2><ul>${TODAY.map(([k,n,d])=>{const v=Math.min(n,did(k));return `<li class="${v>=n?'on':''}"><u>${v>=n?ic('done'):v+'/'+n}</u>${d}</li>`}).join('')}</ul></section>
+ <main class="sec">${upBox()}${newsBox()}<section class="quest"><h2>오늘의 도전<em>${all?'완료':'모두 하면 경험치 +50'}</em></h2><ul>${TODAY.map(([k,n,d])=>{const v=Math.min(n,did(k));return `<li class="${v>=n?'on':''}"><u>${v>=n?ic('done'):v+'/'+n}</u>${d}</li>`}).join('')}</ul></section>
  <div class="size two2" role="group" aria-label="보기 방식"><button id="vroad" aria-pressed="${!V.cat}">단계별 길</button><button id="vcat" aria-pressed="${!!V.cat}">분야별</button></div>
  ${V.cat?bycat():chips(si,'stage')+`<p class="sdesc"><b>${si+1}단계 ${t.n}</b> ${t.d}</p>`+road(si)}
  <div class="tiles"><button class="tile" id="review" ${w?'':'disabled'}>${ic('again')}<b>복습</b><small>${w?`틀린 문제 ${w}개`:'틀린 문제 없음'}</small></button><button class="tile" id="exam" ${ex?'':'disabled'}>${ic('test')}<b>실력 점검</b><small>${ex?'매번 새로운 10문제':'10문제 풀면 열림'}</small></button></div>
- <div class="foot"><b>글자 크기</b>${sizes()}<p>학습 기록은 ${where}</p>${V.ask?'<p>퀴즈 기록을 모두 지울까요? 퀴즈로 얻은 경험치와 별도 사라집니다. 연속 학습일은 남습니다.</p><button id="wipe">지우기</button> &nbsp; <button id="keep">취소</button>':'<button id="ask">퀴즈 처음부터 다시 풀기</button>'}<p>학습 내용 ${VER}판</p>${APP?`<button id="upcheck">새 내용 확인하기</button> <span id="upmsg" role="status">${upText()}</span>`:''}</div></main></div>${tabs('home')}`}
+ <div class="foot"><b>글자 크기</b>${sizes()}<p>학습 기록은 ${where}</p>${V.ask?'<p>퀴즈 기록을 모두 지울까요? 퀴즈로 얻은 경험치와 별도 사라집니다. 연속 학습일은 남습니다.</p><button id="wipe">지우기</button> &nbsp; <button id="keep">취소</button>':'<button id="ask">퀴즈 처음부터 다시 풀기</button>'}<p>학습 내용 ${VER}판</p><button id="news2">새로워진 점 보기</button>${APP?' &nbsp; ':''}${APP?`<button id="upcheck">새 내용 확인하기</button> <span id="upmsg" role="status">${upText()}</span>`:''}</div></main></div>${tabs('home')}`}
 // 단원 하나의 세 걸음: 개념, 퀴즈, 코딩. 마칠 때마다 별이 하나씩 생깁니다
 function step(){const c=V.c,a=stars(c),L=ms(c),line=(on,n,t,d,id)=>`<button class="ch" id="${id}"><u class="${on?'full':''}">${on?ic('done'):n}</u><span><b>${t}</b><small>${d}</small></span><svg viewBox="0 0 24 24" class="one ${on?'on':''}">${IC.star}</svg></button>`;
  return `<main class="sec" style="padding-top:0"><div class="bar"><button id="quit" aria-label="길로 돌아가기">${ic('back')}</button></div><p class="tag">${STAGE[stOf(c)].n} · ${CAT[c]}</p><h1 tabindex="-1">${c+1}장 ${CH[c].n}</h1><p>${esc(CH[c].d)}</p>
@@ -521,11 +531,11 @@ function result(){const n=V.ids.length,w=wrong().length,t=V.t,ok=t!==undefined&&
  ${weak()}<button class="go" id="homeb">${V.st!==undefined?CH[V.st].n+' 단원으로':'길로 돌아가기'}</button>${w?'<button class="sub" id="review">틀린 문제 바로 복습하기</button>':''}${nm&&V.st===undefined?`<button class="sub" data-m="${nm.id}">직접 코딩하기: ${esc(nm.n)}</button>`:''}</main>`}
 function copyText(t,b){const ok=()=>b.textContent='복사했습니다',old=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';document.body.append(a);a.select();let y=false;try{y=document.execCommand('copy')}catch{}a.remove();y?ok():b.textContent='복사하지 못했습니다'};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old()}
 function draw(top){const f=document.activeElement?.id;halt?.();halt=null;
- $.innerHTML={home,les:lesson,quiz,result,code,mis,lab:labv,ref:refv,step,game:gamev,play,walk:walkv}[V.v]();sync();{const w=document.getElementById('wcode'),l=w?.querySelector('.on');if(l)w.scrollTop=l.offsetTop-w.clientHeight/2+20}status();if(V.v==='play'&&!V.over)launch();auto();
+ $.innerHTML={home,les:lesson,quiz,result,code,mis,lab:labv,ref:refv,step,game:gamev,play,walk:walkv,news}[V.v]();sync();{const w=document.getElementById('wcode'),l=w?.querySelector('.on');if(l)w.scrollTop=l.offsetTop-w.clientHeight/2+20}status();if(V.v==='play'&&!V.over)launch();auto();
  if(top){scrollTo(0,0);$.querySelector('h1,h2')?.focus({preventScroll:true})}else if(f)document.getElementById(f)?.focus({preventScroll:true})}
 
 $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,id=b.id;
- if(d.key)return key(d.key);if(d.walk)return walk(d.walk);
+ if(d.key)return key(d.key);if(d.walk)return walk(d.walk);if(d.go){if(d.go==='lab')return lab();V={v:d.go};return draw(1)}
  if(d.size){document.documentElement.dataset.size=d.size;try{localStorage.setItem('py5-size',d.size)}catch{}return draw()}
  if(d.m){leave();return open(d.m)}
  if(d.k){leave();return open(newK(d.k[0]==='s'?CH.map((_,c)=>c).slice(STAGE[+d.k[1]].a,STAGE[+d.k[1]].z):[+d.k]))}
@@ -552,6 +562,7 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
   geasy(){hard=false;try{localStorage.setItem('py5-hard','0')}catch{}draw()},ghard(){hard=true;try{localStorage.setItem('py5-hard','1')}catch{}draw()},
   vroad(){V={v:'home'};draw()},vcat(){V={v:'home',cat:1};draw()},
   next(){if(++V.i<V.ids.length)setup();else{V.v='result';if(V.t!==undefined)gain(()=>{P.g.t[V.t]=Math.max(P.g.t[V.t]||0,V.ok)});save()}draw(1)},
+  news(){V={v:'news',was:seenV};seenV=VER;try{localStorage.setItem('py5-news',VER)}catch{}draw(1)},news2(){V={v:'news',was:seenV};seenV=VER;try{localStorage.setItem('py5-news',VER)}catch{}draw(1)},
   wnext(){wgo(V.i+1)},wprev(){wgo(V.i-1)},wend(){document.getElementById('quit').click()},
   quit(){if(V.v==='walk'){const y=V.y;V=V.from;draw(1);return scrollTo(0,y)}V=V.from||(V.v==='play'?{v:'game'}:V.v!=='step'&&V.st!==undefined?{v:'step',c:V.st}:{v:'home',...(V.v==='step'?{stage:stOf(V.c)}:{})});draw(1)},backm(){V=V.from;draw(1)},
   tohome(){leave();V={v:'home'};draw(1)},tocode(){leave();V=V.v==='mis'?V.st!==undefined?{v:'step',c:V.st}:{v:'code',stg:mi[V.m].c<CH.length?stOf(mi[V.m].c):3}:{v:'code'};draw(1)},tolab(){if(V.v!=='lab')lab()},toref(){leave();V={v:'ref'};draw(1)},
