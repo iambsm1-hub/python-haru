@@ -1,6 +1,6 @@
 #!/bin/bash
-# 모든 시험을 한꺼번에 돌립니다(1분 안팎). 필요한 것: node + playwright, 그리고 PY에 pandas numpy matplotlib이 설치된 파이썬
-# 예: python3 -m venv /tmp/v && /tmp/v/bin/pip install pandas numpy matplotlib && PY=/tmp/v/bin/python bash test/run.sh
+# 모든 시험을 한꺼번에 돌립니다(1분 안팎). 필요한 것: node + playwright, 그리고 PY에 pandas numpy matplotlib openpyxl scikit-learn이 설치된 파이썬
+# 예: python3 -m venv /tmp/v && /tmp/v/bin/pip install pandas numpy matplotlib openpyxl scikit-learn && PY=/tmp/v/bin/python bash test/run.sh
 cd "$(dirname "$0")"; PY=${PY:-python3}; O=$(mktemp -d); bash ../android/release.sh > /dev/null
 (node dump.js 80 "$O/d.json" && "$PY" check.py "$O/d.json") > "$O/gen" 2>&1 & P="$!"
 for i in 0 1 2; do timeout 110 node content.js $i 3 > "$O/content$i" 2>&1 & P="$P $!"; done

@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>파이썬 하루 5문제</title>
-<meta name="claude:search" content="완전 초보부터 중급까지 배우는 한국어 파이썬 학습 앱. 35개 단원의 개념을 읽고 퀴즈 175문제와 매번 새로 만들어지는 문제로 익힌 뒤, 코딩 문제 81개를 직접 코드로 써서 실행하고 자동 채점을 받는다. 실습장에서 코드를 자유롭게 실행하고, 찾아보기에서 명령어를 검색한다. 푼 문제만큼 블록이 쌓이고 연속 학습일이 표시된다. Python course, quiz, code editor, online judge, playground, cheat sheet.">
+<meta name="claude:search" content="완전 초보부터 중급까지 배우는 한국어 파이썬 학습 앱. 40개 단원의 개념을 읽고 퀴즈 200문제와 매번 새로 만들어지는 문제로 익힌 뒤, 코딩 문제 81개를 직접 코드로 써서 실행하고 자동 채점을 받는다. 실습장에서 코드를 자유롭게 실행하고, 찾아보기에서 명령어를 검색한다. 푼 문제만큼 블록이 쌓이고 연속 학습일이 표시된다. Python course, quiz, code editor, online judge, playground, cheat sheet.">
 <script src="font.js"></script>
 <script>try{document.documentElement.dataset.size=localStorage.getItem('py5-size')||''}catch{}</script>
 <style>
@@ -55,7 +55,7 @@ pre,.code{font:500 .95rem/1.75 var(--mono)}
 .quest u{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--line);font-weight:700;font-size:.85rem;text-decoration:none}.quest .on{background:var(--goodbg)}.quest .on u{background:var(--good);color:var(--bg);box-shadow:none}
 .two2{grid-template-columns:1fr 1fr;margin:24px 0 12px}
 /* 단계와 길 */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;scroll-margin-top:10px}.steps.stage{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.steps button{padding:8px 2px;line-height:1.35;border-radius:14px;background:var(--card);border:2px solid transparent}.steps b,.steps small{display:block}.steps small{font-size:.8rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;scroll-margin-top:10px}.steps.stage{grid-template-columns:repeat(3,minmax(0,1fr))}.steps.clist{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.steps button{padding:8px 2px;line-height:1.35;border-radius:14px;background:var(--card);border:2px solid transparent}.steps b,.steps small{display:block}.steps small{font-size:.8rem;color:var(--mut);font-variant-numeric:tabular-nums}
 .steps [aria-pressed=true]{background:var(--tint);border-color:var(--blue);color:var(--blue)}.steps [aria-pressed=true] small{color:inherit}
 .sdesc{margin:16px 0 0;color:var(--mut)}.sdesc b{color:var(--ink);margin-right:6px}
 .road{position:relative;max-width:520px;margin:14px auto 8px;display:grid;grid-auto-rows:7.6rem}
@@ -150,6 +150,7 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 <script src="adv.js"></script>
 <script src="pro.js"></script>
 <script src="work.js"></script>
+<script src="deep.js"></script>
 <script src="gen.js"></script>
 <script src="code-gen.js"></script>
 <script src="game.js"></script>
@@ -159,7 +160,7 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 const KIND={read:['실행 결과 맞히기','이 코드를 실행하면 무엇이 나올까요?'],bug:['버그 찾기','잘못된 줄을 찾아 누르세요.'],fill:['빈칸 채우기','결과가 아래처럼 나오려면 빈칸에 무엇이 들어가야 할까요?'],order:['코드 블록 맞추기','결과가 아래처럼 나오도록 블록을 순서대로 누르세요.']};
 
 // ───────── 상태와 저장 ─────────
-const VER=9;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
+const VER=10;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
 const APP=window.HaruApp;   // 안드로이드 앱 안에서만 있습니다
 const upState=()=>{try{return JSON.parse(APP.update('status'))}catch{return{}}};
 const upText=()=>{const u=upState();return u.last?'마지막 확인: '+new Date(u.last).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'앱을 열 때 자동으로 확인합니다.'};
@@ -396,7 +397,8 @@ function check(){const q=find(V.ids[V.i]),ok=right(q),o=P.s[q.id];V.done=1;V.ok+
 const size=()=>document.documentElement.dataset.size||'m';
 const sizes=()=>`<div class="size" role="group" aria-label="글자 크기">${[['s','작게'],['m','보통'],['l','크게']].map(([k,n])=>`<button id="fs${k}" data-size="${k}" aria-pressed="${size()===k}">${n}</button>`).join('')}</div>`;
 const mark=q=>{const s=P.s[q.id];return s?.w?'miss':s?.c?'on':''};
-const chips=(on,id)=>`<div class="steps ${id}" role="group" aria-label="단계 고르기">${STAGE.slice(0,id==='clist'?4:9).map((t,i)=>{const n=CH.slice(t.a,t.z).filter((_,k)=>cleared(t.a+k)).length,all=t.z-t.a;return `<button id="${id}${i}" data-${id}="${i}" aria-pressed="${i===on}" aria-label="${i+1}단계 ${t.n}, ${all}개 중 ${n}개 완료"><b>${t.n}</b><small>${n===all?'완료':n+' / '+all}</small></button>`}).join('')}</div>`;
+const CST=STAGE.map((_,i)=>i).filter(i=>MS.some(m=>m.c>=STAGE[i].a&&m.c<STAGE[i].z));   // 코딩 문제가 있는 단계
+const chips=(on,id)=>`<div class="steps ${id}" role="group" aria-label="단계 고르기">${STAGE.map((t,i)=>{if(id==='clist'&&!CST.includes(i))return'';const n=CH.slice(t.a,t.z).filter((_,k)=>cleared(t.a+k)).length,all=t.z-t.a;return `<button id="${id}${i}" data-${id}="${i}" aria-pressed="${i===on}" aria-label="${i+1}단계 ${t.n}, ${all}개 중 ${n}개 완료"><b>${t.n}</b><small>${n===all?'완료':n+' / '+all}</small></button>`}).join('')}</div>`;
 const star3=c=>{const a=stars(c),n=a.filter(Boolean).length;return `<span class="st3" role="img" aria-label="별 3개 중 ${n}개">${a.map(x=>`<svg viewBox="0 0 24 24" class="${x?'on':''}">${IC.star}</svg>`).join('')}</span>`};
 const cat=c=>`<span class="cat">${ic(CAT[c])}${CAT[c]}</span>`;
 // 구불구불한 길. 칸은 왼쪽과 오른쪽에 번갈아 놓이고, 마친 곳까지 길이 칠해집니다
@@ -407,7 +409,7 @@ function road(si){const t=STAGE[si],now=cur(),X=i=>i%2?84:16,N=t.z-t.a+1,H=100,n
    rows.push(`<button class="node ${side} ${on?'now':ok?'ok':''}" id="ch${c}" data-ch="${c}" ${on?'aria-current="step"':''} aria-label="${c+1}장 ${CH[c].n}, ${CAT[c]}, ${on?'지금 여기, ':ok?'완료, ':''}별 3개 중 ${s}개"><span class="dot">${on?snake:''}<b>${ok&&!on?ic('done'):c+1}</b></span><span class="lab">${on?'<em>지금 여기</em>':''}<b>${CH[c].n}</b><span class="meta">${star3(c)}${cat(c)}</span></span></button>`)}
   else{const s=P.g.t[si]||0;rows.push(`<button class="node gate ${side} ${passed(si)?'ok':''}" id="test${si}" data-test="${si}" aria-label="${t.n} 단계 시험, ${passed(si)?'통과':'10문제 중 '+PASS+'개 맞히면 통과'}"><span class="dot">${ic('flag')}</span><span class="lab"><b>${t.n} 단계 시험</b><small>${passed(si)?'통과 · 최고 '+s+'점':`새 문제 10개 중 ${PASS}개면 통과${s?' · 최고 '+s+'점':''}`}</small></span></button>`)}}
  return `<section class="road" aria-label="${t.n} 학습 길"><svg class="way" viewBox="0 0 100 ${N*H}" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="${seg}"/><path class="w2" d="${doneSeg||'M0 0'}"/><path class="w3" d="${seg}"/></svg>${rows.join('')}</section>
- ${nx?`<button class="sub" data-stage="${si+1}">다음 단계 보기: ${nx.n}</button>`:''}${si<3?'':`<button class="sub" data-clist="3">종합 프로젝트 도전하기 ${ms(CH.length).filter(m=>P.k[m.id]?.c).length} / ${ms(CH.length).length}</button>`}`}
+ ${nx?`<button class="sub" data-stage="${si+1}">다음 단계 보기: ${nx.n}</button>`:''}${si!==3&&nx?'':`<button class="sub" data-clist="3">종합 프로젝트 도전하기 ${ms(CH.length).filter(m=>P.k[m.id]?.c).length} / ${ms(CH.length).length}</button>`}`}
 const row=c=>{const a=stars(c);return `<button class="ch" id="ch${c}" data-ch="${c}" aria-label="${c+1}장 ${CH[c].n}"><u class="${cleared(c)?'full':''}">${cleared(c)?ic('done'):c+1}</u><span><b>${CH[c].n}</b><small>${STAGE[stOf(c)].n} · 퀴즈 ${qn(c)}/${qs(c).length} · ${prs(c).length?`실습 ${pn(c)}/${prs(c).length}`:`코딩 ${mn(c)}/${ms(c).length}`}</small></span>${star3(c)}</button>`};
 const CATD={문법:'파이썬의 말과 규칙',데이터:'값을 담고 꺼내고 다듬기',설계:'튼튼하고 읽기 쉬운 코드','문제 해결':'생각하는 방법과 알고리즘','실무 도구':'PC에서 쓰는 VS Code와 라이브러리'};
 const bycat=()=>Object.keys(CATD).map(k=>{const L=CH.map((_,c)=>c).filter(c=>CAT[c]===k),n=L.filter(cleared).length;return `<h2 class="cath">${ic(k)}<span>${k}<small>${CATD[k]}</small></span><em>${n} / ${L.length}</em></h2>${L.map(row).join('')}`}).join('');
@@ -444,7 +446,7 @@ function play(){const k=V.g;return `<main class="sec" style="padding-top:0"><div
 let halt=null;
 function launch(){const at=V,k=V.g;halt=GAMES[k.replace('_e','')](document.getElementById('stage'),n=>{halt=null;if(V!==at)return;
  gain(()=>{const o=P.g.b[k];at.nb=(LOW.includes(k)||n>0)&&(o===undefined||(LOW.includes(k)?n<o:n>o));if(at.nb)P.g.b[k]=n;count('g');if(!P.days.includes(day()))P.days.push(day())});save();at.over=1;at.score=n;draw(1)},GM[k][3](),k.endsWith('_e'))}
-function code(){const si=V.stg??(cur()<0?3:Math.min(3,stOf(cur())));return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">코딩 문제</h1><p>코드를 직접 쓰고 채점을 받으세요. ${MS.length}문제 중 ${solved()}문제를 풀었습니다.</p></div></header><main class="sec">
+function code(){const si=V.stg??(cur()<0?3:CST.includes(stOf(cur()))?stOf(cur()):3);return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">코딩 문제</h1><p>코드를 직접 쓰고 채점을 받으세요. ${MS.length}문제 중 ${solved()}문제를 풀었습니다.</p></div></header><main class="sec">
  ${chips(si,'clist')}<button class="go" data-k="s${si}" id="knew">${STAGE[si].n} 새 문제 받기<small>풀 때마다 값과 조건이 바뀝니다. 지금까지 ${P.g.c}개 통과</small></button>${KG.m&&!KG.c?`<button class="sub" data-m="${KG.m}" id="kold">풀던 새 문제 이어서: ${esc(mi[KG.m].n)}</button>`:''}${GROUPS.map((g,c)=>c<STAGE[si].a||(c>=STAGE[si].z&&!(si===3&&c===CH.length))?'':`<h2>${c<CH.length?c+1+'장. ':''}${g}</h2>`+MS.filter(m=>m.c===c).map(m=>{const k=P.k[m.id];return `<button class="ch" id="b${m.id}" data-m="${m.id}"><u class="${k?.c?'full':''}">${k?.c?ic('done'):MS.indexOf(m)+1}</u><span><b>${esc(m.n)}</b></span>${k?.c?'<em>통과</em>':k?'<small>푸는 중</small>':''}</button>`}).join('')).join('')}</main></div>${tabs('code')}`}
 const sample=t=>`<div class="case"><b>예시</b><div>${t.x?`<span>호출</span><pre>${esc(t.x)}</pre>`:t.i?`<span>입력</span><pre>${esc(t.i)}</pre>`:''}<span>결과</span><pre>${esc(t.x?t.v:t.o)}</pre></div></div>`;
 function mis(){const m=mi[V.m];return `<main class="sec" style="padding-top:0"><div class="bar"><button id="tocode" aria-label="목록으로">${ic('back')}</button></div><p class="tag">${m.c<CH.length?m.c+1+'장 ':''}${GROUPS[m.c]}${m.g?' · 새 문제':''}</p><h1 tabindex="-1">${esc(m.n)}</h1><p style="margin-top:10px">${esc(m.q)}</p>${m.g?sample(m.T[0]):''}
@@ -513,7 +515,7 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
   vroad(){V={v:'home'};draw()},vcat(){V={v:'home',cat:1};draw()},
   next(){if(++V.i<V.ids.length)setup();else{V.v='result';if(V.t!==undefined)gain(()=>{P.g.t[V.t]=Math.max(P.g.t[V.t]||0,V.ok)});save()}draw(1)},
   quit(){V=V.from||(V.v==='play'?{v:'game'}:V.v!=='step'&&V.st!==undefined?{v:'step',c:V.st}:{v:'home',...(V.v==='step'?{stage:stOf(V.c)}:{})});draw(1)},backm(){V=V.from;draw(1)},
-  tohome(){leave();V={v:'home'};draw(1)},tocode(){leave();V=V.v==='mis'?V.st!==undefined?{v:'step',c:V.st}:{v:'code',stg:Math.min(3,mi[V.m].c<CH.length?stOf(mi[V.m].c):3)}:{v:'code'};draw(1)},tolab(){if(V.v!=='lab')lab()},toref(){leave();V={v:'ref'};draw(1)},
+  tohome(){leave();V={v:'home'};draw(1)},tocode(){leave();V=V.v==='mis'?V.st!==undefined?{v:'step',c:V.st}:{v:'code',stg:mi[V.m].c<CH.length?stOf(mi[V.m].c):3}:{v:'code'};draw(1)},tolab(){if(V.v!=='lab')lab()},toref(){leave();V={v:'ref'};draw(1)},
   exam(){start(fresh(learned(),10),'실력 점검')},
   upcheck(){document.getElementById('upmsg').textContent='확인하고 있습니다…';APP.update('check')},upapk(){APP.update('apk')},upapply(){save();location.reload()},
   run:runIt,grade,hint(){V.hint++;helpers()},sol(){if(V.tried||kr(V.m)?.c){V.sol=2;helpers()}},

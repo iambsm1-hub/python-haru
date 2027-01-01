@@ -1,4 +1,4 @@
-"""dump.js가 내보낸 문제의 답을 진짜 파이썬으로 확인합니다: python check.py 파일 (pandas, numpy, matplotlib 필요)"""
+"""dump.js가 내보낸 문제의 답을 진짜 파이썬으로 확인합니다: python check.py 파일 (pandas, numpy, matplotlib, openpyxl, scikit-learn 필요)"""
 import collections, contextlib, io, itertools, json, os, sys, tempfile, threading
 import logging, matplotlib; matplotlib.use("Agg"); logging.getLogger("matplotlib.font_manager").disabled = True
 import matplotlib.pyplot as plt
@@ -11,13 +11,13 @@ def run(code):
     buf, n = io.StringIO(), [0]
     def trace(f, e, a):                      # 끝나지 않는 코드 멈추기
         n[0] += 1
-        if n[0] > 20000: raise Stop
+        if n[0] > 300000: raise Stop
         return trace
     try:
         prog = compile(code, "<q>", "exec")
         with contextlib.redirect_stdout(buf):
             g = {"__name__": "__main__"}
-            if any(m in code for m in ("pandas", "numpy", "matplotlib", "openpyxl")): exec(prog, g)
+            if any(m in code for m in ("pandas", "numpy", "matplotlib", "openpyxl", "sklearn", "asyncio")): exec(prog, g)
             else:
                 sys.settrace(trace)
                 try: exec(prog, g)
@@ -55,7 +55,7 @@ def solve(code, t):                          # 코딩 문제: 입력을 넣거�
     buf, rows = io.StringIO(), t.get("i", "").split("\n"); g = {"__name__": "__main__", "input": lambda p="": rows.pop(0)}; n = [0]
     def trace(f, e, a):
         n[0] += 1
-        if n[0] > 20000: raise Stop
+        if n[0] > 300000: raise Stop
         return trace
     try:
         prog = compile(code, "<m>", "exec")

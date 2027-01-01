@@ -1,5 +1,5 @@
 // 생성 문제와 실무 단원(앱 안에서 실행할 수 없는 것)을 JSON으로 내보냅니다: node dump.js 틀마다개수 저장할곳
-const fs=require('fs'),vm=require('vm'),R=__dirname+'/../',n=+process.argv[2]||60,F=['lessons','more','missions','more-missions','adv','pro','work','gen','code-gen'].filter(f=>fs.existsSync(R+f+'.js'));
+const fs=require('fs'),vm=require('vm'),R=__dirname+'/../',n=+process.argv[2]||60,F=['lessons','more','missions','more-missions','adv','pro','work','deep','gen','code-gen'].filter(f=>fs.existsSync(R+f+'.js'));
 const o=vm.runInNewContext(F.map(f=>fs.readFileSync(R+f+'.js','utf8')).join('\n')+`;const out=[],info=[];
 for(const k of GEN.names()){const seen=new Set();let bad=0;for(let s=1;seen.size<${n}&&s<${n}*12;s++){const q=GEN.make('g:'+k+':'+s*7919);if(!q){bad++;continue}const t=JSON.stringify([q.c,q.o,q.r]);if(seen.has(t))continue;seen.add(t);out.push(q)}info.push([k,GEN[k].ch+1,seen.size,bad])}
 const mk=[];for(const k of CGEN.names())for(let s=1,n=0;n<25&&s<300;s++){const m=CGEN.make('k:'+k+':'+s*7919);if(m){mk.push(m);n++}}
