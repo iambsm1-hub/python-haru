@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>파이썬 하루 5문제</title>
+<meta name="claude:search" content="완전 초보부터 중급까지 배우는 한국어 파이썬 학습 앱. 17개 단원의 개념을 읽고 퀴즈 85문제로 익힌 뒤, 코딩 문제 57개를 직접 코드로 써서 실행하고 자동 채점을 받는다. 실습장에서 코드를 자유롭게 실행하고, 찾아보기에서 명령어를 검색한다. 푼 문제만큼 블록이 쌓이고 연속 학습일이 표시된다. Python course, quiz, code editor, online judge, playground, cheat sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+@font-face{font-family:"JetBrains Mono";font-weight:500;src:url(mono.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10132b);--ink:light-dark(#14183a,#f1f2ff);--mut:light-dark(#555a7c,#b4b9dc);--line:light-dark(#d9dcf0,#343a66);--top:light-dark(#2b46dc,#2238b4);--soft:light-dark(#eef0ff,#1c2148);--hit:#ff6a4d;--good:light-dark(#0b7a53,#63dcae);--bad:light-dark(#c22f14,#ff9a84);--code:#171b3f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,.in{max-width:640px;margin:auto;padding-inline:20px}
+h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.15}h2{font-size:22px;line-height:1.35}
+h1:focus,h2:focus{outline:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border:0;border-radius:12px;background:none}
+button:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+pre,.code{font:500 15px/1.7 "JetBrains Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--top);color:#fff;padding:28px 0 26px}
+.stat{display:flex;gap:28px;margin:12px 0 20px}.stat b{font-size:24px;margin-right:4px}
+.tower{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.tower div{display:grid;gap:5px}.tower b{font-size:13px;font-weight:400;text-align:center}
+.tower i{height:25px;border-radius:5px;background:#ffffff26;position:relative}
+.tower i.on{background:#ffd0dc;box-shadow:inset 0 -5px #f09db2}
+.tower i.miss{background:var(--hit);box-shadow:inset 0 -5px #d4482c}
+.tower i.on::before,.tower i.miss::before{content:"";position:absolute;top:-4px;left:38%;width:24%;height:4px;border-radius:2px 2px 0 0;background:inherit}
+.go{display:block;width:100%;background:var(--hit);color:#1c0802;font-weight:700;font-size:18px;min-height:56px;margin-top:22px}
+.go:disabled{background:var(--line);color:var(--mut);cursor:default}
+.sec{padding-block:24px 40px}.key{font-size:14px;margin-top:10px}
+.ch{display:flex;align-items:center;width:100%;text-align:left;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);border-radius:0}
+.ch span{flex:1}.ch small{display:block;color:var(--mut);font-size:14px}.ch b{font-size:17px}
+.sub{width:100%;background:var(--soft);font-weight:600;margin:18px 0 10px}.sub:disabled{color:var(--mut);cursor:default}
+.foot{font-size:14px;color:var(--mut);margin-top:22px}.foot button{text-decoration:underline;min-height:44px;padding:0}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 0}.bar button{min-width:60px;text-align:left}
+.bar div{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--hit)}
+.kind{color:var(--mut);font-size:15px;margin:12px 0 4px}
+.code{background:var(--code);color:#f1f2ff;border-radius:12px;padding:14px;margin:16px 0;overflow-x:auto;white-space:pre}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opts button{text-align:left;padding:10px 16px;border:2px solid var(--line);white-space:pre-line}
+.lines{background:var(--code);color:#f1f2ff;border-radius:12px;padding:8px;margin:16px 0}
+.lines button,.blk{display:block;width:100%;text-align:left;white-space:pre-wrap;font:500 15px/1.5 "JetBrains Mono",ui-monospace,monospace;padding:10px 12px;border:2px solid transparent;border-radius:8px}
+.lines button:disabled,.opts button:disabled,.blk:disabled{cursor:default}
+.lines .sel{border-color:#ffd0dc;background:#ffffff1c}.lines .ok{border-color:#63dcae}.lines .no{border-color:#ff6a4d}
+.opts .sel{border-color:var(--top);background:var(--soft)}.opts .ok{border-color:var(--good)}.opts .no{border-color:var(--bad)}
+.slot{min-height:64px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;margin:8px 0 16px}
+.slot p{color:var(--mut);padding:8px}.blk{background:var(--code);color:#f1f2ff}.pool{display:grid;gap:8px}
+.fb{border-top:3px solid var(--good);margin-top:20px;padding-top:14px}.fb.x{border-color:var(--bad)}
+.fb h3{font-size:20px;color:var(--good)}.fb.x h3{color:var(--bad)}
+.fb dl{margin:12px 0}.fb dt{font:500 14px/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;background:var(--soft);padding:6px 10px;border-radius:6px}.fb dd{margin:4px 0 14px 10px}
+.act{position:sticky;bottom:0;background:var(--bg);padding:0 0 14px}.act .go{margin-top:12px}
+.les{padding:18px 0;border-bottom:1px solid var(--line)}.les h3{font-size:18px}.out{color:var(--mut);white-space:pre-line}
+.big{font-size:60px;font-weight:700;line-height:1;margin:20px 0 8px}
+
+.tabs{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:2}.tabs div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{min-height:56px;border-radius:0;color:var(--mut);border-top:3px solid transparent}.tabs [aria-current]{color:var(--ink);font-weight:700;border-color:var(--hit)}
+.view{min-height:calc(100vh - 60px)}.ch em{font-style:normal;color:var(--good);font-weight:600}
+.head{background:var(--top);color:#fff;padding:26px 0}.head p{margin-top:8px}
+.sec h2+.ch{margin-top:4px}.sec h2:not(:first-child){margin-top:28px}
+.ed{display:flex;background:var(--code);border-radius:12px 12px 0 0;margin-top:16px;font:500 16px/1.65 "JetBrains Mono",ui-monospace,monospace;color:#f1f2ff;overflow:hidden}
+.ed:focus-within{outline:3px solid var(--hit);outline-offset:2px}
+.num{padding:12px 8px 12px 12px;text-align:right;color:#8f96cf;white-space:pre;user-select:none}.num b{color:#1c0802;background:var(--hit);border-radius:3px}
+.box{position:relative;flex:1;overflow:hidden}
+.box pre,.box textarea{margin:0;padding:12px 12px 12px 4px;font:inherit;white-space:pre;tab-size:4;overflow-wrap:normal;word-break:normal;letter-spacing:0}
+.box pre{position:absolute;left:0;top:0;min-width:100%;pointer-events:none;overflow:visible}
+.box textarea{position:relative;display:block;width:100%;min-height:150px;border:0;outline:0;resize:none;background:none;color:transparent;caret-color:#fff;overflow-x:auto;overflow-y:hidden}
+.box textarea::selection{background:#7c8bff66}
+.kw{color:#ff9fb4}.st{color:#8fe3bd}.nu{color:#ffc98a}.cm{color:#9aa1d4}.fn{color:#9cc4ff}
+.keys{display:flex;overflow-x:auto;background:#242a5c;border-radius:0 0 12px 12px;padding:4px;scrollbar-width:none}
+.keys button{flex:none;min-width:44px;min-height:44px;padding:0 10px;color:#f1f2ff;font:500 16px/1 "JetBrains Mono",ui-monospace,monospace;border-radius:8px}
+.two{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:14px}.two .go,.two .sub{margin:0;min-height:56px}
+.term{background:var(--soft);border-radius:12px;padding:14px;margin:8px 0 0;white-space:pre-wrap;min-height:54px}
+.err{border-left:0;background:var(--soft);border-radius:12px;padding:14px;margin-top:12px}.err h3{color:var(--bad);font-size:18px}.err code{font:500 14px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--mut)}
+.case{padding:12px 0;border-bottom:1px solid var(--line)}.case b.y{color:var(--good)}.case b.n{color:var(--bad)}
+.case div{display:grid;grid-template-columns:76px 1fr;gap:4px 8px;margin-top:6px;font-size:15px}.case pre{margin:0;white-space:pre-wrap}.case span{color:var(--mut)}
+.help{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px}.help button{text-decoration:underline;min-height:44px;padding:0}
+.hint{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:8px}
+label{display:block;font-weight:600;margin-top:18px}label small{font-weight:400;color:var(--mut)}
+select,.in2{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;margin-top:6px}
+.in2{font-family:"JetBrains Mono",ui-monospace,monospace;resize:vertical}select:focus-visible,.in2:focus-visible{outline:3px solid var(--hit)}
+.up{background:#ffd0dc;color:#14183a;border-radius:12px;padding:14px 16px;margin-bottom:16px}.up button{background:#14183a;color:#fff;padding:0 18px;margin-top:10px}
+#refs h2{margin-top:24px}
+.ref{padding:14px 0;border-bottom:1px solid var(--line)}.ref h3{font:500 17px/1.4 "JetBrains Mono",ui-monospace,monospace}.ref .code{margin:10px 0 6px;font-size:14px}
+.ref .out{font:500 14px/1.6 "JetBrains Mono",ui-monospace,monospace}
+@media(max-width:600px){.tower{gap:3px}.tower b{font-size:11px;letter-spacing:-.5px}}
+</style></head><body><div id="app"></div>
+<script src="lessons.js"></script>
+<script src="more.js"></script>
+<script src="missions.js"></script>
+<script src="more-missions.js"></script>
+<script>
+{
+const KIND={read:['실행 결과 맞히기','이 코드를 실행하면 무엇이 나올까요?'],bug:['버그 찾기','잘못된 줄을 찾아 누르세요.'],fill:['빈칸 채우기','결과가 아래처럼 나오려면 빈칸에 무엇이 들어가야 할까요?'],order:['코드 블록 맞추기','결과가 아래처럼 나오도록 블록을 순서대로 누르세요.']};
+
+// ───────── 상태와 저장 ─────────
+const VER=2;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
+const APP=window.HaruApp;   // 안드로이드 앱 안에서만 있습니다
+const upState=()=>{try{return JSON.parse(APP.update('status'))}catch{return{}}};
+const upText=()=>{const u=upState();return u.last?'마지막 확인: '+new Date(u.last).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'앱을 열 때 자동으로 확인합니다.'};
+function upBox(){if(!APP)return'';const u=upState();return u.n>VER?'<div class="up"><b>새 학습 내용을 받았습니다.</b><br>학습 기록은 그대로 남습니다.<br><button id="upapply">지금 적용하기</button></div>':u.apk?`<div class="up"><b>새 버전 앱(${esc(u.apkVer)})이 나왔습니다.</b><br>내려받아 지금 앱 위에 설치하면 기록이 남습니다.<br><button id="upapk">내려받기</button></div>`:''}
+// 앱이 확인을 마치면 부릅니다: new 받았음, same 최신, app 앱부터 새로 설치, fail 실패
+window.appUpdate=(r,asked)=>{if(V.v==='home'&&!V.ask)draw();const m=document.getElementById('upmsg');
+ if(m&&asked)m.textContent={new:'새 내용을 받았습니다. 위에서 적용하세요.',same:'지금이 최신입니다.',app:'앱을 새 버전으로 설치해야 합니다.'}[r]||'확인하지 못했습니다. 인터넷 연결을 확인하거나 나중에 다시 해 주세요.'};
+const KEY='py5-v1',$=document.getElementById('app'),by=Object.fromEntries(Q.map(q=>[q.id,q]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const blank=()=>({s:{},days:[],les:[],r:0,k:{},pg:{s:'',i:'',t:0}});      // s: 문제별 기록 {c:맞힌 적 있음, w:복습 필요, t:시각}, k: 코딩 문제 {c,t,s:작성한 코드}, pg: 실습장
+let P=blank(),V={v:'home'},where=APP?'이 기기에 저장됩니다. 앱을 지우면 함께 지워집니다.':'이 기기에 저장됩니다.';
+function merge(a,b){                                // 두 기기의 기록을 합칩니다
+  const o=blank();o.r=Math.max(a.r||0,b.r||0);
+  for(const x of[a,b])for(const k in x.s||{}){const n=x.s[k],m=o.s[k];if(n.t<=o.r||!by[k])continue;
+    o.s[k]=!m?{...n}:{...(n.t>m.t?n:m),c:n.c||m.c?1:0}}
+  for(const x of[a,b]){for(const k in x.k||{}){const n=x.k[k],m=o.k[k];o.k[k]=m?{...(n.t>m.t?n:m),c:n.c||m.c?1:0}:{...n}}
+    if(x.pg&&x.pg.t>o.pg.t)o.pg={...x.pg}}
+  for(const k of['days','les'])o[k]=[...new Set([...(a[k]||[]),...(b[k]||[])])].sort();
+  return o}
+const canon=p=>JSON.stringify([p.r,p.days,p.les,Object.keys(p.s).sort().map(k=>[k,p.s[k].c,p.s[k].w,p.s[k].t]),Object.keys(p.k).sort().map(k=>[k,p.k[k].c,p.k[k].t]),p.pg.t]);
+try{P=merge(P,JSON.parse(localStorage.getItem(KEY))||blank())}catch{}
+let ref=null,remote=null,busy=false;
+async function push(){
+  if(!ref||remote===null||busy||canon(P)===remote)return;
+  busy=true;const c=canon(P);
+  try{await ref.set(JSON.parse(JSON.stringify(P)));remote=c;busy=false;push()}
+  catch{busy=false;where='계정 저장에 실패해 이 기기에만 저장했습니다.'}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}push()}
+(async()=>{try{
+  const[db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);
+  const id=db&&user&&await user.id();if(!id)return;
+  ref=db.doc('data/users/'+id+'/progress');
+  ref.onSnapshot(s=>{
+    const d=merge(blank(),s.exists?s.data():blank()),old=canon(P);P=merge(P,d);
+    if(!s.metadata?.fromCache){remote=canon(d);where='내 계정에 저장됩니다.';push()}
+    try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}
+    if((V.v==='home'&&!V.ask)||V.v==='code')draw()},()=>{});
+}catch{}})();
+
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function streak(){let n=0,i=P.days.includes(day())?0:1;while(P.days.includes(day(i))){n++;i++}return n}
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tabs=t=>`<nav class="tabs" aria-label="메뉴"><div>${[['tohome','학습','home'],['tocode','코딩 문제','code'],['tolab','실습장','lab'],['toref','찾아보기','ref']].map(([i,n,v])=>`<button id="${i}" ${v===t?'aria-current="page"':''}>${n}</button>`).join('')}</div></nav>`;
+const wrong=()=>Q.filter(q=>P.s[q.id]?.w),chap=q=>parseInt(q.id)-1;
+
+// ───────── 파이썬 실행 (runner.js) ─────────
+let wk=null,ready=false,pct=0,dead='',seq=0;const wait=new Map();
+function status(){const e=document.getElementById('stat');if(e)e.textContent=dead||(ready?'':`파이썬을 준비하고 있습니다 ${pct}% ${APP?'':'(처음 한 번만 오래 걸립니다)'}`)}
+function engine(){if(wk)return;ready=false;dead='';pct=0;
+ try{wk=new Worker('runner.js')}catch{dead='이 브라우저에서는 파이썬을 실행할 수 없습니다.';return status()}
+ wk.onmessage=({data:d})=>{
+  if(d.progress)pct=d.progress;
+  if(d.ready){ready=true;for(const w of wait.values())w.go()}
+  if(d.failed)fail();
+  if(d.id){const w=wait.get(d.id);if(w){clearTimeout(w.timer);wait.delete(d.id);w.done(d)}}
+  status()};
+ wk.onerror=()=>fail()}
+function fail(){wk?.terminate();wk=null;ready=false;dead='파이썬을 불러오지 못했습니다. 인터넷 연결을 확인하거나, 앱을 닫았다가 다시 열어 주세요.';
+ for(const w of wait.values()){clearTimeout(w.timer);w.done({values:[],show:'',out:'',err:{type:'NoEngine',msg:'',line:0}})}wait.clear();status()}
+// 8초 안에 끝나지 않으면 무한 반복으로 보고 실행기를 새로 시작합니다.
+function exec(code,stdin,calls){engine();return new Promise(done=>{const id=++seq;
+ if(!wk)return done({values:[],show:'',out:'',err:{type:'NoEngine',msg:'',line:0}});
+ const w={done,go(){w.timer=setTimeout(()=>{wait.delete(id);wk?.terminate();wk=null;done({values:[],show:'',out:'',err:{type:'Timeout',msg:'',line:0}});engine()},8000);
+  wk.postMessage({id,code,stdin,calls})}};wait.set(id,w);if(ready)w.go()})}
+
+// 파이썬 에러를 쉬운 우리말로 풀어 줍니다.
+const ERR={NameError:['모르는 이름입니다','변수나 함수 이름을 잘못 썼거나, 아직 만들지 않고 썼습니다. 글자라면 따옴표로 감싸야 합니다.'],
+ SyntaxError:['문법이 맞지 않습니다','콜론(:), 괄호, 따옴표가 빠지지 않았는지 이 줄과 바로 윗줄을 보세요. 비교는 = 가 아니라 == 입니다.'],
+ IndentationError:['들여쓰기가 맞지 않습니다','콜론(:) 다음 줄은 빈칸 4개를 넣고, 같은 묶음은 같은 깊이로 맞추세요.'],
+ TabError:['들여쓰기가 섞였습니다','탭과 빈칸을 섞지 말고 빈칸 4개로 맞추세요.'],
+ TypeError:['값의 종류나 개수가 맞지 않습니다','글자와 숫자를 바로 더했거나, 함수에 넣은 값의 개수가 다릅니다. int()나 str()로 종류를 맞춰 보세요.'],
+ ValueError:['값을 바꿀 수 없습니다','숫자가 아닌 글자를 int()로 바꾸려 했을 때 자주 나옵니다.'],
+ IndexError:['없는 번호입니다','번호는 0부터 시작합니다. 값이 3개면 마지막 번호는 2입니다.'],
+ KeyError:['딕셔너리에 없는 이름입니다','in으로 먼저 확인하거나 get을 써 보세요.'],
+ ZeroDivisionError:['0으로 나눌 수 없습니다','나누는 값이 0이 되는 경우를 if로 걸러 보세요.'],
+ AttributeError:['그런 기능이 없습니다','점(.) 뒤의 이름을 잘못 썼거나, 값의 종류가 생각과 다릅니다.'],
+ ModuleNotFoundError:['불러올 수 없는 모듈입니다','이름을 확인하세요. 이 앱에서는 math, random 같은 기본 모듈만 쓸 수 있고 pandas, numpy는 쓸 수 없습니다.'],
+ EOFError:['입력할 값이 모자랍니다','input()을 부른 횟수보다 입력값이 적습니다. 한 줄에 하나씩 더 적어 주세요.'],
+ RecursionError:['함수가 자기 자신을 끝없이 부릅니다','멈추는 조건을 넣어 주세요.'],
+ Timeout:['8초가 지나도 끝나지 않아 멈췄습니다','반복문이 영원히 돌고 있을 수 있습니다. while 조건이 언젠가 틀리게 되는지 확인하세요.'],
+ TooLong:['출력이 너무 많아 멈췄습니다','반복문이 끝나는지, print가 너무 많이 실행되지 않는지 확인하세요.'],
+ NoEngine:['파이썬을 불러오지 못했습니다','인터넷 연결을 확인하거나, 앱을 닫았다가 다시 열어 주세요. 작성한 코드는 그대로 있습니다.']};
+const errBox=e=>{const[h,t]=ERR[e.type]||['실행하다가 멈췄습니다','아래 영어 메시지에 까닭이 적혀 있습니다.'];
+ return `<section class="err" role="status"><h3>${e.line?e.line+'번째 줄: ':''}${h}</h3><p>${esc(t)}</p>${e.msg?`<code>${esc(e.type+': '+e.msg)}</code>`:''}</section>`};
+
+// ───────── 코드 편집기 ─────────
+const KW=/^(and|as|assert|break|class|continue|def|del|elif|else|except|False|finally|for|from|global|if|import|in|is|lambda|None|not|or|pass|raise|return|True|try|while|with|yield)$/;
+const paint=c=>c.replace(/(#[^\n]*)|([fFrR]?(?:"(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?))|([A-Za-z_가-힣][\w가-힣]*)(?=(\s*\())?|(\d[\d.]*)|([&<>])/g,
+ (m,cm,st,id,call,nu)=>cm?`<i class="cm" style="font-style:normal">${esc(m)}</i>`:st?`<span class="st">${esc(m)}</span>`:id?(KW.test(id)?`<span class="kw">${id}</span>`:call!==undefined?`<span class="fn">${id}</span>`:id):nu?`<span class="nu">${m}</span>`:esc(m));
+const KEYS=[['    ','들여쓰기'],['←','내어쓰기'],['()'],['""'],[':'],['='],['[]'],['{}'],['_'],['#'],['+'],['-'],['*'],['/'],['%'],['<'],['>'],['.'],[',']];
+const editor=()=>`<div class="ed"><div class="num" id="num" aria-hidden="true"></div><div class="box"><pre id="hl" aria-hidden="true"></pre><textarea id="code" aria-label="파이썬 코드" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off">${esc(V.code)}</textarea></div></div>
+ <div class="keys" role="group" aria-label="기호 입력">${KEYS.map(([k,l],i)=>`<button id="key${i}" data-key="${esc(k)}">${l||esc(k)}</button>`).join('')}</div>`;
+let badLine=0;
+function sync(){const t=document.getElementById('code');if(!t)return;V.code=t.value;const n=t.value.split('\n').length;
+ document.getElementById('hl').innerHTML=paint(t.value)+'\n';
+ document.getElementById('num').innerHTML=Array.from({length:n},(_,i)=>i+1===badLine?`<b>${i+1}</b>`:i+1).join('\n');
+ t.style.height='auto';t.style.height=Math.max(150,t.scrollHeight+4)+'px';document.getElementById('hl').style.transform=`translateX(${-t.scrollLeft}px)`}
+function put(t,text,a=t.selectionStart,b=t.selectionEnd){t.focus({preventScroll:true});t.setSelectionRange(a,b);
+ let ok=false;try{ok=document.execCommand(text?'insertText':'delete',false,text)}catch{}   // 되돌리기(Ctrl+Z)가 되는 방식
+ if(!ok)t.setRangeText(text,a,b,'end');sync()}
+function dedent(t){const a=t.value.lastIndexOf('\n',t.selectionStart-1)+1,n=/^ {0,4}/.exec(t.value.slice(a))[0].length,c=t.selectionStart;
+ if(n){put(t,'',a,a+n);const p=Math.max(a,c-n);t.setSelectionRange(p,p)}}
+function key(k){const t=document.getElementById('code');if(k==='←')return dedent(t);
+ if(k.length===2){const q=t.value.slice(t.selectionStart,t.selectionEnd);put(t,k[0]+q+k[1]);if(!q)t.setSelectionRange(t.selectionStart-1,t.selectionStart-1)}else put(t,k)}
+$.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='code'){ // 휴대폰이 바꿔 넣는 둥근 따옴표를 곧은 따옴표로 되돌립니다
+  if(/[“”‘’]/.test(t.value)){const p=t.selectionStart;t.value=t.value.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");t.setSelectionRange(p,p)}
+  badLine=0;sync()}
+ if(t.id==='stdin')V.inp=t.value;if(t.id==='find'){V.find=t.value;document.getElementById('refs').innerHTML=refs(t.value)}});
+$.addEventListener('change',e=>{if(e.target.id!=='sample')return;const x=SAMPLES[+e.target.value];if(!x)return;
+ V.prev={code:V.code,inp:V.inp};V.code=x[1];V.inp=x[2];badLine=0;draw()});
+$.addEventListener('scroll',e=>{if(e.target.id==='code')document.getElementById('hl').style.transform=`translateX(${-e.target.scrollLeft}px)`},true);
+let esc2=false;  // Esc를 누른 뒤의 Tab은 편집기를 빠져나갑니다
+$.addEventListener('keydown',e=>{const t=e.target;if(t.id!=='code'||e.isComposing)return;
+ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();return document.getElementById('run')?.click()}
+ if(e.key==='Escape'){esc2=true;return}
+ if(e.key==='Tab'&&!esc2){e.preventDefault();return e.shiftKey?dedent(t):put(t,'    ')}
+ if(e.key!=='Shift')esc2=false;
+ if(e.key==='Enter'){const l=t.value.slice(0,t.selectionStart).split('\n').pop(),ind=/^ */.exec(l)[0];e.preventDefault();put(t,'\n'+ind+(/:\s*(#.*)?$/.test(l)?'    ':''))}});
+
+// ───────── 코딩 문제 ─────────
+const mi=Object.fromEntries(MS.map(m=>[m.id,m])),solved=()=>MS.filter(m=>P.k[m.id]?.c).length,nextM=()=>MS.find(m=>!P.k[m.id]?.c);
+const tidy=t=>t.split('\n').map(l=>l.trimEnd()).join('\n').trim();
+function open(id){const m=mi[id];V={v:'mis',m:id,code:P.k[id]?.s??m.s,hint:0,sol:0};badLine=0;engine();draw(1)}
+function lab(){V={v:'lab',code:P.pg.s||SAMPLES[1][1],inp:P.pg.i||''};badLine=0;engine();draw(1)}
+function keep(ok){if(V.v==='lab')P.pg={s:V.code.slice(0,8000),i:V.inp.slice(0,2000),t:Date.now()};
+ else{P.k[V.m]={c:ok||P.k[V.m]?.c?1:0,t:Date.now(),s:V.code.slice(0,8000)};if(!P.days.includes(day()))P.days.push(day())}save()}
+// 화면을 떠날 때 쓰던 코드를 저장합니다
+function leave(){if(V.v==='lab'&&(V.code!==P.pg.s||V.inp!==P.pg.i))keep();
+ if(V.v==='mis'&&V.code!==(P.k[V.m]?.s??mi[V.m].s)){P.k[V.m]={c:P.k[V.m]?.c||0,t:Date.now(),s:V.code.slice(0,8000)};save()}}
+function show(html){V.html=html;const o=document.getElementById('res');if(o){o.innerHTML=html;sync();o.scrollIntoView({block:'nearest'})}}
+let running=false;
+async function job(fn){if(running)return;running=true;const at=V,btn=['run','grade'].map(i=>document.getElementById(i));btn.forEach(b=>b&&(b.disabled=true));badLine=0;
+ document.getElementById('res').innerHTML='<p class="kind" role="status">실행하고 있습니다…</p>';
+ try{const h=await fn(at);if(V===at)show(h)}finally{running=false;['run','grade'].forEach(i=>{const b=document.getElementById(i);if(b)b.disabled=false})}}
+const runIt=()=>job(async at=>{const T=at.v==='mis'?mi[at.m].T[0]:null,i=T?T.i||'':at.inp;if(at.v==='lab')keep();
+ const r=await exec(at.code,i,[]);if(V===at)badLine=r.err?.line||0;
+ return `<p class="kind">실행 결과${T?.i?` (입력: ${esc(T.i.replace(/\n/g,', '))})`:''}</p>${r.show||!r.err?`<pre class="term" role="status">${esc(r.show)||'출력한 내용이 없습니다. print로 결과를 보여주세요.'}</pre>`:''}${r.err?errBox(r.err):''}`});
+const grade=()=>job(async at=>{const m=mi[at.m],rows=[];let ok=true,err=null;
+ const bare=at.code.replace(/#.*$/gm,'');
+ for(const t of m.T){const r=await exec(at.code,t.i||'',t.x?[t.x]:[]),mine=t.x?r.values[0]??'':tidy(r.out),want=t.x?t.v:tidy(t.o),y=!r.err&&mine===want;
+  rows.push({t,mine,want,y});if(!y)ok=false;if(r.err){err=r.err;break}}
+ if(err?.type==='NoEngine')return errBox(err);
+ const need=ok&&(m.need||[]).find(([x])=>!new RegExp(x).test(bare));if(need)ok=false;
+ if(V!==at){return ''}
+ if(err)badLine=err.line;keep(ok);at.tried=1;if(ok)at.sol=1;const i=MS.indexOf(m);
+ const body=rows.map((r,n)=>`<div class="case"><b class="${r.y?'y':'n'}">확인 ${n+1}: ${r.y?'통과':'다름'}</b><div>${r.t.x?`<span>호출</span><pre>${esc(r.t.x)}</pre>`:r.t.i?`<span>입력</span><pre>${esc(r.t.i)}</pre>`:''}<span>기대 결과</span><pre>${esc(r.want)||'(출력 없음)'}</pre>${r.y?'':`<span>내 결과</span><pre>${esc(r.mine)||'(없음)'}</pre>`}</div></div>`).join('');
+ setTimeout(helpers);
+ return `<section class="fb ${ok?'':'x'}" role="status"><h3>${ok?'모두 통과했습니다':need?'결과는 맞습니다. 한 가지만 더':'아직 다릅니다. 다시 해 보세요'}</h3>${need?`<p>${esc(need[1])}</p>`:''}${err?errBox(err):''}${body}
+ ${ok?(MS[i+1]?`<button class="go" data-m="${MS[i+1].id}">다음 문제: ${esc(MS[i+1].n)}</button>`:'<button class="go" id="tocode">목록으로</button>'):''}</section>`});
+function helpHtml(){const m=mi[V.m];return `<div class="help">${V.hint<m.h.length?`<button id="hint">힌트 보기 (${V.hint}/${m.h.length})</button>`:''}${V.sol<2?`<button id="sol">${V.tried||P.k[V.m]?.c?'모범 답안과 해설 보기':'모범 답안은 채점을 한 번 한 뒤에 열립니다'}</button>`:''}<button id="reset">처음 코드로 되돌리기</button></div>
+ ${m.h.slice(0,V.hint).map(h=>`<p class="hint">${esc(h)}</p>`).join('')}
+ ${V.sol===2?`<section class="fb"><h3>모범 답안</h3><p>정답은 하나가 아닙니다. 결과가 같으면 다르게 써도 됩니다.</p><dl>${m.a.map((l,i)=>l?`<dt>${esc(l)}</dt><dd>${esc(m.e[i])}</dd>`:'').join('')}</dl></section>`:''}`}
+function helpers(){const h=document.getElementById('helps');if(h&&V.v==='mis')h.innerHTML=helpHtml()}
+
+// ───────── 문제 시작 ─────────
+function start(ids,title){V={v:'quiz',ids,title,i:0,ok:0};setup();draw(1)}
+function setup(){const q=by[V.ids[V.i]];V.pick=null;V.done=0;V.seq=[];
+  let p=shuf((q.o||q.c).map((_,i)=>i));
+  if(q.t==='order'&&p.every((x,i)=>x===i))p.reverse();V.perm=p}
+function today(){
+  const w=wrong().slice(0,2),nw=Q.filter(q=>!P.s[q.id]);
+  let n=[...w,...nw.slice(0,5-w.length)];
+  if(n.length<5)n=[...n,...shuf(Q.filter(q=>!n.includes(q))).slice(0,5-n.length)];
+  const c=nw[0]&&n.includes(nw[0])?chap(nw[0]):-1,ids=n.map(q=>q.id);
+  if(c>=0&&!P.les.includes(c)){V={v:'les',c,ids,title:'오늘의 5문제'};draw(1)}else start(ids,'오늘의 5문제')}
+function right(q){return q.o?V.pick===0:q.t==='bug'?V.pick===q.b:V.seq.every((x,i)=>x===i)}
+function check(){const q=by[V.ids[V.i]],ok=right(q),o=P.s[q.id];V.done=1;V.ok+=ok?1:0;
+  P.s[q.id]={c:ok||o?.c?1:0,w:ok?0:1,t:Date.now()};
+  if(!P.days.includes(day()))P.days.push(day());save();draw();
+  document.getElementById('fb')?.scrollIntoView({block:'nearest'})}
+
+// ───────── 화면 ─────────
+function home(){const done=Q.filter(q=>P.s[q.id]?.c).length,w=wrong().length;
+ return `<div class="view"><header class="top"><div class="in"><h1 tabindex="-1">파이썬 하루 5문제</h1>
+ <div class="stat"><span><b>${streak()}</b>일 연속</span><span><b>${done}</b>/ ${Q.length} 퀴즈</span><span><b>${solved()}</b>/ ${MS.length} 코딩</span></div>
+ <div class="tower" role="img" aria-label="${Q.length}칸 중 ${done}칸 완성">${CH.map((_,c)=>'<div>'+Q.filter(q=>chap(q)===c).reverse().map(q=>{const s=P.s[q.id];return `<i class="${s?.w?'miss':s?.c?'on':''}"></i>`}).join('')+`<b>${c+1}</b></div>`).join('')}</div>
+ <p class="key">기둥 하나가 한 단원입니다. 맞히면 분홍 블록이 쌓이고, 다시 볼 문제는 주황색이 됩니다.</p>
+ <button class="go" id="today">${done||w?'오늘의 5문제 풀기':'첫 수업 시작하기'}</button></div></header>
+ <main class="sec">${upBox()}${Object.keys(P.s).length>=10?'<button class="sub" id="exam">실력 점검: 배운 곳에서 무작위 10문제</button>':''}<button class="sub" id="review" ${w?'':'disabled'}>${w?`틀린 문제 ${w}개 복습하기`:'복습할 틀린 문제가 없습니다'}</button>
+ ${nextM()?`<button class="sub" style="margin-top:0" data-m="${nextM().id}">직접 코딩하기: ${esc(nextM().n)}</button>`:''}
+ ${CH.map((c,i)=>{const lv={0:'기초: 처음 배우는 파이썬',6:'응용: 데이터를 다루는 힘',12:'심화: 프로그램답게 만들기'}[i],n=Q.filter(q=>chap(q)===i&&P.s[q.id]?.c).length;return (lv?`<h2>${lv}</h2>`:'')+`<button class="ch" id="ch${i}" data-ch="${i}"><span><b>${i+1}장. ${c.n}</b><small>${esc(c.d)}</small></span>${n}/5</button>`}).join('')}
+ <div class="foot"><p>학습 기록은 ${where}</p>${V.ask?'<p>문제 기록을 모두 지울까요? 연속 학습일은 남습니다.</p><button id="wipe">지우기</button> &nbsp; <button id="keep">취소</button>':'<button id="ask">퀴즈 처음부터 다시 풀기</button>'}<p>학습 내용 ${VER}판</p>${APP?`<button id="upcheck">새 내용 확인하기</button> <span id="upmsg" role="status">${upText()}</span>`:''}</div></main></div>${tabs('home')}`}
+function code(){return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">코딩 문제</h1><p>코드를 직접 쓰고 채점을 받으세요. ${MS.length}문제 중 ${solved()}문제를 풀었습니다.</p></div></header><main class="sec">
+ ${GROUPS.map((g,c)=>`<h2>${c<CH.length?c+1+'장. ':''}${g}</h2>`+MS.filter(m=>m.c===c).map(m=>{const k=P.k[m.id];return `<button class="ch" id="b${m.id}" data-m="${m.id}"><span><b>${esc(m.n)}</b></span>${k?.c?'<em>통과</em>':k?'<small>푸는 중</small>':''}</button>`}).join('')).join('')}</main></div>${tabs('code')}`}
+function mis(){const m=mi[V.m];return `<main class="sec" style="padding-top:0"><div class="bar"><button id="tocode">목록</button></div><p class="kind">${m.c<CH.length?m.c+1+'장 ':''}${GROUPS[m.c]}</p><h1 tabindex="-1">${esc(m.n)}</h1><p style="margin-top:10px">${esc(m.q)}</p>
+ ${m.c<CH.length?`<div class="help" style="margin:0"><button data-look="${m.c}">${m.c+1}장 개념 다시 보기</button></div>`:''}${editor()}<p class="kind" id="stat" role="status"></p>
+ <div class="two"><button class="sub" id="run">실행</button><button class="go" id="grade">채점하기</button></div><div id="res">${V.html||''}</div><div id="helps">${helpHtml()}</div></main>`}
+function labv(){return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">실습장</h1><p>파이썬 코드를 자유롭게 써 보세요. 쓰던 코드는 저장됩니다.</p></div></header><main class="sec">
+ <label for="sample" style="margin-top:0">예제 불러오기</label><select id="sample"><option value="">고르기</option>${SAMPLES.map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join('')}</select>
+ ${V.prev?'<div class="help" style="margin:0"><button id="back">불러오기 전 코드로 되돌리기</button></div>':''}
+ ${editor()}<p class="kind" id="stat" role="status"></p>
+ <label for="stdin">입력값 <small>input()이 읽을 값을 한 줄에 하나씩</small></label><textarea class="in2" id="stdin" rows="2" spellcheck="false" autocapitalize="off">${esc(V.inp)}</textarea>
+ <div class="two"><button class="sub" id="copy">코드 복사</button><button class="go" id="run">실행</button></div><div id="res">${V.html||''}</div></main></div>${tabs('lab')}`}
+function lesson(){const c=CH[V.c];return `<main><div class="bar"><button id="quit">닫기</button></div><p class="kind">${V.c+1}장 개념</p><h1 tabindex="-1">${c.n}</h1>
+ ${c.l.map(([h,t,k,o])=>`<section class="les"><h3>${esc(h)}</h3><p>${esc(t)}</p><div class="code">${esc(k)}</div><p class="out">실행 결과\n${esc(o)}</p></section>`).join('')}
+ <div class="act"><button class="go" id="${V.from?'backm':'solve'}">${V.from?'코딩 문제로 돌아가기':'문제 풀기'}</button></div></main>`}
+function quiz(){const q=by[V.ids[V.i]],D=V.done,ok=D&&right(q);let b='';
+ if(q.o)b=`${q.t==='fill'?`<p class="kind">나와야 하는 결과</p><div class="code">${esc(q.r)}</div><p class="kind">코드</p>`:''}<div class="code">${esc(q.c.join('\n'))}</div><div class="opts">${V.perm.map(i=>`<button id="o${i}" data-p="${i}" aria-pressed="${V.pick===i}" ${D?'disabled':''} class="${D?(i===0?'ok':V.pick===i?'no':''):V.pick===i?'sel':''}">${esc(q.o[i])}</button>`).join('')}</div>`;
+ if(q.t==='bug')b=`<div class="lines">${q.c.map((l,i)=>`<button id="o${i}" data-p="${i}" aria-pressed="${V.pick===i}" ${D?'disabled':''} class="${D?(i===q.b?'ok':V.pick===i?'no':''):V.pick===i?'sel':''}">${esc(l)}</button>`).join('')}</div>`;
+ if(q.t==='order'){const k=(i,a)=>`<button class="blk" id="${a}${i}" data-${a}="${i}" ${D?'disabled':''}>${esc(q.c[i])}</button>`,rest=V.perm.filter(i=>!V.seq.includes(i));
+  b=`<p class="kind">나와야 하는 결과</p><div class="code">${esc(q.r)}</div><p class="kind">내 코드${D?'':' (누르면 빠집니다)'}</p><div class="slot">${V.seq.map(i=>k(i,'out')).join('')||'<p>아래 블록을 첫 줄부터 눌러 보세요.</p>'}</div><div class="pool">${rest.map(i=>k(i,'add')).join('')}</div>`}
+ const ready=q.t==='order'?V.seq.length===q.c.length:V.pick!==null;
+ const fb=D?`<section class="fb ${ok?'':'x'}" id="fb" role="status"><h3>${ok?'맞았습니다':'아쉽습니다. 복습 목록에 넣었습니다'}</h3>
+ ${q.m?`<p>${esc(q.m)}</p>`:''}${q.f?`<p class="kind">고친 줄</p><div class="code">${esc(q.f)}</div>`:''}
+ <p class="kind">${q.t==="order"?"올바른 순서와 해설":"한 줄씩 보기"}</p><dl>${q.c.map(l=>l.replace('___',q.t==='fill'?q.o[0]:'___')).map((l,i)=>q.e[i]?`<dt>${esc(l)}</dt><dd>${esc(q.e[i])}</dd>`:'').join('')}</dl></section>`:'';
+ return `<main><div class="bar"><button id="quit">닫기</button><div><i style="width:${(V.i+D)/V.ids.length*100}%"></i></div><span>${V.i+1}/${V.ids.length}</span></div>
+ <p class="kind">${KIND[q.t][0]}</p><h2 tabindex="-1">${esc(q.q||KIND[q.t][1])}</h2>${b}${fb}
+ <div class="act">${D?`<button class="go" id="next">${V.i+1<V.ids.length?'다음 문제':'결과 보기'}</button>`:`<button class="go" id="check" ${ready?'':'disabled'}>확인</button>`}</div></main>`}
+const refs=w=>{w=w.trim().toLowerCase();const L=REF.filter(r=>r.join(' ').toLowerCase().includes(w));return L.map((r,i)=>`${i&&L[i-1][0]===r[0]?'':`<h2>${r[0]}</h2>`}<section class="ref"><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p><div class="code">${paint(r[3])}</div><p class="out">${esc(r[4])}</p><div class="help" style="margin:0"><button data-try="${REF.indexOf(r)}">실습장에서 바꿔 보기</button></div></section>`).join('')||'<p>찾는 내용이 없습니다. 다른 말로 찾아보세요.</p>'};
+function refv(){return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">찾아보기</h1><p>자주 쓰는 명령 ${REF.length}개를 예제와 함께 모았습니다.</p></div></header><main class="sec">
+ <label for="find" style="margin-top:0">검색 <small>예: 정렬, 쉼표, split</small></label><input class="in2" id="find" type="search" autocapitalize="off" autocomplete="off" value="${esc(V.find||'')}"><div id="refs">${refs(V.find||'')}</div></main></div>${tabs('ref')}`}
+function result(){const n=V.ids.length,w=wrong().length;return `<main class="sec"><p class="kind">${esc(V.title)}</p><h1 tabindex="-1">${V.ok===n?'모두 맞혔습니다':'오늘 학습을 마쳤습니다'}</h1>
+ <p class="big">${V.ok} / ${n}</p><p>${streak()}일 연속으로 공부하고 있습니다.${w?` 틀린 문제는 ${w}개 남았고, 다시 맞히면 목록에서 빠집니다.`:''}</p>
+ <button class="go" id="homeb">처음 화면으로</button>${w?'<button class="sub" id="review">틀린 문제 바로 복습하기</button>':''}${nextM()?`<button class="sub" data-m="${nextM().id}">직접 코딩하기: ${esc(nextM().n)}</button>`:''}</main>`}
+function draw(top){const f=document.activeElement?.id;
+ $.innerHTML={home,les:lesson,quiz,result,code,mis,lab:labv,ref:refv}[V.v]();sync();status();
+ if(top){scrollTo(0,0);$.querySelector('h1,h2')?.focus({preventScroll:true})}else if(f)document.getElementById(f)?.focus({preventScroll:true})}
+
+$.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,id=b.id;
+ if(d.key)return key(d.key);
+ if(d.m){leave();return open(d.m)}
+ if(d.try){const was={code:P.pg.s,inp:P.pg.i};lab();V.prev=was.code?was:null;V.code=REF[+d.try][3]+'\n';V.inp='';return draw(1)}
+ if(d.look){const from=V;V={v:'les',c:+d.look,from};return draw(1)}
+ if(d.ch){const c=+d.ch;V={v:'les',c,ids:Q.filter(q=>chap(q)===c).map(q=>q.id),title:(c+1)+'장 '+CH[c].n};return draw(1)}
+ if(d.p){V.pick=+d.p;return draw()}
+ if(d.add){V.seq.push(+d.add);return draw()}
+ if(d.out){V.seq=V.seq.filter(x=>x!==+d.out);return draw()}
+ ({today,check,
+  review(){start(shuf(wrong()).slice(0,10).map(q=>q.id),'틀린 문제 복습')},
+  solve(){if(!P.les.includes(V.c))P.les.push(V.c);save();start(V.ids,V.title)},
+  next(){if(++V.i<V.ids.length)setup();else V.v='result';draw(1)},
+  quit(){V=V.from||{v:'home'};draw(1)},backm(){V=V.from;draw(1)},
+  tohome(){leave();V={v:'home'};draw(1)},tocode(){leave();V={v:'code'};draw(1)},tolab(){if(V.v!=='lab')lab()},toref(){leave();V={v:'ref'};draw(1)},
+  exam(){start(shuf(Q.filter(q=>P.s[q.id])).slice(0,10).map(q=>q.id),'실력 점검')},
+  upcheck(){document.getElementById('upmsg').textContent='확인하고 있습니다…';APP.update('check')},upapk(){APP.update('apk')},upapply(){save();location.reload()},
+  run:runIt,grade,hint(){V.hint++;helpers()},sol(){if(V.tried||P.k[V.m]?.c){V.sol=2;helpers()}},
+  reset(){const t=document.getElementById('code');put(t,mi[V.m].s,0,t.value.length)},
+  back(){V.code=V.prev.code;V.inp=V.prev.inp;V.prev=null;draw()},
+  copy(){navigator.clipboard?.writeText(V.code).then(()=>b.textContent='복사했습니다',()=>b.textContent='복사하지 못했습니다')},homeb(){V={v:'home'};draw(1)},
+  ask(){V.ask=1;draw()},keep(){V.ask=0;draw()},
+  wipe(){P.s={};P.r=Date.now();V={v:'home'};save();draw(1)}})[id]?.()});
+
+const hot=window.claude?.hot,boot=d=>{if(d?.v&&(!d.ids||d.ids.every(i=>by[i]))&&(!d.m||mi[d.m]))V=d;if(V.v==='mis'||V.v==='lab')engine();draw()};
+hot?.snapshot?.(()=>V);
+addEventListener('pagehide',leave);document.addEventListener('visibilitychange',()=>document.hidden&&leave());
+// 안드로이드 앱과 연결: 뒤로 가기, 저장, 제대로 열렸다는 신호
+window.appSave=leave;
+window.appBack=()=>{const g=i=>document.getElementById(i),b=g('quit')||(V.v==='mis'?g('tocode'):V.v==='home'?null:g('homeb')||g('tohome'));b?.click();return !!b};
+if(!CSS.supports('color','light-dark(#fff,#000)'))document.body.insertAdjacentHTML('afterbegin','<p style="padding:16px;background:#fff;color:#000">화면이 이상하면 브라우저나 "Android System WebView"를 업데이트해 주세요.</p>');
+draw();APP?.ready();if(hot?.ready)hot.ready(boot);else if(hot?.data)boot(hot.data);
+}
+</script></body></html>

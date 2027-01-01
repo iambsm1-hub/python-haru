@@ -1,0 +1,1 @@
+<resources><string name="app_name">파이썬 하루 5문제</string><color name="icon_bg">#2b46dc</color><style name="App" parent="android:Theme.Material.Light.NoActionBar"><item name="android:statusBarColor">#2b46dc</item><item name="android:windowBackground">@android:color/white</item></style><color name="night">#10132b</color></resources>
