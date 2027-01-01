@@ -1,0 +1,19 @@
+// 내용 검증: 모범 답안은 통과, 처음 코드는 실패, 퀴즈 정답은 실제 실행 결과와 일치
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),f=await b.newPage();await require('./serve')(f);await f.goto('https://x.test/index.html');
+ const[part,of]=[+process.argv[2]||0,+process.argv[3]||1],out=await f.evaluate(async([part,of])=>{const mine=i=>i%of===part;const t0=Date.now(),L=[];let id=0,w;const W={};
+  const boot=()=>new Promise((a,b)=>{w=new Worker('runner.js');w.onmessage=({data:d})=>{if(d.ready)a();if(d.failed)b(d.failed);if(d.id)W[d.id]?.(d)}});await boot();L.push('boot '+(Date.now()-t0)+'ms');
+  // 끝나지 않는 코드는 앱과 똑같이 Timeout 에러로 보고 실행기를 새로 켭니다
+  const run=(code,stdin='',calls=[])=>new Promise(r=>{const t=setTimeout(async()=>{w.terminate();await boot();r({out:'',values:[],err:{type:'Timeout',msg:''}})},4000);W[++id]=d=>{clearTimeout(t);r(d)};w.postMessage({id,code,stdin,calls})});
+  const tidy=t=>t.split('\n').map(l=>l.trimEnd()).join('\n').trim();
+  const pass=async(m,c)=>{for(const t of m.T){const r=await run(c,t.i||'',t.x?[t.x]:[]);if(r.err)return r.err.type+r.err.msg;const g=t.x?r.values[0]:tidy(r.out);if(g!==(t.x?t.v:tidy(t.o)))return g}
+   return(m.need||[]).every(([x])=>new RegExp(x).test(c.replace(/#.*$/gm,'')))||'need'};
+  for(const[i,m]of MS.entries()){if(!mine(i))continue;const a=await pass(m,m.a.join('\n'));if(a!==true)L.push(m.id+' 답안 실패 '+a);
+   if(m.a.length!==m.e.length)L.push(m.id+' 해설 수');if(m.id!=='m9b'&&await pass(m,m.s)===true)L.push(m.id+' 처음 코드가 통과')}
+  for(const x of part?[]:SAMPLES){const r=await run(x[1],x[2]);if(r.err)L.push('예제 '+x[0]+JSON.stringify(r.err));}
+  for(const[i,c]of CH.entries())for(const l of c.l){if(i>=WORK||!mine(i))continue;const r=await run(l[2]);if(r.err||tidy(r.out)!==tidy(l[3]))L.push('개념 '+l[0]+r.out+JSON.stringify(r.err))}
+  for(const[i,r]of REF.entries()){if(r[5]||!mine(i))continue;const x=await run(r[3]);if(x.err||tidy(x.out)!==r[4])L.push('사전 '+r[1]+' '+x.out+JSON.stringify(x.err))}
+  for(const[i,q]of Q.entries()){if(parseInt(q.id)>WORK||!mine(i))continue;if(q.t==='fill'){for(let k=0;k<q.o.length;k++){const r=await run(q.c.join('\n').replace('___',q.o[k])),same=!r.err&&tidy(r.out)===q.r;if(same!==(k===0))L.push(q.id+' 보기 '+q.o[k]+' '+r.out+JSON.stringify(r.err))}if(q.c.length!==q.e.length)L.push(q.id+' 해설 수');continue}const r=await run(q.c.join('\n'));
+   if(q.t!=='bug'&&tidy(r.out)!==tidy(q.t==='read'?q.o[0]:q.r))L.push(q.id+' '+r.out+JSON.stringify(r.err));
+   if(q.t==='bug'){const c=[...q.c];c[q.b]=q.f;const g=await run(c.join('\n'));if(g.err)L.push(q.id+' 고친 코드 에러 '+g.err.msg);const t=/^(\w+Error)/.exec(q.m)?.[1];if(q.id!=='9b'&&t!==r.err?.type)L.push(q.id+' '+t+' vs '+r.err?.type)}
+   if(q.c.length!==q.e.length)L.push(q.id+' 해설 수')}
+  const ids=[...Q,...MS].map(x=>x.id);if(new Set(ids).size!==ids.length)L.push('id 겹침');L.push('단원 '+CH.length+' 묶음 '+GROUPS.length+' 사전 '+REF.length+' 장별 '+CH.map((_,c)=>Q.filter(q=>parseInt(q.id)-1===c).length+'/'+MS.filter(m=>m.c===c).length)+' 종합 '+MS.filter(m=>m.c===CH.length).length);L.push('문제 '+MS.length+' 퀴즈 '+Q.length);return L},[part,of]);await b.close();const bad=out.filter(x=>!/^(boot|단원|문제) /.test(x));console.log(part?'':out.slice(-2).join('\n'),'\n묶음',part,'실패',bad.length,bad.join('\n'));process.exit(bad.length?1:0)})().catch(e=>{console.log('ERR',e.message);process.exit(1)});

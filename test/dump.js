@@ -1,0 +1,6 @@
+// 생성 문제와 실무 단원(앱 안에서 실행할 수 없는 것)을 JSON으로 내보냅니다: node dump.js 틀마다개수 저장할곳
+const fs=require('fs'),vm=require('vm'),R=__dirname+'/../',n=+process.argv[2]||60,F=['lessons','more','missions','more-missions','adv','pro','work','gen'].filter(f=>fs.existsSync(R+f+'.js'));
+const o=vm.runInNewContext(F.map(f=>fs.readFileSync(R+f+'.js','utf8')).join('\n')+`;const out=[],info=[];
+for(const k of GEN.names()){const seen=new Set();let bad=0;for(let s=1;seen.size<${n}&&s<${n}*12;s++){const q=GEN.make('g:'+k+':'+s*7919);if(!q){bad++;continue}const t=JSON.stringify([q.c,q.o,q.r]);if(seen.has(t))continue;seen.add(t);out.push(q)}info.push([k,GEN[k].ch+1,seen.size,bad])}
+({out,info,bank:typeof WORK==='undefined'?[]:Q.filter(q=>parseInt(q.id)-1>=WORK),ch:typeof WORK==='undefined'?[]:CH.slice(WORK)})`,{console});
+fs.writeFileSync(process.argv[3],JSON.stringify(o));

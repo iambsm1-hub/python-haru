@@ -1,0 +1,58 @@
+"""dump.js가 내보낸 문제의 답을 진짜 파이썬으로 확인합니다: python check.py 파일 (pandas, numpy, matplotlib 필요)"""
+import collections, contextlib, io, json, os, sys, tempfile, threading
+import logging, matplotlib; matplotlib.use("Agg"); logging.getLogger("matplotlib.font_manager").disabled = True
+import matplotlib.pyplot as plt
+plt.show = lambda *a, **k: None
+data = json.load(open(sys.argv[1], encoding="utf-8")); os.chdir(tempfile.mkdtemp())
+tidy = lambda t: "\n".join(l.rstrip() for l in t.split("\n")).strip()
+fail = []
+class Stop(Exception): pass
+def run(code):
+    buf, n = io.StringIO(), [0]
+    def trace(f, e, a):                      # 끝나지 않는 코드 멈추기
+        n[0] += 1
+        if n[0] > 60000: raise Stop
+        return trace
+    try:
+        prog = compile(code, "<q>", "exec")
+        with contextlib.redirect_stdout(buf):
+            g = {"__name__": "__main__"}
+            if "pandas" in code or "numpy" in code or "matplotlib" in code: exec(prog, g)
+            else:
+                sys.settrace(trace)
+                try: exec(prog, g)
+                finally: sys.settrace(None)
+        return tidy(buf.getvalue()), None
+    except BaseException as e:
+        return tidy(buf.getvalue()), type(e).__name__
+def check(q):
+    bad = lambda m: fail.append(f"{q['id']} {m} :: " + " | ".join(q["c"]))
+    if len(q["c"]) != len(q["e"]): bad(f"해설 수 {len(q['c'])}/{len(q['e'])}")
+    if any("undefined" in str(x) or "NaN" in str(x) for x in [*q["c"], *q["e"], *q.get("o", []), q.get("r")]): bad("undefined/NaN")
+    if "o" in q and (len(set(map(str, q["o"]))) != 4 or len({tidy(str(x)) for x in q["o"]}) != 4): bad(f"보기 겹침 {q['o']}")
+    if q.get("x"): return
+    code = "\n".join(q["c"])
+    if q["t"] == "read":
+        out, err = run(code)
+        if out != tidy(q["o"][0]) or err: bad(f"답 {q['o'][0]!r} 실제 {out!r} {err}")
+    elif q["t"] == "fill":
+        for i, o in enumerate(q["o"]):
+            out, err = run(code.replace("___", o))
+            if (not err and out == tidy(q["r"])) != (i == 0): bad(f"보기 {o!r} → {out!r} {err}")
+    elif q["t"] == "order":
+        out, err = run(code)
+        if out != tidy(q["r"]) or err: bad(f"{out!r} {err}")
+    else:
+        c = list(q["c"]); c[q["b"]] = q["f"]; before, e0 = run(code); after, e1 = run("\n".join(c))
+        if e1 or (before == after and not e0): bad(f"고친 코드 {after!r} {e1}")
+for q in data["out"] + data["bank"]: check(q)
+for c in data["ch"]:
+    for kind, rows in (("개념", c["l"]), ("실습", c.get("pr", []))):
+        for r in rows:
+            if len(r) > 4 and r[4]: continue           # 명령어나 단축키처럼 실행하지 않는 것
+            out, err = run(r[2])
+            if out != tidy(r[3]) or err: fail.append(f"{c['n']} {kind} {r[0]}: {out!r} {err}")
+short = [f"{k}({ch}장) {n}개" for k, ch, n, bad in data["info"] if n < 50]
+print("생성", len(data["out"]), "틀", len(data["info"]), "실무 퀴즈", len(data["bank"]), "가짓수 적은 틀:", ", ".join(short) or "없음")
+print("단원별 틀", dict(collections.Counter(i[1] for i in data["info"])))
+print("실패", len(fail)); print("\n".join(fail[:30])); sys.exit(bool(fail))

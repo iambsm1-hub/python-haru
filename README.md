@@ -1,10 +1,10 @@
 # 파이썬 하루 5문제
 
-한국어로 배우는 파이썬 학습 화면과, 그것을 담은 안드로이드 앱입니다. 25개 단원(기초·초급·중급·고급 4단계), 퀴즈 125문제, 코딩 문제 81개, 미니게임 3개, 실습장, 찾아보기가 있습니다.
+한국어로 배우는 파이썬 학습 화면과, 그것을 담은 안드로이드 앱입니다. 31개 단원(기초·초급·중급·고급·실무 5단계), 퀴즈 155문제와 매번 새로 만드는 생성 문제(틀 122개), 코딩 문제 81개, 미니게임 3개, 실습장, 찾아보기가 있습니다.
 
 **앱 설치:** 휴대전화에서 `release/python-haru.apk`를 받아 엽니다. 한 번 설치하면 새 학습 내용은 앱을 열 때 자동으로 받습니다.
 
-- `index.html` 화면, `lessons.js` 1~9장, `more.js` 10~17장과 찾아보기, `adv.js` 18~21장, `pro.js` 22~25장과 단계·분야 정보, `game.js` 미니게임, `font.js` 화면 글꼴, `missions.js`·`more-missions.js` 코딩 문제, `runner.js` 파이썬 실행기, `py/` 파이썬 엔진
+- `index.html` 화면, `lessons.js` 1~9장, `more.js` 10~17장과 찾아보기, `adv.js` 18~21장, `pro.js` 22~25장과 단계·분야 정보, `work.js` 26~31장(VS Code, pip, NumPy, 판다스, 그래프), `gen.js` 문제 생성기, `game.js` 미니게임, `font.js` 화면 글꼴, `missions.js`·`more-missions.js` 코딩 문제, `runner.js` 파이썬 실행기, `py/` 파이썬 엔진
 - `android/` 앱 소스, `release/` 앱이 내려받는 파일
 
 ## 학습 내용만 고칠 때 (앱에 자동 반영)
@@ -22,3 +22,5 @@
 ## 함께 쓴 것
 
 [Pyodide](https://github.com/pyodide/pyodide) 0.28.3(MPL 2.0)과 파이썬 표준 라이브러리(PSF License, 일부만), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono)(OFL 1.1), [Pretendard](https://github.com/orioncactus/pretendard)(OFL 1.1, 글자 일부만).
+
+문제를 고치거나 더한 뒤에는 `test/run.sh`로 모든 답과 화면을 확인합니다. 한 일과 후보는 `IMPROVEMENTS.md`에 있습니다.
