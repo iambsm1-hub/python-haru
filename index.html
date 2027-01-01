@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>파이썬 하루 5문제</title>
-<meta name="claude:search" content="완전 초보부터 중급까지 배우는 한국어 파이썬 학습 앱. 31개 단원의 개념을 읽고 퀴즈 155문제와 매번 새로 만들어지는 문제로 익힌 뒤, 코딩 문제 81개를 직접 코드로 써서 실행하고 자동 채점을 받는다. 실습장에서 코드를 자유롭게 실행하고, 찾아보기에서 명령어를 검색한다. 푼 문제만큼 블록이 쌓이고 연속 학습일이 표시된다. Python course, quiz, code editor, online judge, playground, cheat sheet.">
+<meta name="claude:search" content="완전 초보부터 중급까지 배우는 한국어 파이썬 학습 앱. 33개 단원의 개념을 읽고 퀴즈 165문제와 매번 새로 만들어지는 문제로 익힌 뒤, 코딩 문제 81개를 직접 코드로 써서 실행하고 자동 채점을 받는다. 실습장에서 코드를 자유롭게 실행하고, 찾아보기에서 명령어를 검색한다. 푼 문제만큼 블록이 쌓이고 연속 학습일이 표시된다. Python course, quiz, code editor, online judge, playground, cheat sheet.">
 <script src="font.js"></script>
 <script>try{document.documentElement.dataset.size=localStorage.getItem('py5-size')||''}catch{}</script>
 <style>
@@ -47,6 +47,7 @@ pre,.code{font:500 .95rem/1.75 var(--mono)}
 .up{background:#ffd0dc;color:#14183a;border-radius:16px;padding:18px;margin-bottom:16px}.up button{background:#14183a;color:#fff;padding:0 20px;margin-top:12px}
 .ch>.st3{flex:none}.one{stroke:var(--mut);opacity:.5}.one.on{fill:#ffb21f;stroke:#b87400;opacity:1}
 .prb{padding:14px 0 18px;border-bottom:1px solid var(--line)}.even{grid-template-columns:1fr 1fr!important;margin-top:0}
+.wk{margin:26px 0 4px}.look{background:var(--bg)}
 /* 오늘의 도전 */
 .quest h2{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;font-size:1.1rem}.quest em{font-style:normal;font-size:.85rem;font-weight:600;color:var(--mut)}
 .quest ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.quest li{background:var(--card);border-radius:14px;padding:12px 8px;text-align:center;font-size:.85rem;line-height:1.4}
@@ -155,7 +156,7 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 const KIND={read:['실행 결과 맞히기','이 코드를 실행하면 무엇이 나올까요?'],bug:['버그 찾기','잘못된 줄을 찾아 누르세요.'],fill:['빈칸 채우기','결과가 아래처럼 나오려면 빈칸에 무엇이 들어가야 할까요?'],order:['코드 블록 맞추기','결과가 아래처럼 나오도록 블록을 순서대로 누르세요.']};
 
 // ───────── 상태와 저장 ─────────
-const VER=5;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
+const VER=6;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
 const APP=window.HaruApp;   // 안드로이드 앱 안에서만 있습니다
 const upState=()=>{try{return JSON.parse(APP.update('status'))}catch{return{}}};
 const upText=()=>{const u=upState();return u.last?'마지막 확인: '+new Date(u.last).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'앱을 열 때 자동으로 확인합니다.'};
@@ -360,7 +361,7 @@ function helpHtml(){const m=mi[V.m];return `<div class="help">${V.hint<m.h.lengt
 function helpers(){const h=document.getElementById('helps');if(h&&V.v==='mis')h.innerHTML=helpHtml()}
 
 // ───────── 문제 시작 ─────────
-function start(ids,title){V={v:'quiz',ids,title,i:0,ok:0};setup();draw(1)}
+function start(ids,title){V={v:'quiz',ids,title,i:0,ok:0,log:[]};setup();draw(1)}
 function setup(){const q=find(V.ids[V.i]);V.pick=null;V.done=0;V.seq=[];
   let p=shuf((q.o||q.c).map((_,i)=>i));
   if(q.t==='order'&&p.every((x,i)=>x===i))p.reverse();V.perm=p}
@@ -371,8 +372,8 @@ function today(){
   if(n.length<5)n=[...n,...fresh(learned(),5-n.length).map(find)];
   const c=nw[0]&&n.includes(nw[0])?chap(nw[0]):-1,ids=n.map(q=>q.id);
   if(c>=0&&!P.les.includes(c)){V={v:'les',c,ids,title:'오늘의 5문제'};draw(1)}else start(ids,'오늘의 5문제')}
-function right(q){return q.o?V.pick===0:q.t==='bug'?V.pick===q.b:V.seq.every((x,i)=>x===i)}
-function check(){const q=find(V.ids[V.i]),ok=right(q),o=P.s[q.id];V.done=1;V.ok+=ok?1:0;
+function right(q){return q.o?V.pick===0:q.t==='bug'?V.pick===q.b:V.seq.every((x,i)=>q.c[x]===q.c[i])||!!q.alt?.includes(V.seq.join())}
+function check(){const q=find(V.ids[V.i]),ok=right(q),o=P.s[q.id];V.done=1;V.ok+=ok?1:0;(V.log??=[]).push([chap(q),ok?1:0]);
   V.run=ok?(V.run||0)+1:0;gain(()=>{if(q.g&&ok)P.g.n++;if(!q.g||!ok||o)P.s[q.id]={c:ok||o?.c?1:0,w:ok?0:1,t:Date.now()};if(ok)count('q');
    if(!P.days.includes(day()))P.days.push(day())});save();draw();
   document.getElementById('fb')?.scrollIntoView({block:'nearest'})}
@@ -435,7 +436,7 @@ function labv(){return `<div class="view"><header class="head"><div class="in"><
  <div class="two"><button class="sub" id="copy">코드 복사</button><button class="go" id="run">실행</button></div><div id="res">${V.html||''}</div></main></div>${tabs('lab')}`}
 function lesson(){const c=CH[V.c];return `<main><div class="bar"><button id="quit" aria-label="닫기">${ic('x')}</button></div><p class="tag">${V.c+1}장 개념</p><h1 tabindex="-1">${c.n}</h1>
  ${c.l.map(([h,t,k,o])=>`<section class="les"><h3>${esc(h)}</h3><p>${esc(t)}</p><div class="code">${lines(k)}</div>${o?`<div class="res">${esc(o)}</div>`:''}</section>`).join('')}
- <div class="act"><button class="go" id="${V.from?'backm':'solve'}">${V.from?'코딩 문제로 돌아가기':'문제 풀기'}</button></div></main>`}
+ <div class="act"><button class="go" id="${V.from?'backm':'solve'}">${V.from?'풀던 문제로 돌아가기':'문제 풀기'}</button></div></main>`}
 function quiz(){const q=find(V.ids[V.i]),D=V.done,ok=D&&right(q);let b='';
  if(q.o)b=`${q.t==='fill'?`<p class="kind">나와야 하는 결과</p><div class="code">${esc(q.r)}</div><p class="kind">코드</p>`:''}<div class="code">${lines(q.c.join('\n'))}</div><div class="opts">${V.perm.map(i=>`<button id="o${i}" data-p="${i}" aria-pressed="${V.pick===i}" ${D?'disabled':''} class="${D?(i===0?'ok':V.pick===i?'no':''):V.pick===i?'sel':''}">${esc(q.o[i])}</button>`).join('')}</div>`;
  if(q.t==='bug')b=`<div class="lines">${q.c.map((l,i)=>`<button id="o${i}" data-p="${i}" aria-pressed="${V.pick===i}" ${D?'disabled':''} class="${D?(i===q.b?'ok':V.pick===i?'no':''):V.pick===i?'sel':''}"><span>${paint(l)}</span></button>`).join('')}</div>`;
@@ -443,17 +444,19 @@ function quiz(){const q=find(V.ids[V.i]),D=V.done,ok=D&&right(q);let b='';
   b=`<p class="kind">나와야 하는 결과</p><div class="code">${esc(q.r)}</div><p class="kind">내 코드${D?'':' (누르면 빠집니다)'}</p><div class="slot">${V.seq.map(i=>k(i,'out')).join('')||'<p>아래 블록을 첫 줄부터 눌러 보세요.</p>'}</div><div class="pool">${rest.map(i=>k(i,'add')).join('')}</div>`}
  const ready=q.t==='order'?V.seq.length===q.c.length:V.pick!==null;
  const fb=D?`<section class="fb ${ok?'':'x'}" id="fb" role="status"><h3>${ok?V.run>2?V.run+'문제 연속 정답입니다':'맞았습니다':'아쉽습니다. 복습 목록에 넣었습니다'}</h3>
- ${q.m?`<p>${esc(q.m)}</p>`:''}${q.f?`<p class="kind">고친 줄</p><div class="code">${lines(q.f)}</div>`:''}
- <p class="kind">${q.t==="order"?"올바른 순서와 해설":"한 줄씩 보기"}</p><dl>${q.c.map(l=>l.replace('___',q.t==='fill'?q.o[0]:'___')).map((l,i)=>q.e[i]?`<dt>${esc(l)}</dt><dd>${esc(q.e[i])}</dd>`:'').join('')}</dl></section>`:'';
+ ${q.t==='order'&&ok&&V.seq.some((x,i)=>q.c[x]!==q.c[i])?'<p>이 순서도 결과가 같아서 정답입니다. 아래는 다른 정답입니다.</p>':''}${q.m?`<p>${esc(q.m)}</p>`:''}${q.f?`<p class="kind">고친 줄</p><div class="code">${lines(q.f)}</div>`:''}
+ <p class="kind">${q.t==="order"?"올바른 순서와 해설":"한 줄씩 보기"}</p><dl>${q.c.map(l=>l.replace('___',q.t==='fill'?q.o[0]:'___')).map((l,i)=>q.e[i]?`<dt>${esc(l)}</dt><dd>${esc(q.e[i])}</dd>`:'').join('')}</dl>${ok?'':`<button class="sub look" data-look="${chap(q)}">${chap(q)+1}장 개념 다시 보기</button>`}</section>`:'';
  return `<main><div class="bar"><button id="quit" aria-label="닫기">${ic('x')}</button><div><i style="width:${(V.i+D)/V.ids.length*100}%"></i></div><span>${V.i+1}/${V.ids.length}</span></div>
  <p class="tag">${q.x?'도구 사용법':KIND[q.t][0]} · ${chap(q)+1}장${q.g?' · 새 문제':''}</p><h2 tabindex="-1">${esc(q.q||KIND[q.t][1])}</h2>${b}${fb}
  <div class="act">${D?`<button class="go" id="next">${V.i+1<V.ids.length?'다음 문제':'결과 보기'}</button>`:`<button class="go" id="check" ${ready?'':'disabled'}>확인</button>`}</div></main>`}
 const refs=w=>{w=w.trim().toLowerCase();const L=REF.filter(r=>r.join(' ').toLowerCase().includes(w));return L.map((r,i)=>`${i&&L[i-1][0]===r[0]?'':`<h2>${r[0]}</h2>`}<section class="ref"><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p><div class="code">${lines(r[3])}</div>${r[5]?'':`<div class="res">${esc(r[4])}</div><div class="help" style="margin:0"><button data-try="${REF.indexOf(r)}">실습장에서 바꿔 보기</button></div>`}</section>`).join('')||'<p>찾는 내용이 없습니다. 다른 말로 찾아보세요.</p>'};
 function refv(){return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">찾아보기</h1><p>자주 쓰는 명령 ${REF.length}개를 예제와 함께 모았습니다.</p></div></header><main class="sec">
  <label for="find" style="margin-top:0">검색 <small>예: 정렬, 쉼표, split</small></label><input class="in2" id="find" type="search" autocapitalize="off" autocomplete="off" value="${esc(V.find||'')}"><div id="refs">${refs(V.find||'')}</div></main></div>${tabs('ref')}`}
+// 이번에 틀린 단원을 모아 바로 다시 볼 수 있게 합니다
+function weak(){const m={};for(const[c,y]of V.log||[]){m[c]??=[0,0];m[c][y]++}const L=Object.entries(m).filter(x=>x[1][0]).sort((a,b)=>b[1][0]-a[1][0]).slice(0,4);return L.length&&V.st===undefined?`<h2 class="wk">다시 볼 단원</h2>${L.map(([c,[n,y]])=>`<button class="ch" data-ch="${c}"><u>${+c+1}</u><span><b>${CH[c].n}</b><small>${n+y}문제 중 ${n}개 틀림</small></span>${ic('go')}</button>`).join('')}`:''}
 function result(){const n=V.ids.length,w=wrong().length,t=V.t,ok=t!==undefined&&V.ok>=PASS,nm=nextM();return `<main class="sec">${ok||V.ok===n?party():''}<p class="tag">${esc(V.title)}</p><h1 tabindex="-1">${t!==undefined?ok?STAGE[t].n+' 단계를 통과했습니다':'조금만 더 하면 됩니다':V.ok===n?'모두 맞혔습니다':'끝까지 풀었습니다'}</h1>
  <p class="big">${V.ok}<small> / ${n}</small></p><p>${t!==undefined&&!ok?`${PASS}개 이상 맞히면 통과합니다. 틀린 문제를 복습하고 다시 도전해 보세요. `:''}${streak()}일 연속으로 공부하고 있습니다.${w?` 틀린 문제는 ${w}개 남았고, 다시 맞히면 목록에서 빠집니다.`:''}</p>
- <button class="go" id="homeb">${V.st!==undefined?CH[V.st].n+' 단원으로':'길로 돌아가기'}</button>${w?'<button class="sub" id="review">틀린 문제 바로 복습하기</button>':''}${nm&&V.st===undefined?`<button class="sub" data-m="${nm.id}">직접 코딩하기: ${esc(nm.n)}</button>`:''}</main>`}
+ ${weak()}<button class="go" id="homeb">${V.st!==undefined?CH[V.st].n+' 단원으로':'길로 돌아가기'}</button>${w?'<button class="sub" id="review">틀린 문제 바로 복습하기</button>':''}${nm&&V.st===undefined?`<button class="sub" data-m="${nm.id}">직접 코딩하기: ${esc(nm.n)}</button>`:''}</main>`}
 function copyText(t,b){const ok=()=>b.textContent='복사했습니다',old=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';document.body.append(a);a.select();let y=false;try{y=document.execCommand('copy')}catch{}a.remove();y?ok():b.textContent='복사하지 못했습니다'};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old()}
 function draw(top){const f=document.activeElement?.id;halt?.();halt=null;
  $.innerHTML={home,les:lesson,quiz,result,code,mis,lab:labv,ref:refv,step,game:gamev,play}[V.v]();sync();status();if(V.v==='play'&&!V.over)launch();

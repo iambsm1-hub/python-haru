@@ -1,4 +1,4 @@
-// 26장~31장(실무): VS Code, pip, 외부 라이브러리. 앱 안에서는 실행할 수 없어 PC에서 따라 합니다.
+// 26장~33장(실무): VS Code, pip, 외부 라이브러리. 앱 안에서는 실행할 수 없어 PC에서 따라 합니다.
 // l과 pr의 한 줄: [제목, 설명, 코드나 명령, 결과, 1이면 실행하지 않는 글]. 퀴즈의 x:1은 실행하지 않는 문제
 const WORK=CH.length;
 CH.push(
@@ -85,6 +85,39 @@ Q.push(
 {id:'31d',t:'read',x:1,q:'그래프의 한글 제목이 네모(□)로 나옵니다. 무엇을 고쳐야 할까요?',c:['plt.title("월별 매출")'],o:['글꼴 설정','그래프 색','데이터의 순서','파이썬 버전'],e:['기본 글꼴에 한글이 없습니다. rcParams["font.family"]에 한글 글꼴을 넣습니다.']},
 {id:'31e',t:'order',c:['import matplotlib.pyplot as plt','fig, ax = plt.subplots()','bars = ax.bar(["a", "b", "c"], [1, 2, 3])','print(len(bars))'],r:'3',e:['그래프 도구를 불러옵니다.','그림과 그릴 칸을 만듭니다.','막대 세 개를 그립니다.','막대의 수입니다.']}
 );
+// 32장, 33장
+CH.push(
+{n:'엑셀 자동화',d:'반복되는 엑셀 일을 코드에 맡기기',l:[
+ ['openpyxl은 엑셀 파일을 읽고 씁니다','엑셀 프로그램이 없어도 .xlsx 파일을 만들 수 있습니다. 파일(Workbook) 안에 시트가 있고, 시트 안에 "A1" 같은 칸이 있습니다. 먼저 python -m pip install openpyxl로 설치합니다.','from openpyxl import Workbook\nwb = Workbook()\nws = wb.active\nws["A1"] = "이름"\nws.append(["민수", 90])\nprint(ws["A2"].value, ws.max_row)','민수 2'],
+ ['수식은 글자로 넣습니다','"=SUM(...)"을 넣어 두면 엑셀에서 열 때 계산됩니다. 파이썬은 수식을 적기만 하고 계산하지 않으므로, 바로 읽으면 수식 글자가 나옵니다.','from openpyxl import Workbook\nws = Workbook().active\nws.append([10])\nws.append([20])\nws["A3"] = "=SUM(A1:A2)"\nprint(ws["A3"].value)','=SUM(A1:A2)'],
+ ['색과 너비로 보기 좋게','제목 줄을 굵게 하고 열 너비를 맞추면 바로 보고서로 쓸 수 있습니다.','from openpyxl import Workbook\nfrom openpyxl.styles import Font, PatternFill\nws = Workbook().active\nws.append(["상품", "금액"])\nfor c in ws[1]:\n    c.font = Font(bold=True)\n    c.fill = PatternFill("solid", fgColor="DDE5FF")\nws.column_dimensions["A"].width = 20\nprint(ws["A1"].font.bold)','True'],
+ ['계산은 판다스, 꾸미기는 openpyxl','표를 읽고 계산하는 일은 판다스가 편하고, 칸의 모양을 바꾸는 일은 openpyxl이 합니다. ExcelWriter를 쓰면 시트 여러 개를 한 파일에 담을 수 있습니다.','import pandas as pd\na = pd.DataFrame({"x": [1, 2]})\nwith pd.ExcelWriter("r.xlsx") as w:\n    a.to_excel(w, sheet_name="원본", index=False)\n    a.sum().to_frame("합계").to_excel(w, sheet_name="요약")\nprint(pd.ExcelFile("r.xlsx").sheet_names)',"['원본', '요약']"]],
+ pr:[['성적표 만들기','실행한 뒤 폴더에 생긴 grade.xlsx를 엑셀로 열어 보세요. 평균 칸은 엑셀이 계산합니다.','from openpyxl import Workbook\nwb = Workbook()\nws = wb.active\nws.title = "성적"\nws.append(["이름", "국어", "수학", "평균"])\nfor i, (n, k, m) in enumerate([("민수", 90, 80), ("지우", 70, 100)], 2):\n    ws.append([n, k, m, f"=AVERAGE(B{i}:C{i})"])\nwb.save("grade.xlsx")\nprint(ws.max_row - 1, "명 저장")','2 명 저장'],
+  ['기준보다 낮은 칸에 색칠하기','앞에서 만든 파일을 다시 열어 80점보다 낮은 점수에 색을 칠합니다. 원본이 남도록 다른 이름으로 저장합니다.','from openpyxl import load_workbook\nfrom openpyxl.styles import PatternFill\nwb = load_workbook("grade.xlsx")\nred = PatternFill("solid", fgColor="FFC7CE")\nn = 0\nfor row in wb["성적"].iter_rows(min_row=2, min_col=2, max_col=3):\n    for c in row:\n        if c.value < 80:\n            c.fill = red\n            n += 1\nwb.save("grade_check.xlsx")\nprint(n, "칸 표시")','1 칸 표시'],
+  ['여러 엑셀을 한 파일로','부서나 달마다 나뉜 파일을 하나로 모읍니다. 어느 파일에서 왔는지 열로 남겨 두면 나중에 확인하기 쉽습니다.','import pandas as pd\nfrom pathlib import Path\nfor t, v in [("A", 3), ("B", 5)]:\n    pd.DataFrame({"수량": [v, v]}).to_excel(f"team_{t}.xlsx", index=False)\nL = [pd.read_excel(f).assign(파일=f.stem) for f in sorted(Path(".").glob("team_*.xlsx"))]\ndf = pd.concat(L)\ndf.to_excel("all.xlsx", index=False)\nprint(len(df), df["수량"].sum())','4 16']]},
+{n:'웹에서 데이터 받기',d:'API와 JSON 다루기',l:[
+ ['API는 프로그램끼리의 주문 창구','주소로 요청하면 사람이 보는 화면 대신 데이터를 돌려줍니다. 대부분 JSON이라는 글자 모양입니다. requests 라이브러리를 많이 씁니다(python -m pip install requests).','import requests\nr = requests.get("https://api.github.com/repos/python/cpython", timeout=10)\nprint(r.status_code)\nprint(r.json()["language"])','',1],
+ ['JSON은 딕셔너리와 리스트로 바뀝니다','겹겹이 들어 있는 값은 바깥에서부터 하나씩 열고 들어갑니다.','import json\nt = \'{"city": "Seoul", "days": [{"temp": 3}, {"temp": 5}]}\'\nd = json.loads(t)\nprint(d["city"], d["days"][1]["temp"])','Seoul 5'],
+ ['상태 번호로 성공을 확인합니다','200은 성공, 404는 없는 주소, 401과 403은 권한 없음, 500대는 상대 서버의 문제입니다. raise_for_status()를 부르면 실패했을 때 에러로 알려 줍니다.','def check(code):\n    if code == 200: return "성공"\n    if 400 <= code < 500: return "요청이 잘못됨"\n    return "서버 문제"\nprint(check(200), check(404), check(503))','성공 요청이 잘못됨 서버 문제'],
+ ['열쇠(API 키)는 코드에 적지 않습니다','키는 비밀번호와 같습니다. 코드에 적어 인터넷에 올리면 남이 쓸 수 있습니다. 환경 변수에 두고 읽으며, 쓰는 양과 이용 규칙도 꼭 확인합니다.','import os\nkey = os.environ.get("MY_API_KEY", "")\nprint("키 있음" if key else "키 없음")','키 없음']],
+ pr:[['저장소 정보 받아 보기','인터넷이 되는 PC에서 실행합니다. 숫자는 볼 때마다 조금씩 다릅니다.','import requests\nr = requests.get("https://api.github.com/repos/python/cpython", timeout=10)\nr.raise_for_status()\nd = r.json()\nprint(d["full_name"], "별", d["stargazers_count"])','',1],
+  ['받은 데이터를 표로 바꾸기','리스트 안에 딕셔너리가 있는 모양은 판다스로 바로 표가 됩니다.','import json\nimport pandas as pd\nt = \'[{"name": "A", "price": 30}, {"name": "B", "price": 50}]\'\ndf = pd.DataFrame(json.loads(t))\nprint(df["price"].mean(), df.shape)','40.0 (2, 2)'],
+  ['실패해도 멈추지 않게','인터넷은 언제든 끊길 수 있습니다. 시간 제한을 두고 에러를 잡습니다. 아래는 없는 주소라 실패하는 것이 정상입니다.','import requests\ntry:\n    r = requests.get("https://no-such-site.invalid", timeout=5)\n    r.raise_for_status()\nexcept requests.RequestException as e:\n    print("받지 못했습니다:", type(e).__name__)','',1]]}
+);
+Q.push(
+{id:'32a',t:'read',c:['from openpyxl import Workbook','ws = Workbook().active','ws.append(["a", 1])','ws.append(["b", 2])','print(ws["B2"].value)'],o:['2','1','b','a'],e:['엑셀 도구입니다.','새 파일의 첫 시트입니다.','첫 줄에 넣습니다.','둘째 줄에 넣습니다.','B는 둘째 칸, 2는 둘째 줄입니다.']},
+{id:'32b',t:'read',c:['from openpyxl import Workbook','ws = Workbook().active','ws["A1"] = "=1+2"','print(ws["A1"].value)'],o:['=1+2','3','None','1+2'],e:['엑셀 도구입니다.','시트입니다.','수식을 글자로 적습니다.','계산은 엑셀이 열 때 합니다. 파이썬에서는 적은 그대로 나옵니다.']},
+{id:'32c',t:'fill',c:['from openpyxl import Workbook','ws = Workbook().active','ws.___([1, 2, 3])','print(ws.max_column)'],o:['append','add','push','write'],r:'3',e:['엑셀 도구입니다.','시트입니다.','한 줄을 맨 아래에 붙입니다. 리스트와 이름이 같습니다.','세 칸이 찼습니다.']},
+{id:'32d',t:'bug',c:['from openpyxl import Workbook','wb = Workbook()','wb["A1"] = "이름"','print("끝")'],b:2,f:'wb.active["A1"] = "이름"',m:'TypeError: 파일(Workbook)이 아니라 시트에 적어야 합니다.',e:['엑셀 도구입니다.','새 파일입니다.','칸은 시트 안에 있습니다. wb.active로 시트를 먼저 고릅니다.','마칩니다.']},
+{id:'32e',t:'read',x:1,q:'엑셀에서 연 채로 저장하려니 이런 에러가 납니다. 어떻게 할까요?',c:['wb.save("grade.xlsx")','PermissionError: [Errno 13] Permission denied'],o:['엑셀에서 그 파일을 닫는다','파이썬을 다시 설치한다','파일을 더 크게 만든다','수식을 지운다'],e:['파일을 저장합니다.','윈도우에서는 엑셀이 열고 있는 파일을 덮어쓸 수 없습니다. 닫고 다시 실행하세요.']},
+{id:'33a',t:'read',c:['import json','d = json.loads(\'{"a": {"b": [7, 8]}}\')','print(d["a"]["b"][0])'],o:['7','8','[7, 8]','b'],e:['JSON 도구입니다.','겹겹이 들어 있는 데이터입니다.','a를 열고, b를 열고, 0번을 꺼냅니다.']},
+{id:'33b',t:'read',x:1,q:'요청했더니 404가 나왔습니다. 무슨 뜻일까요?',c:['r.status_code','404'],o:['그 주소에 아무것도 없다','성공했다','인터넷이 끊겼다','비밀번호가 맞다'],e:['상태 번호입니다.','404는 찾을 수 없음입니다. 주소를 확인하세요.']},
+{id:'33c',t:'fill',c:['import json','t = \'{"n": 3}\'','d = json.___(t)','print(d["n"] + 1)'],o:['loads','dumps','str','open'],r:'4',e:['JSON 도구입니다.','글자로 된 JSON입니다.','글자를 딕셔너리로 바꾸는 것은 loads, 반대는 dumps입니다.','숫자로 계산됩니다.']},
+{id:'33d',t:'read',x:1,q:'이 코드를 인터넷에 올리면 왜 위험할까요?',c:['API_KEY = "abcd-1234-비밀"'],o:['남이 내 키를 쓸 수 있어서','코드가 느려져서','글자가 길어서','따옴표가 있어서'],e:['키는 비밀번호와 같습니다. 환경 변수나, 올리지 않는 파일에 따로 둡니다. 이미 올렸다면 새 키로 바꿔야 합니다.']},
+{id:'33e',t:'order',c:['import json','d = json.loads(\'[{"v": 5}, {"v": 9}]\')','top = max(x["v"] for x in d)','print(top)'],r:'9',e:['JSON 도구입니다.','글자를 리스트로 바꿉니다.','v만 꺼내 가장 큰 것을 찾습니다.','9입니다.']}
+);
+// 블록 맞추기에서 결과가 똑같이 나오는 다른 순서도 정답으로 봅니다(test/check.py가 모든 순서를 실행해 확인)
+for(const[id,...alt]of[['13e','0,2,1,3','0,2,3,1'],['14e','0,3,4,1,2,5,6,7'],['15e','2,3,4,0,1'],['17e','1,0,2,3,4'],['18e','1,0,2,3'],['21e','0,1,3,2,4','0,1,2,4,3','0,1,3,4,2','0,1,4,2,3','0,1,4,3,2','4,0,1,2,3','4,0,1,3,2'],['24e','1,2,3,4,0,5'],['25e','1,0,2,3,4']])Q.find(q=>q.id===id).alt=alt;
 GROUPS.splice(GROUPS.length-1,0,...CH.slice(WORK).map(c=>c.n));
 for(const m of MS)if(/^(m10|n18)/.test(m.id))m.c=CH.length;   // 종합 프로젝트는 항상 마지막 묶음
 STAGE.at(-1).z=WORK;STAGE.push({n:'실무',a:WORK,z:CH.length,d:'PC에서 진짜 도구 쓰기'});

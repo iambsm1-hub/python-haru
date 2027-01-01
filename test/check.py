@@ -1,23 +1,23 @@
 """dump.js가 내보낸 문제의 답을 진짜 파이썬으로 확인합니다: python check.py 파일 (pandas, numpy, matplotlib 필요)"""
-import collections, contextlib, io, json, os, sys, tempfile, threading
+import collections, contextlib, io, itertools, json, os, sys, tempfile, threading
 import logging, matplotlib; matplotlib.use("Agg"); logging.getLogger("matplotlib.font_manager").disabled = True
 import matplotlib.pyplot as plt
 plt.show = lambda *a, **k: None
 data = json.load(open(sys.argv[1], encoding="utf-8")); os.chdir(tempfile.mkdtemp())
 tidy = lambda t: "\n".join(l.rstrip() for l in t.split("\n")).strip()
-fail = []
+fail = []; tried = collections.Counter()
 class Stop(Exception): pass
 def run(code):
     buf, n = io.StringIO(), [0]
     def trace(f, e, a):                      # 끝나지 않는 코드 멈추기
         n[0] += 1
-        if n[0] > 60000: raise Stop
+        if n[0] > 20000: raise Stop
         return trace
     try:
         prog = compile(code, "<q>", "exec")
         with contextlib.redirect_stdout(buf):
             g = {"__name__": "__main__"}
-            if "pandas" in code or "numpy" in code or "matplotlib" in code: exec(prog, g)
+            if any(m in code for m in ("pandas", "numpy", "matplotlib", "openpyxl")): exec(prog, g)
             else:
                 sys.settrace(trace)
                 try: exec(prog, g)
@@ -42,10 +42,16 @@ def check(q):
     elif q["t"] == "order":
         out, err = run(code)
         if out != tidy(q["r"]) or err: bad(f"{out!r} {err}")
+        tried[q["id"].rsplit(":", 1)[0]] += 1
+        if not q.get("g") or tried[q["id"].rsplit(":", 1)[0]] <= 5:          # 결과가 같은 다른 순서 찾기
+            L, want = q["c"], set()
+            for p in itertools.permutations(range(len(L))):
+                if [L[i] for i in p] != L and run("\n".join(L[i] for i in p)) == (tidy(q["r"]), None): want.add(",".join(map(str, p)))
+            if want != set(q.get("alt", [])): bad(f"다른 정답 {sorted(want)}")
     else:
         c = list(q["c"]); c[q["b"]] = q["f"]; before, e0 = run(code); after, e1 = run("\n".join(c))
         if e1 or (before == after and not e0): bad(f"고친 코드 {after!r} {e1}")
-for q in data["out"] + data["bank"]: check(q)
+for q in data["out"] + data["bank"] + data["order"]: check(q)
 for c in data["ch"]:
     for kind, rows in (("개념", c["l"]), ("실습", c.get("pr", []))):
         for r in rows:
