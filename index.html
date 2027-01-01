@@ -49,6 +49,13 @@ pre,.code{font:500 .95rem/1.75 var(--mono)}
 .prb{padding:14px 0 18px;border-bottom:1px solid var(--line)}.even{grid-template-columns:1fr 1fr!important;margin-top:0}
 .wk{margin:26px 0 4px}.look{background:var(--bg)}
 #knew{padding:10px 16px}#knew small{display:block;font-weight:500;font-size:.82rem}
+/* 개념 그림 */
+.fig{background:var(--card);border-radius:16px;padding:16px 12px;margin:0 0 14px;text-align:center}.les .fig p{margin:10px 0 0;font-size:.9rem;color:var(--mut)}
+.fr{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px 6px}.fr+.fr{margin-top:14px}
+.bx small,.ar small,.pl small{display:block;font-size:.8rem;line-height:1.5;color:var(--mut)}.bx b{display:block;min-width:2.9em;padding:7px 10px;border-radius:12px;border:2px solid var(--mut);background:var(--bg);font:600 1rem/1.5 var(--mono);white-space:pre}.bx.on b{border-color:var(--hit);box-shadow:0 0 0 2px var(--hit) inset}.bx.dim{opacity:.55}.bx.dim b{border-style:dashed}
+.ar{font-size:1.25rem;line-height:1.3;padding-bottom:7px;color:var(--blue)}.fs{font:600 1rem/1.5 var(--mono);padding-bottom:9px}
+.fig table{border-collapse:collapse;margin:0 auto;font:500 .92rem/1.5 var(--mono)}.fr table{margin:0}.fig th,.fig td{padding:5px 11px;border-bottom:1px solid var(--line);text-align:center}.fig th{color:var(--blue);font-weight:600}.fig tr.on td{background:var(--tint);color:var(--blue);font-weight:700}
+.pl{width:min(46%,150px)}.pl svg{width:100%;height:auto;display:block;fill:var(--hit);stroke:none}.pl .ax{fill:none;stroke:var(--mut);stroke-width:1.5}.pl .ln{fill:none;stroke:var(--blue);stroke-width:3}
 /* 한 줄씩 따라가기 */
 .wb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:22px;background:var(--tint);color:var(--blue);font-weight:650;font-size:.95rem}.wb svg{width:20px;height:20px}
 .code.wcode{position:relative;flex:none;max-height:38vh;overflow:auto;padding:12px 0;margin-bottom:12px}main:has(#wcode){min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}#wcode~.act{margin-top:auto}.wcode .l{padding:0 14px 0 calc(3.2em + 1.6em);text-indent:-1.6em;position:relative}.wcode .l>b{position:absolute;left:14px;text-indent:0;font-weight:400;opacity:.6}.wcode .on{background:#3a4496;box-shadow:inset 5px 0 var(--hit)}.wcode .on>b{opacity:1;font-weight:700}
@@ -160,6 +167,7 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 <script src="deep.js"></script>
 <script src="gen.js"></script>
 <script src="walk.js"></script>
+<script src="fig.js"></script>
 <script src="code-gen.js"></script>
 <script src="game.js"></script>
 <script src="easy.js"></script>
@@ -168,7 +176,7 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 const KIND={read:['실행 결과 맞히기','이 코드를 실행하면 무엇이 나올까요?'],bug:['버그 찾기','잘못된 줄을 찾아 누르세요.'],fill:['빈칸 채우기','결과가 아래처럼 나오려면 빈칸에 무엇이 들어가야 할까요?'],order:['코드 블록 맞추기','결과가 아래처럼 나오도록 블록을 순서대로 누르세요.']};
 
 // ───────── 상태와 저장 ─────────
-const VER=11;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
+const VER=12;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
 const APP=window.HaruApp;   // 안드로이드 앱 안에서만 있습니다
 const upState=()=>{try{return JSON.parse(APP.update('status'))}catch{return{}}};
 const upText=()=>{const u=upState();return u.last?'마지막 확인: '+new Date(u.last).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'앱을 열 때 자동으로 확인합니다.'};
@@ -485,9 +493,9 @@ function walkb(S,L){const s=S[V.i],ch=new Set(WALK.diff(s,S[V.i-1]).map(x=>x[0])
 const wgo=n=>{if(V.v!=='walk'||!V.S?.length)return;V.i=Math.max(0,Math.min(V.S.length-1,n));draw()};
 addEventListener('keydown',e=>{if(V.v==='walk'&&e.target.id!=='wr'&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();wgo(V.i+(e.key==='ArrowRight'?1:-1))}});
 // 자주 하는 실수
-const oops=c=>OOPS[c]?`<h2 class="wk">자주 하는 실수</h2>${OOPS[c].map(([a,x,b,y,t],i)=>{const er=/^\w+Error$/.test(x);return `<section class="oops"><p>${esc(t)}</p><p class="kind no">이렇게 쓰면</p><div class="code">${lines(a)}</div><div class="res">${er?`${x}: ${(ERR[x]||ERR.NameError)[0]}`:esc(x)||'아무것도 나오지 않습니다'}</div><p class="kind yes">이렇게 고칩니다</p><div class="code">${lines(b)}</div><div class="res">${esc(y)}</div>${wbtn('o'+i)}</section>`}).join('')}`:'';
+const oops=c=>OOPS[c]?`<h2 class="wk">자주 하는 실수</h2>${OOPS[c].map(([a,x,b,y,t],i)=>{const er=/^\w+Error$/.test(x);return `<section class="oops"><p>${esc(t)}</p><p class="kind no">이렇게 쓰면</p><div class="code">${lines(a)}</div><div class="res">${er&&ERR[x]?`${x}: ${ERR[x][0]}`:esc(x)||'아무것도 나오지 않습니다'}</div><p class="kind yes">이렇게 고칩니다</p><div class="code">${lines(b)}</div>${y?`<div class="res">${esc(y)}</div>`:''}${can(c)?wbtn('o'+i):''}</section>`}).join('')}`:'';
 function lesson(){const c=CH[V.c];return `<main><div class="bar"><button id="quit" aria-label="닫기">${ic('x')}</button></div><p class="tag">${V.c+1}장 개념</p><h1 tabindex="-1">${c.n}</h1>
- ${c.l.map(([h,t,k,o],i)=>`<section class="les"><h3>${esc(h)}</h3><p>${esc(t)}</p><div class="code">${lines(k)}</div>${o?`<div class="res">${esc(o)}</div>`:''}${o&&can(V.c)?wbtn('l'+i):''}</section>`).join('')}${oops(V.c)}
+ ${c.l.map(([h,t,k,o],i)=>`<section class="les"><h3>${esc(h)}</h3><p>${esc(t)}</p>${FIG[V.c+'-'+i]||''}<div class="code">${lines(k)}</div>${o?`<div class="res">${esc(o)}</div>`:''}${o&&can(V.c)?wbtn('l'+i):''}</section>`).join('')}${oops(V.c)}
  <div class="act"><button class="go" id="${V.from?'backm':'solve'}">${V.from?'풀던 문제로 돌아가기':'문제 풀기'}</button></div></main>`}
 function quiz(){const q=find(V.ids[V.i]),D=V.done,ok=D&&right(q);let b='';
  if(q.o)b=`${q.t==='fill'?`<p class="kind">나와야 하는 결과</p><div class="code">${esc(q.r)}</div><p class="kind">코드</p>`:''}<div class="code">${lines(q.c.join('\n'))}</div><div class="opts">${V.perm.map(i=>`<button id="o${i}" data-p="${i}" aria-pressed="${V.pick===i}" ${D?'disabled':''} class="${D?(i===0?'ok':V.pick===i?'no':''):V.pick===i?'sel':''}">${esc(q.o[i])}</button>`).join('')}</div>`;
@@ -501,9 +509,11 @@ function quiz(){const q=find(V.ids[V.i]),D=V.done,ok=D&&right(q);let b='';
  return `<main><div class="bar"><button id="quit" aria-label="닫기">${ic('x')}</button><div><i style="width:${(V.i+D)/V.ids.length*100}%"></i></div><span>${V.i+1}/${V.ids.length}</span></div>
  <p class="tag">${q.x?'도구 사용법':KIND[q.t][0]} · ${chap(q)+1}장${q.g?' · 새 문제':''}</p><h2 tabindex="-1">${esc(q.q||KIND[q.t][1])}</h2>${b}${fb}
  <div class="act">${D?`<button class="go" id="next">${V.i+1<V.ids.length?'다음 문제':'결과 보기'}</button>`:`<button class="go" id="check" ${ready?'':'disabled'}>확인</button>`}</div></main>`}
-const refs=w=>{w=w.trim().toLowerCase();const L=REF.filter(r=>r.join(' ').toLowerCase().includes(w));return L.map((r,i)=>`${i&&L[i-1][0]===r[0]?'':`<h2>${r[0]}</h2>`}<section class="ref"><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p><div class="code">${lines(r[3])}</div>${r[5]?'':`<div class="res">${esc(r[4])}</div><div class="help" style="margin:0"><button data-try="${REF.indexOf(r)}">실습장에서 바꿔 보기</button></div>`}</section>`).join('')||'<p>찾는 내용이 없습니다. 다른 말로 찾아보세요.</p>'};
-function refv(){return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">찾아보기</h1><p>자주 쓰는 명령 ${REF.length}개를 예제와 함께 모았습니다.</p></div></header><main class="sec">
- <label for="find" style="margin-top:0">검색 <small>예: 정렬, 쉼표, split</small></label><input class="in2" id="find" type="search" autocapitalize="off" autocomplete="off" value="${esc(V.find||'')}"><div id="refs">${refs(V.find||'')}</div></main></div>${tabs('ref')}`}
+// 에러 사전: 앱이 쓰는 우리말 풀이와, 그 에러가 나는 '자주 하는 실수'를 함께 보여줍니다
+const errs=w=>{const L=Object.entries(ERR).filter(([k,x])=>/Error$/.test(k)&&(k+x.join(' ')+' 에러 오류 error').toLowerCase().includes(w));return L.length?`<h2>에러 메시지</h2>${L.map(([k,[h,t]])=>{const c=OOPS.findIndex(a=>a.some(o=>o[1]===k)),o=OOPS[c]?.find(o=>o[1]===k);return `<section class="ref"><h3>${k}</h3><p><b>${h}.</b> ${esc(t)}</p>${o?`<p class="kind">이런 코드에서 납니다 (${c+1}장)</p><div class="code">${lines(o[0])}</div><p class="kind">고친 코드</p><div class="code">${lines(o[2])}</div>`:''}</section>`}).join('')}`:''};
+const refs=w=>{w=w.trim().toLowerCase();const L=REF.filter(r=>r.join(' ').toLowerCase().includes(w));return L.map((r,i)=>`${i&&L[i-1][0]===r[0]?'':`<h2>${r[0]}</h2>`}<section class="ref"><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p><div class="code">${lines(r[3])}</div>${r[5]?'':`<div class="res">${esc(r[4])}</div><div class="help" style="margin:0"><button data-try="${REF.indexOf(r)}">실습장에서 바꿔 보기</button></div>`}</section>`).join('')+errs(w)||'<p>찾는 내용이 없습니다. 다른 말로 찾아보세요.</p>'};
+function refv(){return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">찾아보기</h1><p>자주 쓰는 명령 ${REF.length}개를 예제와 함께 모았습니다. 에러 이름으로도 찾을 수 있습니다.</p></div></header><main class="sec">
+ <label for="find" style="margin-top:0">검색 <small>예: 정렬, split, KeyError</small></label><input class="in2" id="find" type="search" autocapitalize="off" autocomplete="off" value="${esc(V.find||'')}"><div id="refs">${refs(V.find||'')}</div></main></div>${tabs('ref')}`}
 // 이번에 틀린 단원을 모아 바로 다시 볼 수 있게 합니다
 function weak(){const m={};for(const[c,y]of V.log||[]){m[c]??=[0,0];m[c][y]++}const L=Object.entries(m).filter(x=>x[1][0]).sort((a,b)=>b[1][0]-a[1][0]).slice(0,4);return L.length&&V.st===undefined?`<h2 class="wk">다시 볼 단원</h2>${L.map(([c,[n,y]])=>`<button class="ch" data-ch="${c}"><u>${+c+1}</u><span><b>${CH[c].n}</b><small>${n+y}문제 중 ${n}개 틀림</small></span>${ic('go')}</button>`).join('')}`:''}
 function result(){const n=V.ids.length,w=wrong().length,t=V.t,ok=t!==undefined&&V.ok>=PASS,nm=nextM();return `<main class="sec">${ok||V.ok===n?party():''}<p class="tag">${esc(V.title)}</p><h1 tabindex="-1">${t!==undefined?ok?STAGE[t].n+' 단계를 통과했습니다':'조금만 더 하면 됩니다':V.ok===n?'모두 맞혔습니다':'끝까지 풀었습니다'}</h1>

@@ -68,6 +68,11 @@ def solve(code, t):                          # 코딩 문제: 입력을 넣거�
         return tidy(buf.getvalue())
     except BaseException as e: return "에러 " + type(e).__name__ + " " + str(e)
 import re
+for c, a, x, g, y, why in data["oops"]:                       # 실무·심화의 자주 하는 실수
+    out, err = run(a)
+    if (err != x) if re.fullmatch(r"\w+Error", x) else (err or out != x): fail.append(f"실수 {c}장 {x!r} 실제 {out!r} {err} :: {a}")
+    out, err = run(g)
+    if err or out != y: fail.append(f"실수 고침 {c}장 {out!r} {err} :: {g}")
 for m in data["mk"]:
     want = [t.get("v", tidy(t.get("o", ""))) for t in m["T"]]; code = "\n".join(m["a"])
     for t, w in zip(m["T"], want):

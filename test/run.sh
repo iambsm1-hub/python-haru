@@ -4,7 +4,7 @@
 cd "$(dirname "$0")"; PY=${PY:-python3}; O=$(mktemp -d); bash ../android/release.sh > /dev/null
 (node dump.js 80 "$O/d.json" && "$PY" check.py "$O/d.json") > "$O/gen" 2>&1 & P="$!"
 for i in 0 1 2; do timeout 110 node content.js $i 3 > "$O/content$i" 2>&1 & P="$P $!"; done
-for i in flow app look games code walk; do timeout 110 node ui.js $i $SHOTS > "$O/$i" 2>&1 & P="$P $!"; done
+for i in flow app look games code walk fig; do timeout 110 node ui.js $i $SHOTS > "$O/$i" 2>&1 & P="$P $!"; done
 timeout 110 node ui.js games snake > "$O/snake" 2>&1 & P="$P $!"
 R=0; for p in $P; do wait "$p" || R=1; done
-tail -n 40 "$O"/{gen,content0,content1,content2,flow,app,look,games,snake,code,walk}; [ $R = 0 ] && echo "모두 통과" || echo "실패가 있습니다"; exit $R
+tail -n 40 "$O"/{gen,content0,content1,content2,flow,app,look,games,snake,code,walk,fig}; [ $R = 0 ] && echo "모두 통과" || echo "실패가 있습니다"; exit $R
