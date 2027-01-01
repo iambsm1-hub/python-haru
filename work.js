@@ -1,4 +1,4 @@
-// 26장~33장(실무): VS Code, pip, 외부 라이브러리. 앱 안에서는 실행할 수 없어 PC에서 따라 합니다.
+// 26장~35장(실무): VS Code, pip, 외부 라이브러리. 앱 안에서는 실행할 수 없어 PC에서 따라 합니다.
 // l과 pr의 한 줄: [제목, 설명, 코드나 명령, 결과, 1이면 실행하지 않는 글]. 퀴즈의 x:1은 실행하지 않는 문제
 const WORK=CH.length;
 CH.push(
@@ -116,6 +116,38 @@ Q.push(
 {id:'33d',t:'read',x:1,q:'이 코드를 인터넷에 올리면 왜 위험할까요?',c:['API_KEY = "abcd-1234-비밀"'],o:['남이 내 키를 쓸 수 있어서','코드가 느려져서','글자가 길어서','따옴표가 있어서'],e:['키는 비밀번호와 같습니다. 환경 변수나, 올리지 않는 파일에 따로 둡니다. 이미 올렸다면 새 키로 바꿔야 합니다.']},
 {id:'33e',t:'order',c:['import json','d = json.loads(\'[{"v": 5}, {"v": 9}]\')','top = max(x["v"] for x in d)','print(top)'],r:'9',e:['JSON 도구입니다.','글자를 리스트로 바꿉니다.','v만 꺼내 가장 큰 것을 찾습니다.','9입니다.']}
 );
+// 34장, 35장
+CH.push(
+{n:'Git과 GitHub',d:'코드의 지난 모습을 저장하고 되돌리기',l:[
+ ['Git은 코드의 저장 지점 기록기','게임의 세이브처럼, 잘 되던 때를 저장해 두고 언제든 비교하거나 돌아갈 수 있습니다. 저장 하나를 커밋이라고 합니다. Git은 내 PC에서 쓰는 도구이고, GitHub는 그 기록을 올려 두는 인터넷 창고입니다.','1. git-scm.com 에서 Git 설치\n2. 터미널에서 이름과 이메일 정하기(처음 한 번)\n\ngit config --global user.name "내이름"\ngit config --global user.email "나@example.com"','',1],
+ ['고르고(add), 저장합니다(commit)','바뀐 파일 가운데 이번에 저장할 것을 add로 고르고, commit으로 저장합니다. 메시지에는 무엇을 왜 바꿨는지 적습니다.','git init                     이 폴더에서 시작\ngit status                   지금 상태 보기\ngit add hello.py             저장할 파일 고르기\ngit commit -m "인사 추가"     저장하기\ngit log --oneline            기록 보기','',1],
+ ['VS Code에서는 버튼으로 합니다','왼쪽의 가지 모양 아이콘(소스 제어, Ctrl+Shift+G)을 누르면 바뀐 파일이 보입니다. + 를 누르면 add, 메시지를 쓰고 커밋 버튼을 누르면 commit입니다. 파일을 누르면 바뀐 줄을 색으로 보여줍니다.','초록색 줄   새로 쓴 줄\n빨간색 줄   지운 줄','',1],
+ ['올리지 않을 것은 .gitignore에','가상환경 폴더, 비밀번호나 키가 든 파일, 큰 데이터는 올리지 않습니다. .gitignore 파일에 이름을 적어 두면 Git이 무시합니다. 이미 커밋한 비밀은 적어도 기록에 남으므로, 키를 새로 바꿔야 합니다.','.venv/\n__pycache__/\n.env\n*.xlsx','',1],
+ ['push로 올리고 pull로 받습니다','내 PC의 커밋을 GitHub로 올리는 것이 push, GitHub의 새 커밋을 받아 합치는 것이 pull, 처음 통째로 받아오는 것이 clone입니다.','git clone 주소      처음 받아오기\ngit pull           새 내용 받기\ngit push           내 커밋 올리기','',1]],
+ pr:[['첫 커밋 만들기','연습 폴더를 VS Code로 열고 터미널에 한 줄씩 입력합니다. hello.py가 있어야 합니다. 마지막 줄에서 방금 저장한 기록이 보이면 성공입니다.','git init\ngit add hello.py\ngit commit -m "첫 저장"\ngit log --oneline','',1],
+  ['바꾸고 비교하기','hello.py를 조금 고쳐 저장한 뒤 입력하세요. + 는 새로 쓴 줄, - 는 지운 줄입니다. 화면이 멈춘 것처럼 보이면 q를 누릅니다.','git diff\ngit add hello.py\ngit commit -m "인사말 바꿈"','',1],
+  ['.gitignore 만들기','파이썬으로 파일을 만들어도 됩니다. 만든 뒤 git status를 해 보면 .venv가 목록에서 사라집니다.','from pathlib import Path\nPath(".gitignore").write_text(".venv/\\n__pycache__/\\n.env\\n", encoding="utf-8")\nprint(Path(".gitignore").read_text(encoding="utf-8"))','.venv/\n__pycache__/\n.env']]},
+{n:'데이터베이스와 SQL',d:'많은 데이터를 저장하고 골라 꺼내기',l:[
+ ['데이터베이스는 잘 정리된 표의 창고','엑셀 파일이 커지고 여러 프로그램이 함께 쓰면 데이터베이스가 편합니다. SQL은 거기에 부탁하는 말입니다. 파이썬에는 SQLite가 들어 있어 설치하지 않아도 됩니다. ":memory:"는 연습용으로 잠깐 쓰는 창고입니다.','import sqlite3\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE item (name TEXT, price INTEGER)")\ndb.execute("INSERT INTO item VALUES (\'빵\', 2000)")\nprint(db.execute("SELECT * FROM item").fetchall())',"[('빵', 2000)]"],
+ ['SELECT로 고르고 WHERE로 거릅니다','SELECT 뒤에는 꺼낼 열, FROM 뒤에는 표, WHERE 뒤에는 조건, ORDER BY 뒤에는 정렬 기준을 씁니다. DESC는 큰 것부터입니다.','import sqlite3\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE item (name TEXT, price INTEGER)")\ndb.executemany("INSERT INTO item VALUES (?, ?)", [("빵", 2000), ("우유", 1500), ("잼", 4000)])\nfor row in db.execute("SELECT name FROM item WHERE price >= 2000 ORDER BY price DESC"):\n    print(row[0])','잼\n빵'],
+ ['값은 반드시 ? 자리에 넣습니다','값을 글자로 이어 붙이면, 누군가 이상한 글자를 넣어 데이터를 지우거나 훔칠 수 있습니다(SQL 주입). ? 를 쓰면 값은 값으로만 다뤄집니다.','import sqlite3\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE user (name TEXT)")\nname = "x\' OR \'1\'=\'1"\ndb.execute("INSERT INTO user VALUES (?)", ("민수",))\nprint(db.execute("SELECT * FROM user WHERE name = ?", (name,)).fetchall())','[]'],
+ ['GROUP BY는 묶어서 계산합니다','판다스의 groupby와 같습니다. SUM, COUNT, AVG, MAX를 함께 씁니다. 판다스의 read_sql로 결과를 바로 표로 받을 수도 있습니다.','import sqlite3\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE sale (item TEXT, n INTEGER)")\ndb.executemany("INSERT INTO sale VALUES (?, ?)", [("빵", 3), ("우유", 5), ("빵", 4)])\nprint(db.execute("SELECT item, SUM(n) FROM sale GROUP BY item ORDER BY item").fetchall())',"[('빵', 7), ('우유', 5)]"]],
+ pr:[['파일로 저장하기','shop.db라는 파일이 생깁니다. commit()을 해야 파일에 남습니다. 두 번 실행하면 두 줄이 더 쌓이므로, 처음에 표를 지우고 시작합니다.','import sqlite3\ndb = sqlite3.connect("shop.db")\ndb.execute("DROP TABLE IF EXISTS sale")\ndb.execute("CREATE TABLE sale (day TEXT, item TEXT, n INTEGER)")\ndb.executemany("INSERT INTO sale VALUES (?, ?, ?)", [("1/1", "빵", 3), ("1/2", "빵", 4), ("1/2", "우유", 2)])\ndb.commit()\nprint(db.execute("SELECT COUNT(*) FROM sale").fetchone()[0], "줄")\ndb.close()','3 줄'],
+  ['다시 열어 요약하기','앞에서 만든 파일을 열어 날마다 몇 개 팔렸는지 봅니다.','import sqlite3\ndb = sqlite3.connect("shop.db")\nfor day, n in db.execute("SELECT day, SUM(n) FROM sale GROUP BY day ORDER BY day"):\n    print(day, n)\ndb.close()','1/1 3\n1/2 6'],
+  ['판다스로 바로 읽기','SQL의 결과를 표로 받으면 그래프나 엑셀로 이어 갈 수 있습니다.','import sqlite3\nimport pandas as pd\ndb = sqlite3.connect("shop.db")\ndf = pd.read_sql("SELECT item, SUM(n) AS total FROM sale GROUP BY item ORDER BY total", db)\nprint(df["total"].tolist())\ndb.close()','[2, 7]']]}
+);
+Q.push(
+{id:'34a',t:'read',x:1,q:'바뀐 파일을 저장 지점으로 남기는 명령의 순서는?',c:['고르기 → 저장하기'],o:['git add → git commit','git commit → git add','git push → git add','git log → git commit'],e:['add로 이번에 저장할 파일을 고르고, commit으로 저장합니다.']},
+{id:'34b',t:'read',x:1,q:'이 명령을 하면 어떻게 될까요?',c:['git push'],o:['내 커밋이 GitHub에 올라간다','GitHub의 새 내용을 받는다','바뀐 내용이 모두 지워진다','새 폴더가 생긴다'],e:['push는 밀어 올리기, pull은 당겨 받기입니다.']},
+{id:'34c',t:'read',x:1,q:'.gitignore에 꼭 적어야 할 것은?',c:['hello.py','.env      # API 키가 들어 있음','README.md'],o:['.env','hello.py','README.md','모두 적는다'],e:['코드는 올립니다.','비밀이 든 파일은 올리면 안 됩니다.','설명 파일은 올립니다.']},
+{id:'34d',t:'read',x:1,q:'가장 좋은 커밋 메시지는?',c:['git commit -m "???"'],o:['빈 파일을 열 때 나던 에러 고침','수정','ㅁㄴㅇㄹ','최종_진짜최종'],e:['나중에 기록만 보고도 무엇을 왜 바꿨는지 알 수 있어야 합니다.']},
+{id:'34e',t:'read',x:1,q:'이미 커밋해 GitHub에 올린 비밀 키, 어떻게 해야 할까요?',c:['API_KEY = "abcd-1234"   # 어제 push 함'],o:['그 키를 쓰지 못하게 하고 새로 발급받는다','그 줄만 지우고 다시 커밋한다','.gitignore에 적는다','파일 이름을 바꾼다'],e:['지난 기록에 그대로 남아 있어 누구나 볼 수 있습니다. 새 키로 바꾸는 것이 가장 먼저입니다.']},
+{id:'35a',t:'read',c:['import sqlite3','db = sqlite3.connect(":memory:")','db.execute("CREATE TABLE t (n INTEGER)")','db.executemany("INSERT INTO t VALUES (?)", [(5,), (9,), (2,)])','print(db.execute("SELECT MAX(n) FROM t").fetchone())'],o:['(9,)','9','[9]','(5,)'],e:['데이터베이스 도구입니다.','연습용 창고를 엽니다.','n이라는 열이 있는 표입니다.','세 줄을 넣습니다.','결과 한 줄은 튜플로 나옵니다. 값만 꺼내려면 [0]을 붙입니다.']},
+{id:'35b',t:'fill',c:['import sqlite3','db = sqlite3.connect(":memory:")','db.execute("CREATE TABLE t (n INTEGER)")','db.executemany("INSERT INTO t VALUES (?)", [(5,), (9,), (2,)])','print(db.execute("SELECT n FROM t ___ n > 4 ORDER BY n").fetchall())'],o:['WHERE','IF','FROM','GROUP BY'],r:'[(5,), (9,)]',e:['도구를 불러옵니다.','창고를 엽니다.','표를 만듭니다.','세 줄을 넣습니다.','조건은 WHERE 뒤에 씁니다.']},
+{id:'35c',t:'read',x:1,q:'왜 위험한 코드일까요?',c:['name = input()','db.execute("SELECT * FROM user WHERE name = \'" + name + "\'")'],o:['입력한 글자가 명령으로 실행될 수 있어서','코드가 길어서','input이 느려서','SELECT가 데이터를 지워서'],e:['누가 무엇을 넣을지 모릅니다.','값은 이어 붙이지 말고 ? 자리에 넣어야 합니다.']},
+{id:'35d',t:'bug',c:['import sqlite3','db = sqlite3.connect(":memory:")','db.execute("CREATE TABLE t (name TEXT)")','db.execute("INSERT INTO t VALUES (?)", "민수")','print(db.execute("SELECT name FROM t").fetchone()[0])'],b:3,f:'db.execute("INSERT INTO t VALUES (?)", ("민수",))',m:'ProgrammingError: ? 는 하나인데 글자 두 개(민, 수)를 준 것으로 봅니다.',e:['도구를 불러옵니다.','창고를 엽니다.','표를 만듭니다.','값은 튜플로 줍니다. 하나일 때는 쉼표를 꼭 붙입니다.','이름을 꺼냅니다.']},
+{id:'35e',t:'order',c:['import sqlite3','db = sqlite3.connect(":memory:")','db.execute("CREATE TABLE t (n INTEGER)")','db.execute("INSERT INTO t VALUES (7)")','print(db.execute("SELECT n FROM t").fetchone()[0])'],r:'7',e:['도구를 불러옵니다.','창고를 엽니다.','먼저 표를 만들어야','값을 넣을 수 있습니다.','꺼내 봅니다.']}
+);
 // 블록 맞추기에서 결과가 똑같이 나오는 다른 순서도 정답으로 봅니다(test/check.py가 모든 순서를 실행해 확인)
 for(const[id,...alt]of[['13e','0,2,1,3','0,2,3,1'],['14e','0,3,4,1,2,5,6,7'],['15e','2,3,4,0,1'],['17e','1,0,2,3,4'],['18e','1,0,2,3'],['21e','0,1,3,2,4','0,1,2,4,3','0,1,3,4,2','0,1,4,2,3','0,1,4,3,2','4,0,1,2,3','4,0,1,3,2'],['24e','1,2,3,4,0,5'],['25e','1,0,2,3,4']])Q.find(q=>q.id===id).alt=alt;
 GROUPS.splice(GROUPS.length-1,0,...CH.slice(WORK).map(c=>c.n));
@@ -127,5 +159,7 @@ REF.push(
 ['PC에서','python -m venv .venv','이 폴더만의 가상환경을 만듭니다.','python -m venv .venv','',1],
 ['PC에서','pd.read_csv("파일")','CSV 파일을 표로 읽습니다.','import pandas as pd\ndf = pd.read_csv("sales.csv")\nprint(df.head())','',1],
 ['PC에서','df.groupby("열")','같은 값끼리 묶어 계산합니다.','df.groupby("상품")["금액"].sum()','',1],
+['PC에서','git add / git commit','바뀐 파일을 고르고 저장 지점을 남깁니다.','git add hello.py\ngit commit -m "인사 추가"','',1],
+['모듈','sqlite3','설치 없이 쓰는 데이터베이스입니다. 값은 ? 자리에 넣습니다.','PC에서 해 보세요\n\ndb = sqlite3.connect("shop.db")\ndb.execute("SELECT * FROM t WHERE n > ?", (3,))','',1],
 ['PC에서','VS Code 단축키','F5 디버깅, F9 중단점, F10 한 줄 실행, F2 이름 바꾸기, Ctrl+/ 주석','Ctrl + Shift + P   명령 팔레트\nCtrl + `           터미널','',1]
 );

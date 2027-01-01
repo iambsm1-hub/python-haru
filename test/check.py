@@ -51,6 +51,33 @@ def check(q):
     else:
         c = list(q["c"]); c[q["b"]] = q["f"]; before, e0 = run(code); after, e1 = run("\n".join(c))
         if e1 or (before == after and not e0): bad(f"고친 코드 {after!r} {e1}")
+def solve(code, t):                          # 코딩 문제: 입력을 넣거나 함수를 불러 결과를 얻습니다
+    buf, rows = io.StringIO(), t.get("i", "").split("\n"); g = {"__name__": "__main__", "input": lambda p="": rows.pop(0)}; n = [0]
+    def trace(f, e, a):
+        n[0] += 1
+        if n[0] > 20000: raise Stop
+        return trace
+    try:
+        prog = compile(code, "<m>", "exec")
+        with contextlib.redirect_stdout(buf):
+            sys.settrace(trace)
+            try:
+                exec(prog, g)
+                if "x" in t: return repr(eval(t["x"], g))
+            finally: sys.settrace(None)
+        return tidy(buf.getvalue())
+    except BaseException as e: return "에러 " + type(e).__name__ + " " + str(e)
+import re
+for m in data["mk"]:
+    want = [t.get("v", tidy(t.get("o", ""))) for t in m["T"]]; code = "\n".join(m["a"])
+    for t, w in zip(m["T"], want):
+        got = solve(code, t)
+        if got != w: fail.append(f"{m['id']} {t} 실제 {got!r}")
+    if all(solve(m["s"], t) == w for t, w in zip(m["T"], want)): fail.append(m["id"] + " 처음 코드가 통과")
+    if len(m["a"]) != len(m["e"]): fail.append(f"{m['id']} 해설 수")
+    if not all(re.search(p, code) for p, _ in m.get("need", [])): fail.append(m["id"] + " 모범 답안이 need에 걸림")
+    if re.search("undefined|NaN", json.dumps(m, ensure_ascii=False)): fail.append(m["id"] + " undefined/NaN")
+print("생성 코딩 문제", len(data["mk"]), "틀", len({m["id"].split(":")[1] for m in data["mk"]}), "서로 다른 문제", len({json.dumps([m["q"], m["T"]]) for m in data["mk"]}))
 for q in data["out"] + data["bank"] + data["order"]: check(q)
 for c in data["ch"]:
     for kind, rows in (("개념", c["l"]), ("실습", c.get("pr", []))):
