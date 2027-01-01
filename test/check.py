@@ -73,6 +73,54 @@ for c, a, x, g, y, why in data["oops"]:                       # 실무·심화�
     if (err != x) if re.fullmatch(r"\w+Error", x) else (err or out != x): fail.append(f"실수 {c}장 {x!r} 실제 {out!r} {err} :: {a}")
     out, err = run(g)
     if err or out != y: fail.append(f"실수 고침 {c}장 {out!r} {err} :: {g}")
+# 게임: 로봇과 그림은 고를 수 있는 모든 경우를, 나머지는 정답을 진짜 파이썬으로 확인합니다
+class Found(Exception): pass
+def robot(code, m):
+    p = next([x, y] for y, r in enumerate(m) for x, k in enumerate(r) if k == "S"); D = {"right": (1, 0), "left": (-1, 0), "up": (0, -1), "down": (0, 1)}; n = [0]
+    def rock(d):
+        n[0] += 1
+        if n[0] > 500: raise Stop
+        x, y = p[0] + D[d][0], p[1] + D[d][1]; return not (0 <= y < len(m) and 0 <= x < len(m[0])) or m[y][x] == "#"
+    star = lambda: m[p[1]][p[0]] == "G"
+    def go(d):
+        def f():
+            if rock(d): raise Stop
+            p[0] += D[d][0]; p[1] += D[d][1]
+            if star(): raise Found
+        return f
+    try: exec(code, {**{d: go(d) for d in D}, "rock": rock, "star": star})
+    except Found: return True
+    except Stop: return False
+    return star()
+G = data["game"]
+for k in ("bot", "art"):
+    for i in {x["i"] for x in G[k]}:
+        L = [x for x in G[k] if x["i"] == i]; want = next(x for x in L if x["ans"])
+        win = [x["win"] if k == "bot" else x["o"] == want["o"] for x in L]
+        if not (win[L.index(want)] and not all(win)): fail.append(f"게임 {k} {i + 1}판")
+for x in G["bot"]:
+    if robot(x["c"], x["m"]) != x["win"]: fail.append(f"로봇 {x['i'] + 1}판 {x['win']} :: {x['c']}")
+for x in G["art"] + G["line"]:
+    out, err = run(x["c"]); o = x["o"]
+    if err or out != tidy("\n".join(o) if isinstance(o, list) else o): fail.append(f"게임 코드 {out!r} {err} :: {x['c']}")
+for p in G["box"]:
+    if re.search("undefined|NaN|\\(를\\)|\\(는\\)", json.dumps(p, ensure_ascii=False)) or any(len({s[2], *s[3]}) != len(s[3]) + 1 for s in p["s"]): fail.append(f"상자 보기 {p}")
+    seen, g, last = [], {}, [None]
+    def tr(f, e, a):
+        if f.f_code.co_filename != "<box>" or f.f_code.co_name != "<module>": return None
+        if last[0] is not None and e in ("line", "return"): seen.append((last[0], {k: repr(v) for k, v in f.f_locals.items() if k[:2] != "__"}))
+        if e == "line": last[0] = f.f_lineno - 1
+        return tr
+    prog = compile("\n".join(p["c"]), "<box>", "exec"); sys.settrace(tr)
+    try: exec(prog, g)
+    finally: sys.settrace(None)
+    at = 0
+    for l, v, val, wrong, why in p["s"]:
+        ok = lambda s: s[0] == l and (str(eval(v[1:], {k: eval(x) for k, x in s[1].items() if k != "f"})) if v[0] == "?" else s[1].get(v)) == val
+        while at < len(seen) and not ok(seen[at]): at += 1
+        if at == len(seen): fail.append(f"상자 값 {v}={val} :: {p['c']}"); break
+        at += 1
+print("게임 로봇", len(G["bot"]), "그림", len(G["art"]), "한 줄", len(G["line"]), "상자", len(G["box"]))
 for m in data["mk"]:
     want = [t.get("v", tidy(t.get("o", ""))) for t in m["T"]]; code = "\n".join(m["a"])
     for t, w in zip(m["T"], want):
