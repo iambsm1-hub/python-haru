@@ -1,10 +1,10 @@
 # 파이썬 하루 5문제
 
-한국어로 배우는 파이썬 학습 화면과, 그것을 담은 안드로이드 앱입니다. 17개 단원, 퀴즈 85문제, 코딩 문제 57개, 실습장, 찾아보기가 있습니다.
+한국어로 배우는 파이썬 학습 화면과, 그것을 담은 안드로이드 앱입니다. 21개 단원, 퀴즈 105문제, 코딩 문제 69개, 실습장, 찾아보기가 있습니다.
 
 **앱 설치:** 휴대전화에서 `release/python-haru.apk`를 받아 엽니다. 한 번 설치하면 새 학습 내용은 앱을 열 때 자동으로 받습니다.
 
-- `index.html` 화면, `lessons.js` 1~9장, `more.js` 10~17장과 찾아보기, `missions.js`·`more-missions.js` 코딩 문제, `runner.js` 파이썬 실행기, `py/` 파이썬 엔진
+- `index.html` 화면, `lessons.js` 1~9장, `more.js` 10~17장과 찾아보기, `adv.js` 18~21장, `font.js` 화면 글꼴, `missions.js`·`more-missions.js` 코딩 문제, `runner.js` 파이썬 실행기, `py/` 파이썬 엔진
 - `android/` 앱 소스, `release/` 앱이 내려받는 파일
 
 ## 학습 내용만 고칠 때 (앱에 자동 반영)
@@ -21,4 +21,4 @@
 
 ## 함께 쓴 것
 
-[Pyodide](https://github.com/pyodide/pyodide) 0.28.3(MPL 2.0)과 파이썬 표준 라이브러리(PSF License, 일부만), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono)(OFL 1.1).
+[Pyodide](https://github.com/pyodide/pyodide) 0.28.3(MPL 2.0)과 파이썬 표준 라이브러리(PSF License, 일부만), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono)(OFL 1.1), [Pretendard](https://github.com/orioncactus/pretendard)(OFL 1.1, 글자 일부만).
