@@ -90,7 +90,7 @@ pre,.code{font:500 .95rem/1.75 var(--mono)}
 .cat{display:inline-flex;align-items:center;gap:4px;font-size:.85rem;color:var(--mut)}.cat svg{width:16px;height:16px}
 .sec>.cath{display:flex;align-items:center;gap:12px}.cath>svg{width:30px;height:30px;color:var(--blue)}.cath span{flex:1}.cath small{display:block;font-size:.9rem;font-weight:400;color:var(--mut)}.cath em{font-style:normal;font-size:.95rem;color:var(--mut)}
 /* 알림과 축하 */
-#toast{position:fixed;z-index:9;left:50%;bottom:92px;transform:translate(-50%,220%);background:#14183a;color:#fff;border-radius:18px;padding:10px 20px;box-shadow:0 8px 28px #0006;text-align:center;line-height:1.5;visibility:hidden;transition:transform .3s,visibility .3s;pointer-events:none;max-width:calc(100% - 32px)}#toast.on{transform:translate(-50%,0);visibility:visible}#toast b,#toast span{display:block}#toast b{color:#ffd0dc}#toast.top{bottom:auto;top:8px}#toast.big{padding:14px 26px;font-size:1.05rem}
+#toast{position:fixed;z-index:9;left:50%;bottom:92px;transform:translate(-50%,220%);background:#14183a;color:#fff;border-radius:18px;padding:10px 20px;box-shadow:0 8px 28px #0006;text-align:center;line-height:1.5;visibility:hidden;transition:transform .3s,visibility .3s;pointer-events:none;max-width:calc(100% - 32px)}#toast.on{transform:translate(-50%,0);visibility:visible}#toast b,#toast span{display:block}#toast b{color:#ffd0dc}#toast.top{bottom:auto;top:8px}#toast.top:not(.on){transform:translate(-50%,-220%)}#toast.big{padding:14px 26px;font-size:1.05rem}
 .party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}.party i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;background:var(--c);animation:fall 2.4s ease-in both}@keyframes fall{to{transform:translateY(105vh) rotate(620deg)}}
 @media (prefers-reduced-motion:reduce){.party{display:none}}
 /* 게임 */
@@ -156,6 +156,14 @@ label{display:block;font-weight:650;margin-top:20px}label small{font-weight:400;
 select,.in2{width:100%;font:inherit;font-size:max(16px,1rem);color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:54px;margin-top:6px}
 textarea.in2{font-family:var(--mono);resize:vertical}
 #refs h2{margin:34px 0 0}.ref{padding:18px 0 8px;border-bottom:1px solid var(--line)}.ref h3{font:500 1.1rem/1.5 var(--mono);color:var(--blue)}.ref .code{margin-top:12px}
+.qz{display:flex;flex-direction:column;min-height:calc(100vh - 76px);min-height:calc(100dvh - 76px)}.qz .opts{margin:8px 0 14px}.opts.pair{grid-template-columns:1fr 1fr}.qz.flat{min-height:0}.qz .qmid{flex:1}.qz .talk{margin-top:8px}.opts button,.lines button,.blk{transition:transform .08s}.opts button:active,.blk:active{transform:scale(.98)}.opts .cut,.lines .cut{opacity:.35;text-decoration:line-through}.opts .ok,.lines .ok{animation:good .45s}@keyframes good{40%{transform:scale(1.03)}}.qz .lines button{min-height:52px;align-items:center}
+.built{min-height:64px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:grid;gap:6px;margin:6px 0 10px}.built p{color:var(--mut);padding:8px 10px}.built .blk{display:flex;align-items:center}.built .blk:last-of-type{animation:slide .25s backwards}.pool{margin:8px 0 14px}.pool .blk{min-height:52px;border-bottom:4px solid #3a479c;background:var(--code)}
+.fb .kind:first-child{margin-top:0}.qdock.pin{position:sticky;bottom:0;background:var(--bg);box-shadow:0 -14px 14px -8px var(--bg);z-index:1}.qdock .opts button{padding:8px 14px;line-height:1.4}.qdock .opts,.qdock .pool{margin-bottom:0;padding-bottom:14px}.sheet{position:sticky;z-index:1;bottom:0;background:var(--bg);padding:10px 0 14px;margin-top:14px;display:grid;gap:10px;box-shadow:0 -14px 14px -8px var(--bg)}.sheet .go,.sheet .sub{margin:0;min-height:62px;border-radius:18px}.sheet .duo{display:grid;grid-template-columns:1fr 2fr;gap:10px}.sheet .duo button{padding-inline:6px}
+.bar .seg{display:grid;grid-template-columns:1fr 1fr;height:auto;background:var(--card);border-radius:13px;padding:4px;overflow:visible;flex:1}.bar .seg button{width:auto;margin:0;min-height:42px;border-radius:10px;font-size:.95rem;font-weight:650;color:var(--mut)}.bar .seg [aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #0003}
+.code.bcode{max-height:38vh;overflow:auto;margin:10px 0 4px;padding:12px 0;line-height:1.7}.bcode .l{padding:0 14px 0 calc(16px + 1.6em);text-indent:-1.6em;border-left:5px solid transparent}.bcode .new{background:#2c6b57;border-color:#6fe3b6;animation:slide .3s}@keyframes slide{from{opacity:0;transform:translateX(-16px)}}.bcode .ask{display:block;margin:4px 14px 4px 16px;border:2px dashed var(--hit);border-radius:10px;padding:5px 12px;color:#c9d0ff;font-family:Pretendard,system-ui,sans-serif;font-size:.9rem}.bcode .ask b{color:#fff}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.io div{background:var(--card);border-radius:14px;padding:8px 14px;font:500 .9rem/1.5 var(--mono);white-space:pre-wrap;overflow:auto;max-height:104px;overflow-wrap:anywhere}.io small{display:block;font:600 .8rem/1.6 Pretendard,system-ui,sans-serif;color:var(--mut)}.io .wide1{grid-column:1/-1}.qz h1{font-size:1.35rem}.links{display:flex;gap:0 20px;flex-wrap:wrap}
+.over{display:flex;flex-direction:column;min-height:calc(100vh - 76px);min-height:calc(100dvh - 76px)}.over .mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}.over .gst svg{width:44px;height:44px}.over .tr{width:min(260px,100%);height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:18px 0 6px}.over .tr i{display:block;height:100%;background:#ffb21f}
+@media (prefers-reduced-motion:reduce){.opts .ok,.lines .ok,.built .blk,.bcode .new{animation:none!important}}
 </style></head><body><div id="app"></div><div id="toast" role="status"></div>
 <script src="lessons.js"></script>
 <script src="more.js"></script>
@@ -170,13 +178,14 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 <script src="fig.js"></script>
 <script src="news.js"></script>
 <script src="code-gen.js"></script>
+<script src="blocks.js"></script>
 <script src="game.js"></script>
 <script>
 {
 const KIND={read:['실행 결과 맞히기','이 코드를 실행하면 무엇이 나올까요?'],bug:['버그 찾기','잘못된 줄을 찾아 누르세요.'],fill:['빈칸 채우기','결과가 아래처럼 나오려면 빈칸에 무엇이 들어가야 할까요?'],order:['코드 블록 맞추기','결과가 아래처럼 나오도록 블록을 순서대로 누르세요.']};
 
 // ───────── 상태와 저장 ─────────
-const VER=16;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
+const VER=17;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
 const APP=window.HaruApp;   // 안드로이드 앱 안에서만 있습니다
 const upState=()=>{try{return JSON.parse(APP.update('status'))}catch{return{}}};
 const upText=()=>{const u=upState();return u.last?'마지막 확인: '+new Date(u.last).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'앱을 열 때 자동으로 확인합니다.'};
@@ -260,12 +269,12 @@ const best=()=>{let b=0,n=0,p=0;for(const d of P.days){const t=Date.parse(d+'T12
 const TODAY=[['q',5,'퀴즈 5개 정답'],['c',1,'코딩 1개 통과'],['g',1,'게임 1판']],did=k=>P.g.q.d===day()?P.g.q[k]||0:0;
 function count(k){if(P.g.q.d!==day())P.g.q={d:day(),q:0,c:0,g:0};P.g.q[k]++;if(TODAY.every(([k,n])=>did(k)>=n)&&!P.g.d.includes(day()))P.g.d.push(day())}
 const nq=()=>Q.filter(q=>P.s[q.id]?.c).length,BADGE=[['첫걸음','퀴즈 1개 맞히기',()=>nq()>=1],['첫 코드','코딩 문제 1개 통과',()=>solved()>=1],['꾸준함','3일 연속 공부',()=>best()>=3],['일주일','7일 연속 공부',()=>best()>=7],['한 달','30일 연속 공부',()=>best()>=30],['퀴즈 50','퀴즈 50개 맞히기',()=>nq()>=50],['코딩 30','코딩 문제 30개 통과',()=>solved()>=30],['도전 5번','오늘의 도전 5번 완료',()=>P.g.d.length>=5],
- ...STAGE.map((s,i)=>[s.n+' 통과',s.n+' 단계 시험 통과',()=>passed(i)]),['한 줄 장인','한 줄 만들기 8개 모두 한 번에',()=>P.g.b.line>=8||P.g.b.snake>=5||P.g.b.snake_e>=5],['버그 사냥꾼','버그 6마리 모두 한 번에',()=>P.g.b.bug>=6||P.g.b.speed>=20||P.g.b.speed_e>=10],['코드 화가','코드 화가 12판 모두 깨기',()=>P.g.b.art>=12||P.g.b.pair<=60||P.g.b.pair_e>=9],['로봇 조종사','로봇 코딩 12판 모두 깨기',()=>P.g.b.bot>=12||P.g.b.robot>=15],['새 문제 100','새 문제 100개 맞히기',()=>P.g.n>=100],['PC 개발자','PC 실습 10개 완료',()=>P.g.h.length>=10],['새 코드 10','새 코딩 문제 10개 통과',()=>P.g.c>=10],['별 수집가','별 30개 모으기',()=>CH.reduce((n,_,c)=>n+stars(c).filter(Boolean).length,0)>=30]];
+ ...STAGE.map((s,i)=>[s.n+' 통과',s.n+' 단계 시험 통과',()=>passed(i)]),['한 줄 장인','한 줄 만들기에서 한 번에 8개 맞히기',()=>P.g.b.line>=8||P.g.b.snake>=5||P.g.b.snake_e>=5],['버그 사냥꾼','버그 6마리를 한 번에 찾아 잡기',()=>P.g.b.bug>=6||P.g.b.speed>=20||P.g.b.speed_e>=10],['코드 화가','코드 화가 12판 모두 깨기',()=>P.g.b.art>=12||P.g.b.pair<=60||P.g.b.pair_e>=9],['로봇 조종사','로봇 코딩 12판 모두 깨기',()=>P.g.b.bot>=12||P.g.b.robot>=15],['새 문제 100','새 문제 100개 맞히기',()=>P.g.n>=100],['PC 개발자','PC 실습 10개 완료',()=>P.g.h.length>=10],['새 코드 10','새 코딩 문제 10개 통과',()=>P.g.c>=10],['별 수집가','별 30개 모으기',()=>CH.reduce((n,_,c)=>n+stars(c).filter(Boolean).length,0)>=30]];
 // 기록을 바꾸는 일을 감싸서, 오른 경험치와 새 배지를 화면 위쪽에 알려 줍니다
 function gain(fn){const x=xp(),l=lev(x),had=BADGE.map(b=>b[2]()),dn=P.g.d.length;fn();const y=xp(),m=[];
  if(y>x)m.push('경험치 +'+(y-x));if(P.g.d.length>dn)m.push('오늘의 도전 완료');if(lev(y)>l)m.push('레벨 '+lev(y)+' 달성');
  BADGE.forEach((b,i)=>{if(!had[i]&&b[2]())m.push('새 배지: '+b[0])});if(m.length)toast(m,m.length>1)}
-let tt=0;function toast(m,big){const t=document.getElementById('toast');t.innerHTML=m.map((x,i)=>i?`<span>${esc(x)}</span>`:`<b>${esc(x)}</b>`).join('');t.className='on'+(big?' big':'')+(V.v==='quiz'||V.v==='play'?' top':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',big?3600:1800)}
+let tt=0;function toast(m,big){const t=document.getElementById('toast');t.innerHTML=m.map((x,i)=>i?`<span>${esc(x)}</span>`:`<b>${esc(x)}</b>`).join('');t.className='on'+(big?' big':'')+(V.v==='quiz'||V.v==='play'||V.v==='mis'?' top':'');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),big?3600:1800)}
 const party=()=>`<div class="party" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*37+9)%100}%;animation-delay:${(i*53%70)/100}s;--c:${['#ff6a4d','#2b46dc','#ffd0dc','#14a06f'][i%4]}"></i>`).join('')}</div>`;
 // 길을 걷는 뱀
 const snake='<svg class="pet" viewBox="0 0 64 56" aria-hidden="true"><path d="M10 48c0-9 12-9 20-7s18 1 18-7" stroke="#0e8f63" stroke-width="11"/><path d="M48 36V22" stroke="#14a06f" stroke-width="12"/><rect x="28" y="5" width="32" height="23" rx="11" fill="#14a06f" stroke="none"/><circle cx="38" cy="14" r="4.500" fill="#fff" stroke="none"/><circle cx="51" cy="14" r="4.500" fill="#fff" stroke="none"/><circle cx="37" cy="15" r="2.200" fill="#14183a" stroke="none"/><circle cx="50" cy="15" r="2.200" fill="#14183a" stroke="none"/><path d="M40 22.500c3 2 6 2 9 0" stroke="#0b3d2c" stroke-width="1.800"/></svg>';
@@ -359,15 +368,32 @@ const kr=id=>isK(id)?KG.m===id?KG:undefined:P.k[id],kset=(id,v)=>{if(!isK(id)){P
 let lastK=[];function newK(chs){const A=CGEN.names().filter(k=>chs.includes(CGEN[k].ch)),L=A.filter(k=>!lastK.includes(k)),k=shuf(L.length?L:A)[0];lastK=[...lastK,k].slice(-Math.min(6,A.length-1)||99);for(let t=0;t<200;t++){const id='k:'+k+':'+Math.floor(Math.random()*2e9);if(mi[id])return id}}
 const solved=()=>MS.filter(m=>P.k[m.id]?.c).length,nextM=()=>MS.find(m=>!P.k[m.id]?.c);
 const tidy=t=>t.split('\n').map(l=>l.trimEnd()).join('\n').trim();
-function open(id){const m=mi[id],st=V.v==='step'?V.c:V.st;V={v:'mis',m:id,...(st===m.c?{st}:{}),code:kr(id)?.s??m.s,hint:0,sol:0};badLine=0;engine();draw(1)}
+function open(id){const m=mi[id],st=V.v==='step'?V.c:V.st;const k=kr(id);V={v:'mis',m:id,...(st===m.c?{st}:{}),code:k?.s??m.s,hint:0,sol:0,slip:0,n:0};
+ if(!typing&&!(k&&!k.c&&k.s&&k.s!==m.s))tapm();badLine=0;engine();draw(1)}
+// 한 줄씩 고르기: 답안의 줄을 차례로 고르면 코드가 완성됩니다(blocks.js). 직접 쓰기를 고르면 편집기가 나옵니다
+let typing=0;try{typing=localStorage.getItem('py5-type')==='1'?1:0}catch{}
+function tapm(){const m=mi[V.m];Object.assign(V,{tap:1,n:0,slip:0,hint:0,hinted:0,tried:0,html:'',ok:0,end:0,why:'',cut:[],at:Date.now()});V.code=kr(V.m)?.s??m.s;opm()}
+function opm(){const m=mi[V.m],i=BLK.ask(m)[V.n];V.cut=[];V.ops=i===undefined?[]:BLK.pick(m,i,shuf)}
+function picl(i,b){if(soon()||V.end)return;const m=mi[V.m],A=BLK.ask(m),k=A[V.n];
+ if(V.ops[i]!==m.a[k].trim()){V.slip++;V.cut.push(i);GAMES.snd('no');shake(b);b.disabled=true;b.classList.add('cut');const h=m.h[Math.min(V.hint,m.h.length-1)];V.hint=Math.min(V.hint+1,m.h.length-1);return tell('그 줄은 아니에요. '+h,'no')}
+ V.why=m.e[k];V.n++;V.at=Date.now();if(V.n<A.length){opm();GAMES.snd('good',V.n-1);return draw()}V.ops=[];V.end=1;GAMES.snd('good',V.n-1);draw();grade()}
+function tipm(){const m=mi[V.m],k=V.ops.indexOf(m.a[BLK.ask(m)[V.n]].trim());if(!V.hinted&&m.h.length){V.hinted=1;return tell(m.h[0],'')}V.slip++;document.getElementById('ln'+k)?.classList.add('tip');tell('반짝이는 줄이 들어갈 차례예요.','')}
+// 답안을 지금까지 고른 데까지 보여줍니다. 불러오기나 사용 예처럼 묻지 않는 줄은 로봇이 씁니다
+function tapv(m){const A=BLK.ask(m),z=V.end?m.a.length:A[V.n],nw=V.n?A[V.n-1]:-1,pad=V.end?0:/^ */.exec(m.a[z])[0].length,t=m.T[0],left=A.length-V.n,two=t.x||t.i;
+ return `<div class="qz"><div class="qmid"><p class="tag">${m.c<CH.length?m.c+1+'장 ':''}${GROUPS[m.c]}${m.g?' · 새 문제':''}</p><h1 tabindex="-1">${esc(m.n)}</h1><p style="margin-top:6px">${esc(m.q)}</p>
+ <div class="io">${two?`<div><small>${t.x?'이렇게 부르면':'입력이 이러면'}</small>${esc(t.x||t.i)}</div>`:''}<div class="${two?'':'wide1'}"><small>${t.x?'이 값이 나와야 해요':'이렇게 나와야 해요'}</small>${esc(t.x?t.v:t.o)}</div></div>
+ <div class="code bcode" id="bcode" tabindex="0" aria-label="지금까지 쓴 코드">${m.a.slice(0,z).map((l,i)=>`<span class="l ${i===nw&&!V.ok?'new':''}">${paint(l)||' '}</span>`).join('')}${V.end?'':`<span class="ask" style="margin-left:${16+pad*9}px"><b>?</b> 여기에 올 줄은? ${left>1?`(남은 줄 ${left}개)`:'(마지막 줄)'}</span>`}</div></div>
+ ${V.end?`<p class="kind" id="stat" role="status"></p><div id="res">${V.html||''}</div>`:`<div class="qdock" id="qdock">${talk(V.n?esc(V.why||'좋아요!')+' 다음 줄은?':'코드를 첫 줄부터 함께 만들어요. 맞는 줄을 누르세요.',V.n?'good':'',1)}<div class="opts">${V.ops.map((l,i)=>`<button id="ln${i}" data-ln="${i}" ${V.cut.includes(i)?'disabled class="cut"':''}>${esc(l)}</button>`).join('')}</div></div>`}</div>
+ ${V.end&&V.tried?`<div class="sheet">${V.ok?talk(V.slip?'완성! 진짜 파이썬으로 확인했어요.':'한 번에 완성! 진짜 파이썬으로 확인했어요.','good'):talk('파이썬을 실행하지 못했어요. 다시 해 볼까요?','no')}<div class="duo">${V.ok?`<button class="sub" id="mytry">직접 써 보기</button>${nextb(m)}`:'<button class="sub" id="tocode2">목록으로</button><button class="go" id="grade">다시 실행</button>'}</div></div>`:''}`}
+const nextb=m=>{const n=MS[MS.indexOf(m)+1];return m.g?`<button class="go" data-k="${V.st!==undefined?V.st:'s'+stOf(m.c)}">새 문제 하나 더</button>`:n?`<button class="go" data-m="${n.id}">다음 문제</button>`:'<button class="go" id="tocode2">목록으로</button>'};
 function lab(){V={v:'lab',code:P.pg.s||SAMPLES[1][1],inp:P.pg.i||''};badLine=0;engine();draw(1)}
 function keep(ok){const nw=ok&&V.v==='mis'&&!kr(V.m)?.c;gain(()=>{if(nw){count('c');if(isK(V.m))P.g.c++}keep1(ok)});save()}
 function keep1(ok){if(V.v==='lab')P.pg={s:V.code.slice(0,8000),i:V.inp.slice(0,2000),t:Date.now()};
- else{kset(V.m,{c:ok||kr(V.m)?.c?1:0,t:Date.now(),s:V.code.slice(0,8000)});if(!P.days.includes(day()))P.days.push(day())}}
+ else{kset(V.m,{c:ok||kr(V.m)?.c?1:0,t:Date.now(),s:(V.tap?kr(V.m)?.s??mi[V.m].s:V.code).slice(0,8000)});if(!P.days.includes(day()))P.days.push(day())}}
 // 화면을 떠날 때 쓰던 코드를 저장합니다
 function leave(){if(V.v==='lab'&&(V.code!==P.pg.s||V.inp!==P.pg.i))keep();
- if(V.v==='mis'&&V.code!==(kr(V.m)?.s??mi[V.m].s)){kset(V.m,{c:kr(V.m)?.c||0,t:Date.now(),s:V.code.slice(0,8000)});save()}}
-function show(html){V.html=html;const o=document.getElementById('res');if(o){o.innerHTML=html;sync();o.scrollIntoView({block:'nearest'})}}
+ if(V.v==='mis'&&!V.tap&&V.code!==(kr(V.m)?.s??mi[V.m].s)){kset(V.m,{c:kr(V.m)?.c||0,t:Date.now(),s:V.code.slice(0,8000)});save()}}
+function show(html){V.html=html;if(V.tap){draw();document.getElementById('res')?.scrollIntoView({block:'center'});return}const o=document.getElementById('res');if(o){o.innerHTML=html;sync();o.scrollIntoView({block:'nearest'})}}
 let running=false;
 async function job(fn){if(running)return;running=true;const at=V,btn=['run','grade'].map(i=>document.getElementById(i));btn.forEach(b=>b&&(b.disabled=true));badLine=0;
  document.getElementById('res').innerHTML='<p class="kind" role="status">실행하고 있습니다…</p>';
@@ -375,26 +401,28 @@ async function job(fn){if(running)return;running=true;const at=V,btn=['run','gra
 const runIt=()=>job(async at=>{const T=at.v==='mis'?mi[at.m].T[0]:null,i=T?T.i||'':at.inp;if(at.v==='lab')keep();
  const r=await exec(at.code,i,[]);if(V===at)badLine=r.err?.line||0;
  return `<p class="kind">실행 결과${T?.i?` (입력: ${esc(T.i.replace(/\n/g,', '))})`:''}</p>${r.show||!r.err?`<pre class="term" role="status">${esc(r.show)||'출력한 내용이 없습니다. print로 결과를 보여주세요.'}</pre>`:''}${r.err?errBox(r.err):''}${/NoEngine|SyntaxError|IndentationError|TabError/.test(r.err?.type)?'':wbtn('me')}`});
-const grade=()=>job(async at=>{const m=mi[at.m],rows=[];let ok=true,err=null;
- const bare=at.code.replace(/#.*$/gm,'');
- for(const t of m.T){const r=await exec(at.code,t.i||'',t.x?[t.x]:[]),mine=t.x?r.values[0]??'':tidy(r.out),want=t.x?t.v:tidy(t.o),y=!r.err&&mine===want;
+const grade=()=>job(async at=>{const m=mi[at.m],rows=[],src=at.tap?m.a.join('\n'):at.code,was=kr(at.m)?.c;let ok=true,err=null;
+ const bare=src.replace(/#.*$/gm,'');
+ for(const t of m.T){const r=await exec(src,t.i||'',t.x?[t.x]:[]),mine=t.x?r.values[0]??'':tidy(r.out),want=t.x?t.v:tidy(t.o),y=!r.err&&mine===want;
   rows.push({t,mine,want,y});if(!y)ok=false;if(r.err){err=r.err;break}}
- if(err?.type==='NoEngine')return errBox(err);
+ if(err?.type==='NoEngine'){if(V===at)at.tried=1;return errBox(err)}
  const need=ok&&(m.need||[]).find(([x])=>!new RegExp(x).test(bare));if(need)ok=false;
  if(V!==at){return ''}
- if(err)badLine=err.line;keep(ok);at.tried=1;if(ok)at.sol=1;const i=MS.indexOf(m);
+ if(err)badLine=err.line;keep(ok);at.tried=1;at.ok=ok?1:0;if(ok)at.sol=1;if(ok){combo++;const n=at.tap?was?1:Math.max(1,3-at.slip):was?1:5;addStar(n);setTimeout(()=>{if(V===at){GAMES.snd('good',4);GAMES.fx(document.getElementById('qbud'),Math.min(3,n))}},60)}else GAMES.snd('no');
  const body=rows.map((r,n)=>`<div class="case"><b class="${r.y?'y':'n'}">확인 ${n+1}: ${r.y?'통과':'다름'}</b><div>${r.t.x?`<span>호출</span><pre>${esc(r.t.x)}</pre>`:r.t.i?`<span>입력</span><pre>${esc(r.t.i)}</pre>`:''}<span>기대 결과</span><pre>${esc(r.want)||'(출력 없음)'}</pre>${r.y?'':`<span>내 결과</span><pre>${esc(r.mine)||'(없음)'}</pre>`}</div></div>`).join('');
- setTimeout(helpers);
- return `<section class="fb ${ok?'':'x'}" role="status"><h3>${ok?'모두 통과했습니다':need?'결과는 맞습니다. 한 가지만 더':'아직 다릅니다. 다시 해 보세요'}</h3>${need?`<p>${esc(need[1])}</p>`:''}${err?errBox(err):''}${body}
- ${ok?(m.g?`<button class="go" data-k="${V.st!==undefined?V.st:'s'+stOf(m.c)}">새 코딩 문제 하나 더</button>`:MS[i+1]?`<button class="go" data-m="${MS[i+1].id}">다음 문제: ${esc(MS[i+1].n)}</button>`:'<button class="go" id="tocode">목록으로</button>'):''}</section>`});
+ setTimeout(helpers);if(at.tap)return `<p class="kind">실제로 실행한 결과</p>${err?errBox(err):''}${body}`;
+ return `<div>${talk(ok?'직접 써서 통과했어요! 정말 대단해요.':err?'여기서 멈췄어요. 아래 설명을 보고 고쳐 봐요.':'거의 다 왔어요. 결과를 비교해 봐요.',ok?'good':'no')}</div><section class="fb ${ok?'':'x'}" role="status"><h3>${ok?'모두 통과했습니다':need?'결과는 맞습니다. 한 가지만 더':'아직 다릅니다. 다시 해 보세요'}</h3>${need?`<p>${esc(need[1])}</p>`:''}${err?errBox(err):''}${body}
+ ${ok?nextb(m):''}</section>`});
 function helpHtml(){const m=mi[V.m];return `<div class="help">${V.hint<m.h.length?`<button id="hint">힌트 보기 (${V.hint}/${m.h.length})</button>`:''}${V.sol<2?`<button id="sol">${V.tried||kr(V.m)?.c?'모범 답안과 해설 보기':'모범 답안은 채점을 한 번 한 뒤에 열립니다'}</button>`:''}<button id="reset">처음 코드로 되돌리기</button></div>
  ${m.h.slice(0,V.hint).map(h=>`<p class="hint">${esc(h)}</p>`).join('')}
  ${V.sol===2?`<section class="fb"><h3>모범 답안</h3><p>정답은 하나가 아닙니다. 결과가 같으면 다르게 써도 됩니다.</p><dl>${m.a.map((l,i)=>l?`<dt>${esc(l)}</dt><dd>${esc(m.e[i])}</dd>`:'').join('')}</dl></section>`:''}`}
+// 편집기로 바꾸기. 통과한 뒤에는 처음 코드에서 스스로 다시 써 봅니다
+function write(){V.tap=0;V.html='';V.hint=0;V.tried=0;V.code=kr(V.m)?.s??mi[V.m].s;badLine=0;draw(1)}
 function helpers(){const h=document.getElementById('helps');if(h&&V.v==='mis')h.innerHTML=helpHtml()}
 
 // ───────── 문제 시작 ─────────
 function start(ids,title){V={v:'quiz',ids,title,i:0,ok:0,log:[]};setup();draw(1)}
-function setup(){const q=find(V.ids[V.i]);V.pick=null;V.done=0;V.seq=[];
+function setup(){const q=find(V.ids[V.i]);V.pick=null;V.done=0;V.seq=[];V.slip=0;V.cut=[];V.tipd=0;V.at=Date.now();
   let p=shuf((q.o||q.c).map((_,i)=>i));
   if(q.t==='order'&&p.every((x,i)=>x===i))p.reverse();V.perm=p}
 const learned=()=>{const L=CH.map((_,c)=>c).filter(c=>qs(c).some(q=>P.s[q.id]));return L.length?L:[0]};
@@ -404,11 +432,21 @@ function today(){
   if(n.length<5)n=[...n,...fresh(learned(),5-n.length).map(find)];
   const c=nw[0]&&n.includes(nw[0])?chap(nw[0]):-1,ids=n.map(q=>q.id);
   if(c>=0&&!P.les.includes(c)){V={v:'les',c,ids,title:'오늘의 5문제'};draw(1)}else start(ids,'오늘의 5문제')}
-function right(q){return q.o?V.pick===0:q.t==='bug'?V.pick===q.b:V.seq.every((x,i)=>q.c[x]===q.c[i])||!!q.alt?.includes(V.seq.join())}
+function right(q){return q.o?V.pick===0:q.t==='bug'?V.pick===q.b:V.slip<2}   // 순서 문제는 한 번 잘못 누른 것까지 맞은 것으로 봅니다
+// 순서 문제: 지금까지 놓은 블록 다음에 x를 놓아도 되는지(정답이 여럿이면 어느 쪽이든)
+const fitsO=(q,x)=>{const s=[...V.seq,x];return[q.c.map((_,i)=>i),...(q.alt||[]).map(a=>a.split(',').map(Number))].some(o=>s.every((v,i)=>q.c[v]===q.c[o[i]]))};
+const soon=()=>Date.now()-V.at<(window.FAST?0:300);   // 빨리 두 번 눌러 다음 것까지 눌리는 일을 막습니다
 function check(){const q=find(V.ids[V.i]),ok=right(q),o=P.s[q.id];V.done=1;V.ok+=ok?1:0;(V.log??=[]).push([chap(q),ok?1:0]);
-  V.run=ok?(V.run||0)+1:0;gain(()=>{if(q.g&&ok)P.g.n++;if(!q.g||!ok||o)P.s[q.id]={c:ok||o?.c?1:0,w:ok?0:1,t:Date.now()};if(ok)count('q');
-   if(!P.days.includes(day()))P.days.push(day())});save();draw();
-  document.getElementById('fb')?.scrollIntoView({block:'nearest'})}
+  V.run=ok?(V.run||0)+1:0;V.at=Date.now();combo=ok?combo+1:0;gain(()=>{if(q.g&&ok)P.g.n++;if(!q.g||!ok||o)P.s[q.id]={c:ok||o?.c?1:0,w:ok?0:1,t:Date.now()};if(ok)count('q');
+   if(!P.days.includes(day()))P.days.push(day())});save();const gift=ok&&addStar(1);draw();GAMES.snd(ok?'good':'no',ok?V.run-1:0);if(ok)GAMES.fx(document.getElementById('qbud'),1);
+  const f=document.getElementById('fb'),at=V;if(f)setTimeout(()=>{if(V===at&&V.done)scrollTo({top:Math.max(scrollY,scrollY+f.getBoundingClientRect().top-innerHeight*.5),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},ok?500:350)}
+// 누르면 바로 채점합니다
+function tap(i,b){if(V.done||soon())return;const q=find(V.ids[V.i]);if(q.t!=='order'){V.pick=i;return check()}
+ if(!fitsO(q,i)){V.slip++;GAMES.snd('no');shake(b);if(V.slip>1)tipq(1);return tell(V.slip>1?'반짝이는 블록이 다음 차례예요.':'이 블록은 아직 차례가 아니에요.','no')}
+ V.seq.push(i);if(V.seq.length===q.c.length)return check();GAMES.snd('tap');draw()}
+// 힌트: 틀린 보기를 지워 주거나, 다음 블록을 반짝이게 합니다
+function tipq(auto){const q=find(V.ids[V.i]);if(q.t==='order'){const x=V.perm.find(i=>!V.seq.includes(i)&&fitsO(q,i));document.getElementById('add'+x)?.classList.add('tip');if(!auto)tell('반짝이는 블록을 눌러 보세요.','');return}
+ const a=q.o?0:q.b,L=shuf((q.o||q.c).map((_,i)=>i).filter(i=>i!==a));V.cut=L.slice(0,Math.max(1,L.length-1));V.tipd=1;draw();tell('두 개만 남겼어요. 어느 쪽일까요?','')}
 
 // ───────── 화면 ─────────
 const size=()=>document.documentElement.dataset.size||'m';
@@ -453,46 +491,55 @@ function step(){const c=V.c,a=stars(c),L=ms(c),line=(on,n,t,d,id)=>`<button clas
  <button class="go" id="${a[0]?a[1]?'nextgo':'quizgo2':'read2'}">${a[0]?a[1]?a[2]?'길로 돌아가기':prs(c).length?'PC 실습 보기':'코딩 문제 풀기':'퀴즈 풀기':'개념부터 시작하기'}</button></main>`}
 const mem=()=>Math.max(0,...Q.filter(q=>P.s[q.id]).map(chap));
 // 게임(game.js): [이름, 설명, 배우는 것, 기록 단위, 끝났을 때 설명, 전체 판 수(판을 차례로 깨는 게임만)]
-const GM={bot:['로봇 코딩','빈칸에 코드를 넣고 실행하면 로봇이 그대로 움직입니다.','순서, 반복, 조건, 함수','판','모두 깼습니다. 한 판 더를 누르면 새로 만든 판 6개가 나옵니다.',12],
- art:['코드 화가','코드를 바꾸면 그림이 바로 바뀝니다. 목표와 똑같이 만드세요.','print와 반복','판','모두 깼습니다. 한 판 더를 누르면 새로 만든 판 6개가 나옵니다.',12],
- line:['한 줄 만들기','조각을 차례로 눌러 빠진 코드 한 줄을 씁니다.','문법','개','8문제 가운데 한 번에 맞힌 수입니다.'],
- box:['내가 컴퓨터','코드를 한 줄씩 실행하며 상자에 들어갈 값을 고릅니다.','변수와 실행 순서','점','한 번에 맞힌 수입니다. 코드는 할 때마다 바뀝니다.'],
- bug:['버그 잡기','결과가 이상한 코드에서 잘못된 줄을 찾아 누릅니다.','에러와 디버깅','마리','6마리 가운데 한 번에 잡은 수입니다.'],
- mix:['바로 시작','','','개','다섯 판에서 모은 별입니다. 한 번에 맞히면 판마다 3개를 받습니다.']};
+const GM={bot:['로봇 코딩','빈칸에 코드를 넣으면 로봇이 그대로 움직입니다.','순서, 반복, 조건, 함수','판','모두 깼습니다. 한 판 더를 누르면 새로 만든 판이 나옵니다.',12],
+ art:['코드 화가','코드를 바꾸면 그림이 바로 바뀝니다. 목표와 똑같이 만드세요.','print와 반복','판','모두 깼습니다. 한 판 더를 누르면 새로 만든 판이 나옵니다.',12],
+ line:['한 줄 만들기','조각을 차례로 눌러 빠진 코드 한 줄을 씁니다.','문법','개',''],
+ box:['내가 컴퓨터','코드를 한 줄씩 실행하며 상자에 들어갈 값을 고릅니다.','변수와 실행 순서','개',''],
+ bug:['버그 잡기','결과가 이상한 코드에서 잘못된 줄을 찾아 누릅니다.','에러와 디버깅','마리',''],
+ mix:['바로 시작','','','개','']};
 const pv=(...a)=>`<svg viewBox="0 0 64 48" aria-hidden="true">${a.join('')}</svg>`,rc=(x,y,w,h,f,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="none"/>`;
 // 별은 g.b.star에 쌓입니다. 꾸미기는 이 기기에만 저장합니다
 const stars2=()=>P.g.b.star||0;let hat=0;try{hat=+localStorage.getItem('py5-hat')||0;GAMES.mute=localStorage.getItem('py5-snd')==='0'}catch{}
+let combo=0;
+function addStar(n){const a=stars2(),b=a+n,g=GAMES.hats.findIndex(h=>h[1]>a&&h[1]<=b);P.g.b.star=b;save();const e=document.getElementById('gstar');if(e){e.querySelector('b').textContent=b;e.setAttribute('aria-label',`별 ${b}개`)}
+ if(g>0){hat=g;try{localStorage.setItem('py5-hat',g)}catch{}toast(['선물 도착: '+GAMES.hats[g][0],'로봇에 씌웠습니다'],1);setTimeout(()=>GAMES.snd('gift'),500)}return g>0}
+// 로봇 친구의 말풍선과 힌트 단추
+const talk=(t,c='',tip='')=>`<div class="talk"><span class="bud" id="qbud">${GAMES.bud(hat,c)}</span><p class="gsay ${c}" id="qsay" role="status">${t}</p>${tip?`<button class="tipb" id="qtip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0v0h-7z"/></svg>힌트</button>`:''}</div>`;
+const tell=(t,c)=>{const e=document.getElementById('qsay');if(e){e.textContent=t;e.className='gsay '+c;document.getElementById('qbud').innerHTML=GAMES.bud(hat,c)}},shake=b=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')};
+const starb=()=>`<span id="gstar" aria-label="별 ${stars2()}개">${STARI}<b>${stars2()}</b></span><button id="gsnd" aria-pressed="${!GAMES.mute}" aria-label="소리">${sndi()}</button>`;
 const STARI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L12 16.900 6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></svg>',sndi=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="${GAMES.mute?'M16 9.500l5 5M21 9.500l-5 5':'M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11'}"/></svg>`;
 const gpic={bot:pv(rc(8,14,24,22,'#14a06f',6),'<path d="M20 14V7" stroke="#6fe3b6" stroke-width="3"/><circle cx="15" cy="24" r="3" fill="#fff" stroke="none"/><circle cx="25" cy="24" r="3" fill="#fff" stroke="none"/><path d="M50 14l3 7 7.500.6-5.700 5 1.800 7.400-6.600-4-6.600 4 1.800-7.400-5.700-5L47 21z" fill="#ffc53d" stroke="none"/>'),
  art:pv(...[1,2,3,4].flatMap((n,y)=>Array.from({length:n},(_,x)=>rc(12+x*10.5,4+y*10.5,9,9,n===4&&x===3?'#ffc53d':'#7f95ff',2)))),
  line:pv(rc(3,15,22,18,'#ffd0dc',5),rc(28,15,13,18,'#6fe3b6',5),'<rect x="45" y="16" width="16" height="16" rx="4" stroke="#8f9ae0" stroke-width="2" stroke-dasharray="4 3"/>'),
  box:pv('<path d="M10 16h20v24H10zM38 16h16v24H38" stroke="#7f95ff" stroke-width="3"/><path d="M38 16v24M20 22v12M17 24l3-2M44 24c0-4 6-4 6 0 0 2-3 2-3 5M47 33v.5" stroke="#fff" stroke-width="2.500"/><path d="M14 8h12M40 8h12" stroke="#ff8b73" stroke-width="3"/>'),
  bug:pv('<path d="M22 14l-6-7M42 14l6-7M18 26H6M46 26h12M20 36l-9 6M44 36l9 6" stroke="#ff8b73" stroke-width="3"/><ellipse cx="32" cy="27" rx="14" ry="16" fill="#ff8b73" stroke="none"/><path d="M32 14v28" stroke="#14183a" stroke-width="2.500"/><circle cx="26" cy="24" r="2.500" fill="#14183a" stroke="none"/><circle cx="38" cy="30" r="2.500" fill="#14183a" stroke="none"/>')};
-const rec=k=>{const b=P.g.b[k],z=GM[k][5];return z?b>=z?'모두 깼습니다. 새 판 하기':b?`${b} / ${z}판 깸, 이어서 하기`:'1판부터 시작':b===undefined?'아직 기록이 없습니다':'최고 기록 '+b+GM[k][3]};
+const rec=k=>{const b=P.g.b[k],z=GM[k][5];return z?b>=z?'모두 깸, 새 판 하기':b?`${z}판 중 ${b}판 깸`:'1판부터 시작':b===undefined?'아직 기록이 없습니다':'지금까지 한 번에 '+b+GM[k][3]};
 function gamev(){const x=xp(),l=lev(x),n=BADGE.filter(b=>b[2]()).length,s=stars2(),nx=GAMES.hats.find(a=>a[1]>s),pv2=GAMES.hats.filter(a=>a[1]<=s).at(-1)[1];return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">게임</h1><p>조각 하나만 누르면 됩니다. 틀려도 괜찮아요.</p></div></header><main class="sec">
- <section class="quick">${GAMES.bud(hat)}<div><b>별 ${s}개</b>${nx?`<div class="tr"><i style="width:${Math.round((s-pv2)/(nx[1]-pv2)*100)}%"></i></div><small>${nx[1]-s}개 더 모으면 로봇의 새 꾸미기 '${nx[0]}' 획득</small>`:'<small>꾸미기를 모두 모았습니다</small>'}</div><button class="go" id="gmix" data-g="mix">바로 시작<small style="color:inherit">다섯 게임을 한 판씩 이어서</small></button></section>
+ <section class="quick">${GAMES.bud(hat)}<div><b>별 ${s}개</b>${nx?`<div class="tr"><i style="width:${Math.round((s-pv2)/(nx[1]-pv2)*100)}%"></i></div><small>${nx[1]-s}개 더 모으면 로봇의 새 꾸미기 '${nx[0]}' 획득</small>`:'<small>꾸미기를 모두 모았습니다</small>'}</div><button class="go" id="gmix" data-g="mix">바로 시작<small style="color:inherit">짧은 세 판, 1분이면 끝</small></button></section>
  <h2>골라서 하기</h2><div class="games">${Object.keys(gpic).map(k=>`<button id="g${k}" data-g="${k}"><span>${gpic[k]}</span><span><b>${GM[k][0]}</b><small>${GM[k][1]}</small><em>${rec(k)}</em></span></button>`).join('')}</div>
- <h2>로봇 꾸미기<small>게임에서 별을 모으면 열립니다</small></h2><div class="hats">${GAMES.hats.map(([a,c],i)=>`<button id="hat${i}" data-hat="${i}" aria-pressed="${i===hat}" ${c>s?'disabled':''}>${GAMES.bud(i)}${c>s?`별 ${c}`:a}</button>`).join('')}</div>
+ <h2>로봇 꾸미기<small>퀴즈, 코딩, 게임에서 별을 모으면 열립니다</small></h2><div class="hats">${GAMES.hats.map(([a,c],i)=>`<button id="hat${i}" data-hat="${i}" aria-pressed="${i===hat}" ${c>s?'disabled':''}>${GAMES.bud(i)}${c>s?`별 ${c}`:a}</button>`).join('')}</div>
  <h2>내 기록<small>매번 새로 만든 문제를 ${P.g.n}개 맞혔습니다</small></h2><dl class="mine"><div><dt>레벨</dt><dd>${l}</dd></div><div><dt>경험치</dt><dd>${x}</dd></div><div><dt>퀴즈</dt><dd>${nq()}<small>/${Q.length}</small></dd></div><div><dt>코딩</dt><dd>${solved()}<small>/${MS.length}</small></dd></div></dl>
  <h2>배지<small>${BADGE.length}개 중 ${n}개를 모았습니다</small></h2><ul class="badges">${BADGE.map(b=>{const y=b[2]();return `<li class="${y?'on':''}">${ic('medal')}<b>${b[0]}</b><small>${y?'획득':b[1]}</small></li>`}).join('')}</ul></main></div>${tabs('game')}`}
 // 버그 잡기 문제: 한 줄만 다른 '자주 하는 실수'와 버그 퀴즈에서, 배운 데까지만
 function bugs(){const m=Math.max(5,mem()+1),L=[];OOPS.forEach((A,c)=>{if(c<=m&&c<WORK)for(const[a,x,b,y,why]of A){const p=a.split('\n'),q=b.split('\n'),d=p.map((l,i)=>l===q[i]?-1:i).filter(i=>i>=0);if(p.length>1&&p.length===q.length&&d.length===1)L.push({n:c,c:p,b:d[0],f:q[d[0]],x,y,m:why})}});
  for(const q of Q)if(q.t==='bug'&&chap(q)<=m&&chap(q)<WORK){const[y,x]=GAMES.res[q.id];L.push({n:chap(q),c:q.c,b:q.b,f:q.f,x,y,m:q.m.replace(/^\w+Error: /,'')})}L.push(...GAMES.more.filter(q=>q.n<=m));return L}
-function play(){const k=V.g;return `<main class="sec" style="padding-block:0"><div class="bar"><button id="quit" aria-label="게임 그만하기">${ic('x')}</button><h1 tabindex="-1" class="gt">${GM[k][0]}</h1><span id="gstar" aria-label="별 ${stars2()}개">${STARI}<b>${stars2()}</b></span><button id="gsnd" aria-pressed="${!GAMES.mute}" aria-label="소리">${sndi()}</button></div>${V.over?`<div class="over">${party()}<div class="quick" style="display:block;margin-bottom:18px"><div style="width:110px;margin:auto">${GAMES.bud(hat,'good')}</div></div><p class="tag">${V.nb?'새 기록입니다':rec(k)}</p><p class="big">${V.score}<small> ${GM[k][3]}</small></p><p>${GM[k][4]}</p><button class="go" id="again">한 판 더</button><button class="sub" id="togame">다른 게임 고르기</button></div>`:'<div id="stage" class="stg"></div>'}</main>`}
-let halt=null;
+// 한 판이 끝난 화면: 이번 별, 다음 꾸미기까지 남은 별, 한 판 더
+function overv(k){const w=V.won||0,m=V.max||1,s=stars2(),nx=GAMES.hats.find(a=>a[1]>s),lo=GAMES.hats.filter(a=>a[1]<=s).at(-1)[1],n=w>=m?3:w*2>=m?2:1,K=Object.keys(gpic),o=K[(K.indexOf(k)+1)%K.length];return `<div class="over">${party()}<div class="mid"><div style="width:130px">${GAMES.bud(hat,'good').replace('<svg','<svg style="width:100%;height:auto;stroke:none;overflow:visible"')}</div><span class="gst" style="margin-top:14px" aria-hidden="true">${[1,2,3].map(i=>STARI.replace('<svg',`<svg class="${i<=n?'on':''}"`)).join('')}</span><h2 style="margin:10px 0 2px">${['잘했어요!','훌륭해요!','완벽해요!'][n-1]}</h2><p class="big" style="margin:4px 0"><small>별 </small>+${w}</p>${GM[k][4]?`<p>${GM[k][4]}</p>`:''}${nx?`<div class="tr"><i style="width:${Math.round((s-lo)/(nx[1]-lo)*100)}%"></i></div><p class="kind">'${nx[0]}' 꾸미기까지 별 ${nx[1]-s}개</p>`:''}</div>
+ <div class="sheet"><button class="go" id="again">한 판 더</button><div class="duo"><button class="sub" id="togame">그만</button><button class="sub" data-g="${o}">다음 게임: ${GM[o][0]}</button></div></div></div>`}
+function play(){const k=V.g;return `<main class="sec" style="padding-block:0"><div class="bar"><button id="quit" aria-label="게임 그만하기">${ic('x')}</button><h1 tabindex="-1" class="gt">${GM[k][0]}</h1>${starb()}</div>${V.over?overv(k):'<div id="stage" class="stg"></div>'}</main>`}
+let halt=null;const SUM=['line','box','bug'];   // 판마다 더해 가는 기록
 // 판을 하나 깨거나 게임을 마치면 기록하고, 오늘의 도전에 셉니다
-function launch(){const at=V,k=V.g,put=n=>{gain(()=>{const o=P.g.b[k];at.nb=n>0&&(o===undefined||n>o);if(at.nb)P.g.b[k]=n;count('g');if(!P.days.includes(day()))P.days.push(day())});save()};let combo=0;
+function launch(){const at=V,k=V.g,put=n=>{gain(()=>{const o=P.g.b[k],v=SUM.includes(k)?(o||0)+n:n;if(v>0&&(o===undefined||v>o))P.g.b[k]=v;count('g');if(!P.days.includes(day()))P.days.push(day())});save()};
  // 별: 한 번에 3개, 한 번 틀리면 2개, 그다음은 1개. 새 꾸미기가 열리면 바로 씌워 줍니다
- const star=s=>{const n=Math.max(1,3-s),a=stars2(),b=a+n,g=GAMES.hats.findIndex(h=>h[1]>a&&h[1]<=b);combo=s?0:combo+1;P.g.b.star=b;save();const e=document.getElementById('gstar');if(e){e.querySelector('b').textContent=b;e.setAttribute('aria-label',`별 ${b}개`)}
-  if(g>0){hat=g;try{localStorage.setItem('py5-hat',g)}catch{}tool.hat=g;toast(['선물 도착: '+GAMES.hats[g][0],'로봇에 씌웠습니다'],1);setTimeout(()=>GAMES.snd('gift'),500)}return{n,combo}};
+ const star=s=>{const n=Math.max(1,3-s);combo=s?0:combo+1;at.won=(at.won||0)+n;at.max=(at.max||0)+3;if(addStar(n))tool.hat=hat;return{n,combo}};
  const tool={best:P.g.b[k]||0,first:P.g.b[k]===undefined&&stars2()<15,bests:{...P.g.b},mem:mem(),mark:put,star,hat,paint,bugs:k==='bug'||k==='mix'?bugs():0};
  halt=GAMES[k](document.getElementById('stage'),n=>{halt=null;if(V!==at)return;if(!GM[k][5])put(n);at.over=1;at.score=n;draw(1)},tool)}
-function code(){const si=V.stg??(cur()<0?3:CST.includes(stOf(cur()))?stOf(cur()):3);return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">코딩 문제</h1><p>코드를 직접 쓰고 채점을 받으세요. ${MS.length}문제 중 ${solved()}문제를 풀었습니다.</p></div></header><main class="sec">
+function code(){const si=V.stg??(cur()<0?3:CST.includes(stOf(cur()))?stOf(cur()):3);return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">코딩 문제</h1><p>맞는 줄을 차례로 눌러 코드를 완성하세요. 직접 쓸 수도 있습니다. ${MS.length}문제 중 ${solved()}문제를 풀었습니다.</p></div></header><main class="sec">
  ${chips(si,'clist')}<button class="go" data-k="s${si}" id="knew">${STAGE[si].n} 새 문제 받기<small>풀 때마다 값과 조건이 바뀝니다. 지금까지 ${P.g.c}개 통과</small></button>${KG.m&&!KG.c?`<button class="sub" data-m="${KG.m}" id="kold">풀던 새 문제 이어서: ${esc(mi[KG.m].n)}</button>`:''}${GROUPS.map((g,c)=>c<STAGE[si].a||(c>=STAGE[si].z&&!(si===3&&c===CH.length))?'':`<h2>${c<CH.length?c+1+'장. ':''}${g}</h2>`+MS.filter(m=>m.c===c).map(m=>{const k=P.k[m.id];return `<button class="ch" id="b${m.id}" data-m="${m.id}"><u class="${k?.c?'full':''}">${k?.c?ic('done'):MS.indexOf(m)+1}</u><span><b>${esc(m.n)}</b></span>${k?.c?'<em>통과</em>':k?'<small>푸는 중</small>':''}</button>`}).join('')).join('')}</main></div>${tabs('code')}`}
 const sample=t=>`<div class="case"><b>예시</b><div>${t.x?`<span>호출</span><pre>${esc(t.x)}</pre>`:t.i?`<span>입력</span><pre>${esc(t.i)}</pre>`:''}<span>결과</span><pre>${esc(t.x?t.v:t.o)}</pre></div></div>`;
-function mis(){const m=mi[V.m];return `<main class="sec" style="padding-top:0"><div class="bar"><button id="tocode" aria-label="목록으로">${ic('back')}</button></div><p class="tag">${m.c<CH.length?m.c+1+'장 ':''}${GROUPS[m.c]}${m.g?' · 새 문제':''}</p><h1 tabindex="-1">${esc(m.n)}</h1><p style="margin-top:10px">${esc(m.q)}</p>${m.g?sample(m.T[0]):''}
+function mis(){const m=mi[V.m];return `<main class="sec" style="padding-top:0"><div class="bar"><button id="tocode" aria-label="목록으로">${ic('back')}</button><div class="seg" role="group" aria-label="푸는 방법"><button id="mtap" aria-pressed="${!!V.tap}">줄 고르기</button><button id="mtype" aria-pressed="${!V.tap}">직접 쓰기</button></div>${starb()}</div>${V.tap?tapv(m):`<p class="tag">${m.c<CH.length?m.c+1+'장 ':''}${GROUPS[m.c]}${m.g?' · 새 문제':''}</p><h1 tabindex="-1">${esc(m.n)}</h1><p style="margin-top:10px">${esc(m.q)}</p>${m.g?sample(m.T[0]):''}
  ${m.c<CH.length?`<div class="help" style="margin:0"><button data-look="${m.c}">${m.c+1}장 개념 다시 보기</button></div>`:''}${editor()}<p class="kind" id="stat" role="status"></p>
- <div class="two"><button class="sub" id="run">실행</button><button class="go" id="grade">채점하기</button></div><div id="res">${V.html||''}</div><div id="helps">${helpHtml()}</div></main>`}
+ <div id="res">${V.html||''}</div><div id="helps">${helpHtml()}</div><div class="sheet"><div class="duo"><button class="sub" id="run">실행</button><button class="go" id="grade">채점하기</button></div></div>`}</main>`}
 function labv(){return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">실습장</h1><p>파이썬 코드를 자유롭게 써 보세요. 쓰던 코드는 저장됩니다.</p></div></header><main class="sec">
  <label for="sample" style="margin-top:0">예제 불러오기</label><select id="sample"><option value="">고르기</option>${SAMPLES.map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join('')}</select>
  ${V.prev?'<div class="help" style="margin:0"><button id="back">불러오기 전 코드로 되돌리기</button></div>':''}
@@ -521,18 +568,16 @@ const oops=c=>OOPS[c]?`<h2 class="wk">자주 하는 실수</h2>${OOPS[c].map(([a
 function lesson(){const c=CH[V.c];return `<main><div class="bar"><button id="quit" aria-label="닫기">${ic('x')}</button></div><p class="tag">${V.c+1}장 개념</p><h1 tabindex="-1">${c.n}</h1>
  ${c.l.map(([h,t,k,o],i)=>`<section class="les"><h3>${esc(h)}</h3><p>${esc(t)}</p>${FIG[V.c+'-'+i]||''}<div class="code">${lines(k)}</div>${o?`<div class="res">${esc(o)}</div>`:''}${o&&can(V.c)?wbtn('l'+i):''}</section>`).join('')}${oops(V.c)}
  <div class="act"><button class="go" id="${V.from?'backm':'solve'}">${V.from?'풀던 문제로 돌아가기':'문제 풀기'}</button></div></main>`}
-function quiz(){const q=find(V.ids[V.i]),D=V.done,ok=D&&right(q);let b='';
- if(q.o)b=`${q.t==='fill'?`<p class="kind">나와야 하는 결과</p><div class="code">${esc(q.r)}</div><p class="kind">코드</p>`:''}<div class="code">${lines(q.c.join('\n'))}</div><div class="opts">${V.perm.map(i=>`<button id="o${i}" data-p="${i}" aria-pressed="${V.pick===i}" ${D?'disabled':''} class="${D?(i===0?'ok':V.pick===i?'no':''):V.pick===i?'sel':''}">${esc(q.o[i])}</button>`).join('')}</div>`;
- if(q.t==='bug')b=`<div class="lines">${q.c.map((l,i)=>`<button id="o${i}" data-p="${i}" aria-pressed="${V.pick===i}" ${D?'disabled':''} class="${D?(i===q.b?'ok':V.pick===i?'no':''):V.pick===i?'sel':''}"><span>${paint(l)}</span></button>`).join('')}</div>`;
- if(q.t==='order'){const k=(i,a)=>`<button class="blk" id="${a}${i}" data-${a}="${i}" ${D?'disabled':''}>${paint(q.c[i])}</button>`,rest=V.perm.filter(i=>!V.seq.includes(i));
-  b=`<p class="kind">나와야 하는 결과</p><div class="code">${esc(q.r)}</div><p class="kind">내 코드${D?'':' (누르면 빠집니다)'}</p><div class="slot">${V.seq.map(i=>k(i,'out')).join('')||'<p>아래 블록을 첫 줄부터 눌러 보세요.</p>'}</div><div class="pool">${rest.map(i=>k(i,'add')).join('')}</div>`}
- const ready=q.t==='order'?V.seq.length===q.c.length:V.pick!==null;
- const fb=D?`<section class="fb ${ok?'':'x'}" id="fb" role="status"><h3>${ok?V.run>2?V.run+'문제 연속 정답입니다':'맞았습니다':'아쉽습니다. 복습 목록에 넣었습니다'}</h3>
- ${q.t==='order'&&ok&&V.seq.some((x,i)=>q.c[x]!==q.c[i])?'<p>이 순서도 결과가 같아서 정답입니다. 아래는 다른 정답입니다.</p>':''}${q.m?`<p>${esc(q.m)}</p>`:''}${q.f?`<p class="kind">고친 줄</p><div class="code">${lines(q.f)}</div>`:''}
+function quiz(){const q=find(V.ids[V.i]),D=V.done,ok=D&&right(q),cut=V.cut||[];let top='',b='';const want=`<div class="io" style="margin-bottom:10px"><div class="wide1"><small>이렇게 나와야 해요</small>${esc(q.r)}</div></div>`,cls=(i,a)=>D?(i===a?'ok':V.pick===i?'no':''):cut.includes(i)?'cut':'',off=i=>D||cut.includes(i)?'disabled':'';
+ if(q.o){top=`${q.t==='fill'?want:''}<div class="code">${lines(q.c.join('\n'))}</div>`;b=`<div class="opts ${q.o.every(o=>o.length<=9&&!o.includes('\n'))?'pair':''}">${V.perm.map(i=>`<button id="o${i}" data-p="${i}" ${off(i)} class="${cls(i,0)}">${esc(q.o[i])}</button>`).join('')}</div>`}
+ if(q.t==='bug')b=`<div class="lines">${q.c.map((l,i)=>`<button id="o${i}" data-p="${i}" ${off(i)} class="${cls(i,q.b)}"><span>${paint(l)}</span></button>`).join('')}</div>`;
+ if(q.t==='order'){top=`${want}<div class="built">${V.seq.map(i=>`<div class="blk">${paint(q.c[i])}</div>`).join('')||'<p>아래 블록을 첫 줄부터 차례로 누르세요.</p>'}</div>`;b=D?'':`<div class="pool">${V.perm.filter(i=>!V.seq.includes(i)).map(i=>`<button class="blk" id="add${i}" data-p="${i}">${paint(q.c[i])}</button>`).join('')}</div>`}
+ const fb=D?`<section class="fb ${ok?'':'x'}" id="fb">${q.t==='order'&&V.seq.some((x,i)=>q.c[x]!==q.c[i])?'<p>이 순서도 결과가 같아서 정답입니다. 아래는 다른 정답입니다.</p>':''}${q.m?`<p>${esc(q.m)}</p>`:''}${q.f?`<p class="kind">고친 줄</p><div class="code">${lines(q.f)}</div>`:''}
  <p class="kind">${q.t==="order"?"올바른 순서와 해설":"한 줄씩 보기"}</p><dl>${q.c.map(l=>l.replace('___',q.t==='fill'?q.o[0]:'___')).map((l,i)=>q.e[i]?`<dt>${esc(l)}</dt><dd>${esc(q.e[i])}</dd>`:'').join('')}</dl>${!q.x&&can(chap(q))?wbtn('q'):''}${ok?'':`<button class="sub look" data-look="${chap(q)}">${chap(q)+1}장 개념 다시 보기</button>`}</section>`:'';
- return `<main><div class="bar"><button id="quit" aria-label="닫기">${ic('x')}</button><div><i style="width:${(V.i+D)/V.ids.length*100}%"></i></div><span>${V.i+1}/${V.ids.length}</span></div>
- <p class="tag">${q.x?'도구 사용법':KIND[q.t][0]} · ${chap(q)+1}장${q.g?' · 새 문제':''}</p><h2 tabindex="-1">${esc(q.q||KIND[q.t][1])}</h2>${b}${fb}
- <div class="act">${D?`<button class="go" id="next">${V.i+1<V.ids.length?'다음 문제':'결과 보기'}</button>`:`<button class="go" id="check" ${ready?'':'disabled'}>확인</button>`}</div></main>`}
+ const ask=q.t==='order'?V.seq.length?'좋아요! 다음 줄은 무엇일까요?':'어느 줄이 가장 먼저일까요?':q.t==='bug'?'이상한 줄을 눌러 보세요.':'맞는 답을 눌러 보세요.',word=ok?V.run>2?V.run+'문제 연속 정답! 대단해요':'맞았어요!':q.t==='order'?'완성했어요. 헷갈린 순서는 복습에 넣어 둘게요.':'괜찮아요. 초록색이 정답이에요. 복습에 넣어 둘게요.';
+ return `<main><div class="bar"><button id="quit" aria-label="닫기">${ic('x')}</button><div><i style="width:${(V.i+D)/V.ids.length*100}%"></i></div><span aria-label="${V.ids.length}문제 중 ${V.i+1}번째">${V.i+1}/${V.ids.length}</span>${starb()}</div>
+ <div class="qz ${D&&!q.o?'flat':''}"><div class="qmid"><p class="tag">${q.x?'도구 사용법':KIND[q.t][0]} · ${chap(q)+1}장${q.g?' · 새 문제':''}</p><h2 tabindex="-1">${esc(q.q||KIND[q.t][1])}</h2>${q.t==='bug'?b:top}</div><div class="qdock" id="qdock">${D?'':talk(ask,'',V.t===undefined&&!V.tipd)}${q.t==='bug'?'':b}</div></div>${fb}
+ ${D?`<div class="sheet">${talk(word,ok?'good':'no')}<button class="go" id="next">${V.i+1<V.ids.length?'다음 문제':'결과 보기'}</button></div>`:''}</main>`}
 // 에러 사전: 앱이 쓰는 우리말 풀이와, 그 에러가 나는 '자주 하는 실수'를 함께 보여줍니다
 const errs=w=>{const L=Object.entries(ERR).filter(([k,x])=>/Error$/.test(k)&&(k+x.join(' ')+' 에러 오류 error').toLowerCase().includes(w));return L.length?`<h2>에러 메시지</h2>${L.map(([k,[h,t]])=>{const c=OOPS.findIndex(a=>a.some(o=>o[1]===k)),o=OOPS[c]?.find(o=>o[1]===k);return `<section class="ref"><h3>${k}</h3><p><b>${h}.</b> ${esc(t)}</p>${o?`<p class="kind">이런 코드에서 납니다 (${c+1}장)</p><div class="code">${lines(o[0])}</div><p class="kind">고친 코드</p><div class="code">${lines(o[2])}</div>`:''}</section>`}).join('')}`:''};
 const refs=w=>{w=w.trim().toLowerCase();const L=REF.filter(r=>r.join(' ').toLowerCase().includes(w));return L.map((r,i)=>`${i&&L[i-1][0]===r[0]?'':`<h2>${r[0]}</h2>`}<section class="ref"><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p><div class="code">${lines(r[3])}</div>${r[5]?'':`<div class="res">${esc(r[4])}</div><div class="help" style="margin:0"><button data-try="${REF.indexOf(r)}">실습장에서 바꿔 보기</button></div>`}</section>`).join('')+errs(w)||'<p>찾는 내용이 없습니다. 다른 말로 찾아보세요.</p>'};
@@ -545,7 +590,9 @@ function result(){const n=V.ids.length,w=wrong().length,t=V.t,ok=t!==undefined&&
  ${weak()}<button class="go" id="homeb">${V.st!==undefined?CH[V.st].n+' 단원으로':'길로 돌아가기'}</button>${w?'<button class="sub" id="review">틀린 문제 바로 복습하기</button>':''}${nm&&V.st===undefined?`<button class="sub" data-m="${nm.id}">직접 코딩하기: ${esc(nm.n)}</button>`:''}</main>`}
 function copyText(t,b){const ok=()=>b.textContent='복사했습니다',old=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';document.body.append(a);a.select();let y=false;try{y=document.execCommand('copy')}catch{}a.remove();y?ok():b.textContent='복사하지 못했습니다'};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old()}
 function draw(top){const f=document.activeElement?.id;halt?.();halt=null;
- $.innerHTML={home,les:lesson,quiz,result,code,mis,lab:labv,ref:refv,step,game:gamev,play,walk:walkv,news}[V.v]();sync();{const w=document.getElementById('wcode'),l=w?.querySelector('.on');if(l)w.scrollTop=l.offsetTop-w.clientHeight/2+20}status();if(V.v==='play'&&!V.over)launch();auto();
+ $.innerHTML={home,les:lesson,quiz,result,code,mis,lab:labv,ref:refv,step,game:gamev,play,walk:walkv,news}[V.v]();sync();{const w=document.getElementById('wcode'),l=w?.querySelector('.on');if(l)w.scrollTop=l.offsetTop-w.clientHeight/2+20;const c=document.getElementById('bcode')||$.querySelector('.built');if(c)c.scrollTop=c.scrollHeight;
+  // 보기는 화면 아래에 붙여 두고(너무 크면 그대로), 방금 쓴 줄이 그 바로 위에 오게 합니다
+  const k=document.getElementById('qdock');if(k&&!V.done){k.classList.toggle('pin',k.offsetHeight<innerHeight*.7);if(c&&(V.n||V.seq?.length)&&!V.end&&!top)scrollBy(0,k.matches('.pin')?c.getBoundingClientRect().bottom-k.getBoundingClientRect().top+6:k.getBoundingClientRect().bottom-innerHeight)}}status();if(V.v==='play'&&!V.over)launch();auto();
  if(top){scrollTo(0,0);$.querySelector('h1,h2')?.focus({preventScroll:true})}else if(f)document.getElementById(f)?.focus({preventScroll:true})}
 
 $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,id=b.id;
@@ -562,10 +609,8 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
  if(d.g){V={v:'play',g:d.g};return draw(1)}
  if(d.hat){hat=+d.hat;try{localStorage.setItem('py5-hat',hat)}catch{}return draw()}
  if(d.test){const i=+d.test,s=STAGE[i];start(fresh(CH.map((_,c)=>c).slice(s.a,s.z),10),s.n+' 단계 시험');V.t=i;return}
- if(d.p){V.pick=+d.p;return draw()}
- if(d.add){V.seq.push(+d.add);return draw()}
- if(d.out){V.seq=V.seq.filter(x=>x!==+d.out);return draw()}
- ({today,check,gsnd(){GAMES.mute=!GAMES.mute;try{localStorage.setItem('py5-snd',GAMES.mute?'0':'1')}catch{}b.innerHTML=sndi();b.setAttribute('aria-pressed',!GAMES.mute);GAMES.snd('tap')},
+ if(d.p)return tap(+d.p,b);if(d.ln)return picl(+d.ln,b);
+ ({today,qtip(){V.v==='mis'?tipm():tipq()},gsnd(){GAMES.mute=!GAMES.mute;try{localStorage.setItem('py5-snd',GAMES.mute?'0':'1')}catch{}b.innerHTML=sndi();b.setAttribute('aria-pressed',!GAMES.mute);GAMES.snd('tap')},
   review(){start(shuf(wrong()).slice(0,10).map(q=>q.id),'틀린 문제 복습')},
   solve(){const{ids,title,st,c}=V;gain(()=>{if(!P.les.includes(c))P.les.push(c)});save();start(ids,title);if(st!==undefined)V.st=st},
   read(){const c=V.c;V={v:'les',c,st:c,ids:qs(c).map(q=>q.id),title:c+1+'장 '+CH[c].n};draw(1)},read2(){$.querySelector('#read').click()},
@@ -575,7 +620,7 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
   nextgo(){const m=ms(V.c).find(m=>!P.k[m.id]?.c),i=prs(V.c).findIndex((_,i)=>!P.g.h.includes(V.c+'-'+i));if(i>=0){V.op=i;draw();document.getElementById('pr'+i).scrollIntoView({block:'start'});return}if(m)open(m.id);else{V={v:'home'};draw(1)}},
   togame(){leave();V={v:'game'};draw(1)},again(){V={v:'play',g:V.g};draw(1)},
   vroad(){V={v:'home'};draw()},vcat(){V={v:'home',cat:1};draw()},
-  next(){if(++V.i<V.ids.length)setup();else{V.v='result';if(V.t!==undefined)gain(()=>{P.g.t[V.t]=Math.max(P.g.t[V.t]||0,V.ok)});save()}draw(1)},
+  next(){if(soon())return;if(++V.i<V.ids.length)setup();else{V.v='result';if(V.t!==undefined)gain(()=>{P.g.t[V.t]=Math.max(P.g.t[V.t]||0,V.ok)});save()}draw(1)},
   news(){V={v:'news',was:seenV};seenV=VER;try{localStorage.setItem('py5-news',VER)}catch{}draw(1)},news2(){V={v:'news',was:seenV};seenV=VER;try{localStorage.setItem('py5-news',VER)}catch{}draw(1)},
   wnext(){wgo(V.i+1)},wprev(){wgo(V.i-1)},wend(){document.getElementById('quit').click()},
   quit(){if(V.v==='walk'){const y=V.y;V=V.from;draw(1);return scrollTo(0,y)}V=V.from||(V.v==='play'?{v:'game'}:V.v!=='step'&&V.st!==undefined?{v:'step',c:V.st}:{v:'home',...(V.v==='step'?{stage:stOf(V.c)}:{})});draw(1)},backm(){V=V.from;draw(1)},
@@ -585,6 +630,7 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
   run:runIt,grade,hint(){V.hint++;helpers()},sol(){if(V.tried||kr(V.m)?.c){V.sol=2;helpers()}},
   reset(){const t=document.getElementById('code');put(t,mi[V.m].s,0,t.value.length)},
   back(){V.code=V.prev.code;V.inp=V.prev.inp;V.prev=null;draw()},
+  mtap(){leave();typing=0;try{localStorage.removeItem('py5-type')}catch{}tapm();draw(1)},mtype(){typing=1;try{localStorage.setItem('py5-type','1')}catch{}write()},mytry(){write(1)},tocode2(){document.getElementById('tocode').click()},
   copy(){copyText(V.code,b)},homeb(){V=V.st!==undefined?{v:'step',c:V.st}:{v:'home'};draw(1)},
   ask(){V.ask=1;draw()},keep(){V.ask=0;draw()},
   wipe(){P.s={};P.r=Date.now();V={v:'home'};save();draw(1)}})[id]?.()});
