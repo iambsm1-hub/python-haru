@@ -4,7 +4,7 @@
 
 **앱 설치:** 휴대전화에서 `release/python-haru.apk`를 받아 엽니다. 한 번 설치하면 새 학습 내용은 앱을 열 때 자동으로 받고, 첫 화면에서 스스로 적용합니다.
 
-- `index.html` 화면, `lessons.js` 1~9장, `more.js` 10~17장과 찾아보기, `adv.js` 18~21장, `pro.js` 22~25장과 단계·분야 정보, `work.js` 26~35장(VS Code, pip, NumPy, 판다스, 그래프, 엑셀, 웹 API, Git, SQL), `deep.js` 36~40장(주피터, 머신러닝, 심화), `gen.js` 퀴즈 생성기, `code-gen.js` 코딩 문제 생성기, `walk.js` 한 줄씩 따라가기와 자주 하는 실수, `fig.js` 개념 그림, `news.js` 새로워진 점, `game.js` 코드 게임 5개, `font.js` 화면 글꼴, `missions.js`·`more-missions.js` 코딩 문제, `runner.js` 파이썬 실행기, `py/` 파이썬 엔진
+- `index.html` 화면, `lessons.js` 1~9장, `more.js` 10~17장과 찾아보기, `adv.js` 18~21장, `pro.js` 22~25장과 단계·분야 정보, `work.js` 26~35장(VS Code, pip, NumPy, 판다스, 그래프, 엑셀, 웹 API, Git, SQL), `deep.js` 36~40장(주피터, 머신러닝, 심화), `gen.js` 퀴즈 생성기, `code-gen.js` 코딩 문제 생성기, `walk.js` 한 줄씩 따라가기와 자주 하는 실수, `fig.js` 개념 그림, `news.js` 새로워진 점, `game.js` 코드 게임 5개와 바로 시작, 로봇 꾸미기, `font.js` 화면 글꼴, `missions.js`·`more-missions.js` 코딩 문제, `runner.js` 파이썬 실행기, `py/` 파이썬 엔진
 - `android/` 앱 소스, `release/` 앱이 내려받는 파일
 
 ## 학습 내용만 고칠 때 (앱에 자동 반영)

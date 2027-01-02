@@ -19,7 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 Pretendard
 main,.in{max-width:680px;margin:auto;padding-inline:20px}
 h1,h2,h3,p,dl,dd{margin:0}h1{font-size:1.75rem;line-height:1.3;font-weight:750;letter-spacing:-.02em}h2{font-size:1.25rem;line-height:1.45;font-weight:700;letter-spacing:-.015em}h3{font-size:1.1rem;line-height:1.45;font-weight:700;letter-spacing:-.01em}
 h1:focus,h2:focus{outline:0}b{font-weight:700}
-button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border:0;border-radius:14px;background:none;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;min-height:48px;border:0;border-radius:14px;background:none;padding:0 16px}
 button:focus-visible,select:focus-visible,.in2:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 pre,.code{font:500 .95rem/1.75 var(--mono)}
@@ -94,6 +94,9 @@ pre,.code{font:500 .95rem/1.75 var(--mono)}
 .party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}.party i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;background:var(--c);animation:fall 2.4s ease-in both}@keyframes fall{to{transform:translateY(105vh) rotate(620deg)}}
 @media (prefers-reduced-motion:reduce){.party{display:none}}
 /* 게임 */
+.quick{background:#14183a;color:#fff;border-radius:22px;padding:18px;display:grid;grid-template-columns:96px 1fr;gap:4px 16px;align-items:center}.quick>svg{width:96px;height:112px;stroke:none;overflow:visible}.quick b{display:block;font-size:1.25rem}.quick small{color:#c9d0ff;font-size:.95rem;line-height:1.5;display:block}.quick .go{grid-column:1/-1;margin-top:12px;min-height:68px;font-size:1.25rem}.quick .tr{height:10px;border-radius:5px;background:#3a4496;overflow:hidden;margin:10px 0 4px}.quick .tr i{display:block;height:100%;background:#ffc53d}
+.hats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.hats button{padding:10px 2px 8px;background:var(--card);border:3px solid transparent;border-radius:18px;line-height:1.35;font-size:.9rem;font-weight:600}.hats svg{display:block;width:52px;height:62px;margin:0 auto 4px;stroke:none;overflow:visible}.hats [aria-pressed=true]{border-color:var(--blue);background:var(--tint)}.hats button:disabled{color:var(--mut)}.hats button:disabled svg{filter:grayscale(1);opacity:.35}
+.bar .gt{flex:1}.bar #gstar{display:flex;align-items:center;gap:4px;font-weight:700}.bar #gstar svg{width:22px;height:22px;fill:#ffb21f;stroke:#b87400}.bar #gsnd{width:48px;min-height:48px;margin:0 -8px 0 0}
 .games{display:grid;gap:12px}.games button{display:flex;align-items:center;gap:16px;text-align:left;background:var(--card);border-radius:18px;padding:12px;line-height:1.45}.games button>span:first-child{flex:none;display:grid;place-items:center;width:88px;height:80px;border-radius:13px;background:#14183a}.games button>span:first-child svg{width:64px;height:48px}.games b{display:block;font-size:1.1rem}.games small{display:block;font-size:.9rem;color:var(--mut)}.games em{font-style:normal;font-weight:600;font-size:.85rem;color:var(--blue)}
 .mine{display:grid;grid-template-columns:repeat(4,auto);gap:8px;margin-top:10px}.mine dt{font-size:.85rem;color:var(--mut)}.mine dd{font-size:1.4rem;font-weight:750;line-height:1.3;font-variant-numeric:tabular-nums}.mine small{font-size:.85rem;font-weight:500;color:var(--mut)}
 .badges{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2rem,1fr));gap:10px}.badges li{border:2px dashed var(--line);border-radius:16px;padding:14px 8px;text-align:center;line-height:1.35}.badges svg{width:34px;height:34px;color:var(--mut);opacity:.6}.badges b,.badges small{display:block}.badges b{font-size:.95rem;color:var(--mut)}.badges small{font-size:.8rem;color:var(--mut)}.badges .on{border:2px solid transparent;background:light-dark(#fff3d6,#3c3216)}.badges .on svg{color:light-dark(#b87400,#ffc24d);opacity:1}.badges .on b{color:var(--ink)}
@@ -173,7 +176,7 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 const KIND={read:['실행 결과 맞히기','이 코드를 실행하면 무엇이 나올까요?'],bug:['버그 찾기','잘못된 줄을 찾아 누르세요.'],fill:['빈칸 채우기','결과가 아래처럼 나오려면 빈칸에 무엇이 들어가야 할까요?'],order:['코드 블록 맞추기','결과가 아래처럼 나오도록 블록을 순서대로 누르세요.']};
 
 // ───────── 상태와 저장 ─────────
-const VER=15;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
+const VER=16;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
 const APP=window.HaruApp;   // 안드로이드 앱 안에서만 있습니다
 const upState=()=>{try{return JSON.parse(APP.update('status'))}catch{return{}}};
 const upText=()=>{const u=upState();return u.last?'마지막 확인: '+new Date(u.last).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'앱을 열 때 자동으로 확인합니다.'};
@@ -262,7 +265,7 @@ const nq=()=>Q.filter(q=>P.s[q.id]?.c).length,BADGE=[['첫걸음','퀴즈 1개 �
 function gain(fn){const x=xp(),l=lev(x),had=BADGE.map(b=>b[2]()),dn=P.g.d.length;fn();const y=xp(),m=[];
  if(y>x)m.push('경험치 +'+(y-x));if(P.g.d.length>dn)m.push('오늘의 도전 완료');if(lev(y)>l)m.push('레벨 '+lev(y)+' 달성');
  BADGE.forEach((b,i)=>{if(!had[i]&&b[2]())m.push('새 배지: '+b[0])});if(m.length)toast(m,m.length>1)}
-let tt=0;function toast(m,big){const t=document.getElementById('toast');t.innerHTML=m.map((x,i)=>i?`<span>${esc(x)}</span>`:`<b>${esc(x)}</b>`).join('');t.className='on'+(big?' big':'')+(V.v==='quiz'?' top':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',big?3600:1800)}
+let tt=0;function toast(m,big){const t=document.getElementById('toast');t.innerHTML=m.map((x,i)=>i?`<span>${esc(x)}</span>`:`<b>${esc(x)}</b>`).join('');t.className='on'+(big?' big':'')+(V.v==='quiz'||V.v==='play'?' top':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',big?3600:1800)}
 const party=()=>`<div class="party" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*37+9)%100}%;animation-delay:${(i*53%70)/100}s;--c:${['#ff6a4d','#2b46dc','#ffd0dc','#14a06f'][i%4]}"></i>`).join('')}</div>`;
 // 길을 걷는 뱀
 const snake='<svg class="pet" viewBox="0 0 64 56" aria-hidden="true"><path d="M10 48c0-9 12-9 20-7s18 1 18-7" stroke="#0e8f63" stroke-width="11"/><path d="M48 36V22" stroke="#14a06f" stroke-width="12"/><rect x="28" y="5" width="32" height="23" rx="11" fill="#14a06f" stroke="none"/><circle cx="38" cy="14" r="4.500" fill="#fff" stroke="none"/><circle cx="51" cy="14" r="4.500" fill="#fff" stroke="none"/><circle cx="37" cy="15" r="2.200" fill="#14183a" stroke="none"/><circle cx="50" cy="15" r="2.200" fill="#14183a" stroke="none"/><path d="M40 22.500c3 2 6 2 9 0" stroke="#0b3d2c" stroke-width="1.800"/></svg>';
@@ -454,26 +457,36 @@ const GM={bot:['로봇 코딩','빈칸에 코드를 넣고 실행하면 로봇�
  art:['코드 화가','코드를 바꾸면 그림이 바로 바뀝니다. 목표와 똑같이 만드세요.','print와 반복','판','모두 깼습니다. 한 판 더를 누르면 새로 만든 판 6개가 나옵니다.',12],
  line:['한 줄 만들기','조각을 차례로 눌러 빠진 코드 한 줄을 씁니다.','문법','개','8문제 가운데 한 번에 맞힌 수입니다.'],
  box:['내가 컴퓨터','코드를 한 줄씩 실행하며 상자에 들어갈 값을 고릅니다.','변수와 실행 순서','점','한 번에 맞힌 수입니다. 코드는 할 때마다 바뀝니다.'],
- bug:['버그 잡기','결과가 이상한 코드에서 잘못된 줄을 찾아 누릅니다.','에러와 디버깅','마리','6마리 가운데 한 번에 잡은 수입니다.']};
+ bug:['버그 잡기','결과가 이상한 코드에서 잘못된 줄을 찾아 누릅니다.','에러와 디버깅','마리','6마리 가운데 한 번에 잡은 수입니다.'],
+ mix:['바로 시작','','','개','다섯 판에서 모은 별입니다. 한 번에 맞히면 판마다 3개를 받습니다.']};
 const pv=(...a)=>`<svg viewBox="0 0 64 48" aria-hidden="true">${a.join('')}</svg>`,rc=(x,y,w,h,f,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="none"/>`;
+// 별은 g.b.star에 쌓입니다. 꾸미기는 이 기기에만 저장합니다
+const stars2=()=>P.g.b.star||0;let hat=0;try{hat=+localStorage.getItem('py5-hat')||0;GAMES.mute=localStorage.getItem('py5-snd')==='0'}catch{}
+const STARI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L12 16.900 6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></svg>',sndi=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="${GAMES.mute?'M16 9.500l5 5M21 9.500l-5 5':'M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11'}"/></svg>`;
 const gpic={bot:pv(rc(8,14,24,22,'#14a06f',6),'<path d="M20 14V7" stroke="#6fe3b6" stroke-width="3"/><circle cx="15" cy="24" r="3" fill="#fff" stroke="none"/><circle cx="25" cy="24" r="3" fill="#fff" stroke="none"/><path d="M50 14l3 7 7.500.6-5.700 5 1.800 7.400-6.600-4-6.600 4 1.800-7.400-5.700-5L47 21z" fill="#ffc53d" stroke="none"/>'),
  art:pv(...[1,2,3,4].flatMap((n,y)=>Array.from({length:n},(_,x)=>rc(12+x*10.5,4+y*10.5,9,9,n===4&&x===3?'#ffc53d':'#7f95ff',2)))),
  line:pv(rc(3,15,22,18,'#ffd0dc',5),rc(28,15,13,18,'#6fe3b6',5),'<rect x="45" y="16" width="16" height="16" rx="4" stroke="#8f9ae0" stroke-width="2" stroke-dasharray="4 3"/>'),
  box:pv('<path d="M10 16h20v24H10zM38 16h16v24H38" stroke="#7f95ff" stroke-width="3"/><path d="M38 16v24M20 22v12M17 24l3-2M44 24c0-4 6-4 6 0 0 2-3 2-3 5M47 33v.5" stroke="#fff" stroke-width="2.500"/><path d="M14 8h12M40 8h12" stroke="#ff8b73" stroke-width="3"/>'),
  bug:pv('<path d="M22 14l-6-7M42 14l6-7M18 26H6M46 26h12M20 36l-9 6M44 36l9 6" stroke="#ff8b73" stroke-width="3"/><ellipse cx="32" cy="27" rx="14" ry="16" fill="#ff8b73" stroke="none"/><path d="M32 14v28" stroke="#14183a" stroke-width="2.500"/><circle cx="26" cy="24" r="2.500" fill="#14183a" stroke="none"/><circle cx="38" cy="30" r="2.500" fill="#14183a" stroke="none"/>')};
 const rec=k=>{const b=P.g.b[k],z=GM[k][5];return z?b>=z?'모두 깼습니다. 새 판 하기':b?`${b} / ${z}판 깸, 이어서 하기`:'1판부터 시작':b===undefined?'아직 기록이 없습니다':'최고 기록 '+b+GM[k][3]};
-function gamev(){const x=xp(),l=lev(x),n=BADGE.filter(b=>b[2]()).length;return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">게임</h1><p>코드를 직접 움직이며 배웁니다. 누르기만 하면 되고, 시간 제한이 없습니다.</p></div></header><main class="sec">
- <div class="games">${Object.keys(GM).map(k=>`<button id="g${k}" data-g="${k}"><span>${gpic[k]}</span><span><b>${GM[k][0]}</b><small>${GM[k][1]}</small><em>${rec(k)}</em></span></button>`).join('')}</div>
+function gamev(){const x=xp(),l=lev(x),n=BADGE.filter(b=>b[2]()).length,s=stars2(),nx=GAMES.hats.find(a=>a[1]>s),pv2=GAMES.hats.filter(a=>a[1]<=s).at(-1)[1];return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">게임</h1><p>조각 하나만 누르면 됩니다. 틀려도 괜찮아요.</p></div></header><main class="sec">
+ <section class="quick">${GAMES.bud(hat)}<div><b>별 ${s}개</b>${nx?`<div class="tr"><i style="width:${Math.round((s-pv2)/(nx[1]-pv2)*100)}%"></i></div><small>${nx[1]-s}개 더 모으면 로봇의 새 꾸미기 '${nx[0]}' 획득</small>`:'<small>꾸미기를 모두 모았습니다</small>'}</div><button class="go" id="gmix" data-g="mix">바로 시작<small style="color:inherit">다섯 게임을 한 판씩 이어서</small></button></section>
+ <h2>골라서 하기</h2><div class="games">${Object.keys(gpic).map(k=>`<button id="g${k}" data-g="${k}"><span>${gpic[k]}</span><span><b>${GM[k][0]}</b><small>${GM[k][1]}</small><em>${rec(k)}</em></span></button>`).join('')}</div>
+ <h2>로봇 꾸미기<small>게임에서 별을 모으면 열립니다</small></h2><div class="hats">${GAMES.hats.map(([a,c],i)=>`<button id="hat${i}" data-hat="${i}" aria-pressed="${i===hat}" ${c>s?'disabled':''}>${GAMES.bud(i)}${c>s?`별 ${c}`:a}</button>`).join('')}</div>
  <h2>내 기록<small>매번 새로 만든 문제를 ${P.g.n}개 맞혔습니다</small></h2><dl class="mine"><div><dt>레벨</dt><dd>${l}</dd></div><div><dt>경험치</dt><dd>${x}</dd></div><div><dt>퀴즈</dt><dd>${nq()}<small>/${Q.length}</small></dd></div><div><dt>코딩</dt><dd>${solved()}<small>/${MS.length}</small></dd></div></dl>
  <h2>배지<small>${BADGE.length}개 중 ${n}개를 모았습니다</small></h2><ul class="badges">${BADGE.map(b=>{const y=b[2]();return `<li class="${y?'on':''}">${ic('medal')}<b>${b[0]}</b><small>${y?'획득':b[1]}</small></li>`}).join('')}</ul></main></div>${tabs('game')}`}
 // 버그 잡기 문제: 한 줄만 다른 '자주 하는 실수'와 버그 퀴즈에서, 배운 데까지만
 function bugs(){const m=Math.max(5,mem()+1),L=[];OOPS.forEach((A,c)=>{if(c<=m&&c<WORK)for(const[a,x,b,y,why]of A){const p=a.split('\n'),q=b.split('\n'),d=p.map((l,i)=>l===q[i]?-1:i).filter(i=>i>=0);if(p.length>1&&p.length===q.length&&d.length===1)L.push({n:c,c:p,b:d[0],f:q[d[0]],x,y,m:why})}});
  for(const q of Q)if(q.t==='bug'&&chap(q)<=m&&chap(q)<WORK){const[y,x]=GAMES.res[q.id];L.push({n:chap(q),c:q.c,b:q.b,f:q.f,x,y,m:q.m.replace(/^\w+Error: /,'')})}L.push(...GAMES.more.filter(q=>q.n<=m));return L}
-function play(){const k=V.g;return `<main class="sec" style="padding-block:0"><div class="bar"><button id="quit" aria-label="게임 그만하기">${ic('x')}</button><h1 tabindex="-1" class="gt">${GM[k][0]}</h1></div>${V.over?`<div class="over">${V.nb?party():''}<p class="tag">${V.nb?'새 기록입니다':rec(k)}</p><p class="big">${V.score}<small> ${GM[k][3]}</small></p><p>${GM[k][4]}</p><button class="go" id="again">한 판 더</button><button class="sub" id="togame">다른 게임 고르기</button></div>`:'<div id="stage"></div>'}</main>`}
+function play(){const k=V.g;return `<main class="sec" style="padding-block:0"><div class="bar"><button id="quit" aria-label="게임 그만하기">${ic('x')}</button><h1 tabindex="-1" class="gt">${GM[k][0]}</h1><span id="gstar" aria-label="별 ${stars2()}개">${STARI}<b>${stars2()}</b></span><button id="gsnd" aria-pressed="${!GAMES.mute}" aria-label="소리">${sndi()}</button></div>${V.over?`<div class="over">${party()}<div class="quick" style="display:block;margin-bottom:18px"><div style="width:110px;margin:auto">${GAMES.bud(hat,'good')}</div></div><p class="tag">${V.nb?'새 기록입니다':rec(k)}</p><p class="big">${V.score}<small> ${GM[k][3]}</small></p><p>${GM[k][4]}</p><button class="go" id="again">한 판 더</button><button class="sub" id="togame">다른 게임 고르기</button></div>`:'<div id="stage" class="stg"></div>'}</main>`}
 let halt=null;
 // 판을 하나 깨거나 게임을 마치면 기록하고, 오늘의 도전에 셉니다
-function launch(){const at=V,k=V.g,put=n=>{gain(()=>{const o=P.g.b[k];at.nb=n>0&&(o===undefined||n>o);if(at.nb)P.g.b[k]=n;count('g');if(!P.days.includes(day()))P.days.push(day())});save()};
- halt=GAMES[k](document.getElementById('stage'),n=>{halt=null;if(V!==at)return;if(!GM[k][5])put(n);at.over=1;at.score=n;draw(1)},{best:P.g.b[k]||0,mem:mem(),mark:put,paint,bugs:k==='bug'?bugs():0})}
+function launch(){const at=V,k=V.g,put=n=>{gain(()=>{const o=P.g.b[k];at.nb=n>0&&(o===undefined||n>o);if(at.nb)P.g.b[k]=n;count('g');if(!P.days.includes(day()))P.days.push(day())});save()};let combo=0;
+ // 별: 한 번에 3개, 한 번 틀리면 2개, 그다음은 1개. 새 꾸미기가 열리면 바로 씌워 줍니다
+ const star=s=>{const n=Math.max(1,3-s),a=stars2(),b=a+n,g=GAMES.hats.findIndex(h=>h[1]>a&&h[1]<=b);combo=s?0:combo+1;P.g.b.star=b;save();const e=document.getElementById('gstar');if(e){e.querySelector('b').textContent=b;e.setAttribute('aria-label',`별 ${b}개`)}
+  if(g>0){hat=g;try{localStorage.setItem('py5-hat',g)}catch{}tool.hat=g;toast(['선물 도착: '+GAMES.hats[g][0],'로봇에 씌웠습니다'],1);setTimeout(()=>GAMES.snd('gift'),500)}return{n,combo}};
+ const tool={best:P.g.b[k]||0,first:P.g.b[k]===undefined&&stars2()<15,bests:{...P.g.b},mem:mem(),mark:put,star,hat,paint,bugs:k==='bug'||k==='mix'?bugs():0};
+ halt=GAMES[k](document.getElementById('stage'),n=>{halt=null;if(V!==at)return;if(!GM[k][5])put(n);at.over=1;at.score=n;draw(1)},tool)}
 function code(){const si=V.stg??(cur()<0?3:CST.includes(stOf(cur()))?stOf(cur()):3);return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">코딩 문제</h1><p>코드를 직접 쓰고 채점을 받으세요. ${MS.length}문제 중 ${solved()}문제를 풀었습니다.</p></div></header><main class="sec">
  ${chips(si,'clist')}<button class="go" data-k="s${si}" id="knew">${STAGE[si].n} 새 문제 받기<small>풀 때마다 값과 조건이 바뀝니다. 지금까지 ${P.g.c}개 통과</small></button>${KG.m&&!KG.c?`<button class="sub" data-m="${KG.m}" id="kold">풀던 새 문제 이어서: ${esc(mi[KG.m].n)}</button>`:''}${GROUPS.map((g,c)=>c<STAGE[si].a||(c>=STAGE[si].z&&!(si===3&&c===CH.length))?'':`<h2>${c<CH.length?c+1+'장. ':''}${g}</h2>`+MS.filter(m=>m.c===c).map(m=>{const k=P.k[m.id];return `<button class="ch" id="b${m.id}" data-m="${m.id}"><u class="${k?.c?'full':''}">${k?.c?ic('done'):MS.indexOf(m)+1}</u><span><b>${esc(m.n)}</b></span>${k?.c?'<em>통과</em>':k?'<small>푸는 중</small>':''}</button>`}).join('')).join('')}</main></div>${tabs('code')}`}
 const sample=t=>`<div class="case"><b>예시</b><div>${t.x?`<span>호출</span><pre>${esc(t.x)}</pre>`:t.i?`<span>입력</span><pre>${esc(t.i)}</pre>`:''}<span>결과</span><pre>${esc(t.x?t.v:t.o)}</pre></div></div>`;
@@ -547,11 +560,12 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
  if(d.clist){V={v:'code',stg:+d.clist};draw(b.className==='sub');if(b.className==='sub')document.querySelector('main h2:last-of-type').scrollIntoView();return}
  if(d.pr){V.op=V.op===+d.pr?undefined:+d.pr;return draw()}
  if(d.g){V={v:'play',g:d.g};return draw(1)}
+ if(d.hat){hat=+d.hat;try{localStorage.setItem('py5-hat',hat)}catch{}return draw()}
  if(d.test){const i=+d.test,s=STAGE[i];start(fresh(CH.map((_,c)=>c).slice(s.a,s.z),10),s.n+' 단계 시험');V.t=i;return}
  if(d.p){V.pick=+d.p;return draw()}
  if(d.add){V.seq.push(+d.add);return draw()}
  if(d.out){V.seq=V.seq.filter(x=>x!==+d.out);return draw()}
- ({today,check,
+ ({today,check,gsnd(){GAMES.mute=!GAMES.mute;try{localStorage.setItem('py5-snd',GAMES.mute?'0':'1')}catch{}b.innerHTML=sndi();b.setAttribute('aria-pressed',!GAMES.mute);GAMES.snd('tap')},
   review(){start(shuf(wrong()).slice(0,10).map(q=>q.id),'틀린 문제 복습')},
   solve(){const{ids,title,st,c}=V;gain(()=>{if(!P.les.includes(c))P.les.push(c)});save();start(ids,title);if(st!==undefined)V.st=st},
   read(){const c=V.c;V={v:'les',c,st:c,ids:qs(c).map(q=>q.id),title:c+1+'장 '+CH[c].n};draw(1)},read2(){$.querySelector('#read').click()},
