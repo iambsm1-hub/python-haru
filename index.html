@@ -191,7 +191,7 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 const KIND={read:['실행 결과 맞히기','이 코드를 실행하면 무엇이 나올까요?'],bug:['버그 찾기','잘못된 줄을 찾아 누르세요.'],fill:['빈칸 채우기','결과가 아래처럼 나오려면 빈칸에 무엇이 들어가야 할까요?'],order:['코드 블록 맞추기','결과가 아래처럼 나오도록 블록을 순서대로 누르세요.']};
 
 // ───────── 상태와 저장 ─────────
-const VER=20;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
+const VER=21;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
 const APP=window.HaruApp;   // 안드로이드 앱 안에서만 있습니다
 const upState=()=>{try{return JSON.parse(APP.update('status'))}catch{return{}}};
 const upText=()=>{const u=upState();return u.last?'마지막 확인: '+new Date(u.last).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'앱을 열 때 자동으로 확인합니다.'};
@@ -371,6 +371,8 @@ const isK=id=>/^k:/.test(id),mi=new Proxy(Object.fromEntries(MS.map(m=>[m.id,m])
 let KG={};try{KG=JSON.parse(localStorage.getItem('py5-gen'))||{};if(KG.m&&!mi[KG.m])KG={}}catch{}
 const kr=id=>isK(id)?KG.m===id?KG:undefined:P.k[id],kset=(id,v)=>{if(!isK(id)){P.k[id]=v;return}KG={m:id,...v};try{localStorage.setItem('py5-gen',JSON.stringify(KG))}catch{}};
 // 고른 단원들에서 새 코딩 문제를 만듭니다. 방금 나온 틀은 피합니다
+// 단계 새 문제는 그 단계에서 배운 단원에서만 냅니다. 아직 없으면 그 단계의 첫 단원에서 냅니다
+const knownK=i=>{const L=learned(),A=CH.map((_,c)=>c).slice(STAGE[i].a,STAGE[i].z).filter(c=>CGEN.names().some(k=>CGEN[k].ch===c)),B=A.filter(c=>L.includes(c)||P.les.includes(c)||cleared(c)||ms(c).some(m=>P.k[m.id]?.c));return B.length?B:A.slice(0,1)};
 let lastK=[];function newK(chs){const A=CGEN.names().filter(k=>chs.includes(CGEN[k].ch)),L=A.filter(k=>!lastK.includes(k)),k=shuf(L.length?L:A)[0];lastK=[...lastK,k].slice(-Math.min(6,A.length-1)||99);for(let t=0;t<200;t++){const id='k:'+k+':'+Math.floor(Math.random()*2e9);if(mi[id])return id}}
 const solved=()=>MS.filter(m=>P.k[m.id]?.c).length,nextM=()=>MS.find(m=>!P.k[m.id]?.c);
 const tidy=t=>t.split('\n').map(l=>l.trimEnd()).join('\n').trim();
@@ -549,7 +551,7 @@ function launch(){const at=V,k=V.g,put=n=>{gain(()=>{const o=P.g.b[k],v=SUM.incl
 // 난이도 점 1~3개: 고를 줄과 답안의 길이로 정합니다
 const lvm=m=>{const n=m.a.filter(l=>l.trim()).length+BLK.ask(m).length;return n<7?1:n<12?2:3},lv3=m=>`<span class="lv3" role="img" aria-label="난이도 3단계 중 ${lvm(m)}">${[1,2,3].map(i=>`<i class="${i<=lvm(m)?'on':''}"></i>`).join('')}</span>`;
 function code(){const si=V.stg??(cur()<0?3:CST.includes(stOf(cur()))?stOf(cur()):3);return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">코딩 문제</h1><p>맞는 줄을 차례로 눌러 코드를 완성하세요. 직접 쓸 수도 있습니다. ${MS.length}문제 중 ${solved()}문제를 풀었습니다.</p></div></header><main class="sec">
- ${chips(si,'clist')}<button class="go" data-k="s${si}" id="knew">${STAGE[si].n} 새 문제 받기<small>풀 때마다 값과 조건이 바뀝니다. 지금까지 ${P.g.c}개 통과</small></button>${KG.m&&!KG.c?`<button class="sub" data-m="${KG.m}" id="kold">풀던 새 문제 이어서: ${esc(mi[KG.m].n)}</button>`:''}${GROUPS.map((g,c)=>c<STAGE[si].a||(c>=STAGE[si].z&&!(si===3&&c===CH.length))?'':`<h2>${c<CH.length?c+1+'장. ':''}${g}</h2>`+MS.filter(m=>m.c===c).sort((a,b)=>lvm(a)-lvm(b)).map(m=>{const k=P.k[m.id];return `<button class="ch" id="b${m.id}" data-m="${m.id}"><u class="${k?.c?'full':''}">${k?.c?ic('done'):ic('code')}</u><span><b>${esc(m.n)}</b><small>${BLK.ask(m).length}줄 고르기${lv3(m)}</small></span>${k?.c?'<em>통과</em>':k?'<small>푸는 중</small>':''}</button>`}).join('')).join('')}</main></div>${tabs('code')}`}
+ ${chips(si,'clist')}<button class="go" data-k="s${si}" id="knew">${STAGE[si].n} 새 문제 받기<small>${(L=>L.length>1?`배운 단원 ${L.length}개에서 골라 나옵니다`:`${L[0]+1}장 ${CH[L[0]].n}에서 나옵니다`)(knownK(si))}. 지금까지 ${P.g.c}개 통과</small></button>${KG.m&&!KG.c?`<button class="sub" data-m="${KG.m}" id="kold">풀던 새 문제 이어서: ${esc(mi[KG.m].n)}</button>`:''}${GROUPS.map((g,c)=>c<STAGE[si].a||(c>=STAGE[si].z&&!(si===3&&c===CH.length))?'':`<h2>${c<CH.length?c+1+'장. ':''}${g}</h2>`+MS.filter(m=>m.c===c).sort((a,b)=>lvm(a)-lvm(b)).map(m=>{const k=P.k[m.id];return `<button class="ch" id="b${m.id}" data-m="${m.id}"><u class="${k?.c?'full':''}">${k?.c?ic('done'):ic('code')}</u><span><b>${esc(m.n)}</b><small>${BLK.ask(m).length}줄 고르기${lv3(m)}</small></span>${k?.c?'<em>통과</em>':k?'<small>푸는 중</small>':''}</button>`}).join('')).join('')}</main></div>${tabs('code')}`}
 const sample=t=>`<div class="case"><b>예시</b><div>${t.x?`<span>호출</span><pre>${esc(t.x)}</pre>`:t.i?`<span>입력</span><pre>${esc(t.i)}</pre>`:''}<span>결과</span><pre>${esc(t.x?t.v:t.o)}</pre></div></div>`;
 function mis(){const m=mi[V.m];return `<main class="sec" style="padding-top:0"><div class="bar"><button id="tocode" aria-label="목록으로">${ic('back')}</button><div class="seg" role="group" aria-label="푸는 방법"><button id="mtap" aria-pressed="${!!V.tap}">줄 고르기</button><button id="mtype" aria-pressed="${!V.tap}">직접 쓰기</button></div>${starb()}</div>${V.tap?tapv(m):`<p class="tag">${m.c<CH.length?m.c+1+'장 ':''}${GROUPS[m.c]}${m.g?' · 새 문제':''}</p><h1 tabindex="-1">${esc(m.n)}</h1><p style="margin-top:10px">${esc(m.q)}</p>${m.g?sample(m.T[0]):''}
  ${m.c<CH.length?`<div class="help" style="margin:0"><button data-look="${m.c}">${m.c+1}장 개념 다시 보기</button></div>`:''}${editor()}<p class="kind" id="stat" role="status"></p>
@@ -621,7 +623,7 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
  if(d.key)return key(d.key);if(d.walk)return walk(d.walk);if(d.go){if(d.go==='lab')return lab();V={v:d.go};return draw(1)}
  if(d.size){document.documentElement.dataset.size=d.size;try{localStorage.setItem('py5-size',d.size)}catch{}return draw()}
  if(d.m){leave();return open(d.m)}
- if(d.k){leave();return open(newK(d.k[0]==='s'?CH.map((_,c)=>c).slice(STAGE[+d.k[1]].a,STAGE[+d.k[1]].z):[+d.k]))}
+ if(d.k){leave();return open(newK(d.k[0]==='s'?knownK(+d.k[1]):[+d.k]))}
  if(d.try){const was={code:P.pg.s,inp:P.pg.i};lab();V.prev=was.code?was:null;V.code=REF[+d.try][3]+'\n';V.inp='';return draw(1)}
  if(d.look){const from=V;V={v:'les',c:+d.look,from};return draw(1)}
  if(d.ch){V={v:'step',c:+d.ch};return draw(1)}
