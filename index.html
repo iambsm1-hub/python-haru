@@ -164,6 +164,8 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 .io{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.io div{background:var(--card);border-radius:14px;padding:8px 14px;font:500 .9rem/1.5 var(--mono);white-space:pre-wrap;overflow:auto;max-height:104px;overflow-wrap:anywhere}.io small{display:block;font:600 .8rem/1.6 Pretendard,system-ui,sans-serif;color:var(--mut)}.io .wide1{grid-column:1/-1}.qz h1{font-size:1.35rem}.links{display:flex;gap:0 20px;flex-wrap:wrap}
 .over{display:flex;flex-direction:column;min-height:calc(100vh - 76px);min-height:calc(100dvh - 76px)}.over .mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}.over .gst svg{width:44px;height:44px}.over .tr{width:min(260px,100%);height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:18px 0 6px}.over .tr i{display:block;height:100%;background:#ffb21f}
 @media (prefers-reduced-motion:reduce){.opts .ok,.lines .ok,.built .blk,.bcode .new{animation:none!important}}
+#app *{font-variant-ligatures:none!important}
+@media (max-height:720px){.talk{min-height:60px;grid-template-columns:46px 1fr auto}.talk .bud svg{width:46px;height:54px}.talk .gsay{min-height:0;padding:7px 12px;line-height:1.4}.talk .tipb{min-height:56px;width:54px}}
 </style></head><body><div id="app"></div><div id="toast" role="status"></div>
 <script src="lessons.js"></script>
 <script src="more.js"></script>
@@ -185,7 +187,7 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 const KIND={read:['실행 결과 맞히기','이 코드를 실행하면 무엇이 나올까요?'],bug:['버그 찾기','잘못된 줄을 찾아 누르세요.'],fill:['빈칸 채우기','결과가 아래처럼 나오려면 빈칸에 무엇이 들어가야 할까요?'],order:['코드 블록 맞추기','결과가 아래처럼 나오도록 블록을 순서대로 누르세요.']};
 
 // ───────── 상태와 저장 ─────────
-const VER=17;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
+const VER=18;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
 const APP=window.HaruApp;   // 안드로이드 앱 안에서만 있습니다
 const upState=()=>{try{return JSON.parse(APP.update('status'))}catch{return{}}};
 const upText=()=>{const u=upState();return u.last?'마지막 확인: '+new Date(u.last).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'앱을 열 때 자동으로 확인합니다.'};
@@ -470,6 +472,7 @@ const CATD={문법:'파이썬의 말과 규칙',데이터:'값을 담고 꺼내�
 const bycat=()=>Object.keys(CATD).map(k=>{const L=CH.map((_,c)=>c).filter(c=>CAT[c]===k),n=L.filter(cleared).length;return `<h2 class="cath">${ic(k)}<span>${k}<small>${CATD[k]}</small></span><em>${n} / ${L.length}</em></h2>${L.map(row).join('')}`}).join('');
 // 새로워진 점(news.js): 어디까지 봤는지는 이 기기에만 적습니다
 let seenV=4;try{seenV=+localStorage.getItem('py5-news')||4}catch{}
+if(!P.days.length&&!xp()){seenV=VER;try{localStorage.setItem('py5-news',VER)}catch{}}   // 처음 쓰는 사람에게 지난 판 소식은 보이지 않습니다
 const fresher=()=>NEWS.filter(x=>x.n>seenV);
 const newsBox=()=>fresher().length&&(P.days.length||xp())?`<button class="nbox" id="news">${ic('star')}<span><b>새로워진 점</b><small>${esc(fresher().slice(0,3).map(x=>x.t).join(', '))}</small></span>${ic('go')}</button>`:'';
 function news(){return `<main class="sec" style="padding-top:0"><div class="bar"><button id="quit" aria-label="첫 화면으로">${ic('back')}</button></div><h1 tabindex="-1">새로워진 점</h1><p style="margin-top:8px">지금은 학습 내용 ${VER}판입니다. 최근에 바뀐 것부터 보여줍니다.</p>
@@ -585,9 +588,10 @@ function refv(){return `<div class="view"><header class="head"><div class="in"><
  <label for="find" style="margin-top:0">검색 <small>예: 정렬, split, KeyError</small></label><input class="in2" id="find" type="search" autocapitalize="off" autocomplete="off" value="${esc(V.find||'')}"><div id="refs">${refs(V.find||'')}</div></main></div>${tabs('ref')}`}
 // 이번에 틀린 단원을 모아 바로 다시 볼 수 있게 합니다
 function weak(){const m={};for(const[c,y]of V.log||[]){m[c]??=[0,0];m[c][y]++}const L=Object.entries(m).filter(x=>x[1][0]).sort((a,b)=>b[1][0]-a[1][0]).slice(0,4);return L.length&&V.st===undefined?`<h2 class="wk">다시 볼 단원</h2>${L.map(([c,[n,y]])=>`<button class="ch" data-ch="${c}"><u>${+c+1}</u><span><b>${CH[c].n}</b><small>${n+y}문제 중 ${n}개 틀림</small></span>${ic('go')}</button>`).join('')}`:''}
-function result(){const n=V.ids.length,w=wrong().length,t=V.t,ok=t!==undefined&&V.ok>=PASS,nm=nextM();return `<main class="sec">${ok||V.ok===n?party():''}<p class="tag">${esc(V.title)}</p><h1 tabindex="-1">${t!==undefined?ok?STAGE[t].n+' 단계를 통과했습니다':'조금만 더 하면 됩니다':V.ok===n?'모두 맞혔습니다':'끝까지 풀었습니다'}</h1>
- <p class="big">${V.ok}<small> / ${n}</small></p><p>${t!==undefined&&!ok?`${PASS}개 이상 맞히면 통과합니다. 틀린 문제를 복습하고 다시 도전해 보세요. `:''}${streak()}일 연속으로 공부하고 있습니다.${w?` 틀린 문제는 ${w}개 남았고, 다시 맞히면 목록에서 빠집니다.`:''}</p>
- ${weak()}<button class="go" id="homeb">${V.st!==undefined?CH[V.st].n+' 단원으로':'길로 돌아가기'}</button>${w?'<button class="sub" id="review">틀린 문제 바로 복습하기</button>':''}${nm&&V.st===undefined?`<button class="sub" data-m="${nm.id}">직접 코딩하기: ${esc(nm.n)}</button>`:''}</main>`}
+function result(){const n=V.ids.length,w=wrong().length,t=V.t,ok=t!==undefined&&V.ok>=PASS,nm=nextM(),all=V.ok===n,good=t!==undefined?ok:V.ok*2>=n,k=all?3:V.ok*10>=n*6?2:V.ok?1:0;
+ return `<main class="sec" style="padding-block:0"><div class="over" style="min-height:100vh;min-height:100dvh">${ok||all?party():''}<div class="mid" style="padding-top:20px"><div style="width:110px">${GAMES.bud(hat,good?'good':'').replace('<svg','<svg style="width:100%;height:auto;stroke:none;overflow:visible"')}</div><p class="tag" style="margin-top:12px">${esc(V.title)}</p><h1 tabindex="-1">${t!==undefined?ok?STAGE[t].n+' 단계를 통과했습니다':'조금만 더 하면 됩니다':all?'모두 맞혔습니다':'끝까지 풀었습니다'}</h1>
+ <p class="big" style="margin:8px 0 4px">${V.ok}<small> / ${n}</small></p><span class="gst" aria-hidden="true">${[1,2,3].map(i=>STARI.replace('<svg',`<svg class="${i<=k?'on':''}"`)).join('')}</span><p style="margin-top:10px">${t!==undefined&&!ok?`${PASS}개 이상 맞히면 통과합니다. 틀린 문제를 복습하고 다시 도전해 보세요. `:''}${streak()}일 연속으로 공부하고 있습니다.${w?` 틀린 문제는 ${w}개 남았고, 다시 맞히면 목록에서 빠집니다.`:''}</p>
+ <div style="width:100%;text-align:left">${weak()}</div></div><div class="sheet"><button class="go" id="homeb">${V.st!==undefined?CH[V.st].n+' 단원으로':'길로 돌아가기'}</button>${w||nm&&V.st===undefined?`<div class="${w&&nm&&V.st===undefined?'duo':''}" style="grid-template-columns:1fr 1fr">${w?'<button class="sub" id="review" style="width:100%">틀린 문제 복습</button>':''}${nm&&V.st===undefined?`<button class="sub" data-m="${nm.id}" style="width:100%">코딩 문제 풀기</button>`:''}</div>`:''}</div></div></main>`}
 function copyText(t,b){const ok=()=>b.textContent='복사했습니다',old=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';document.body.append(a);a.select();let y=false;try{y=document.execCommand('copy')}catch{}a.remove();y?ok():b.textContent='복사하지 못했습니다'};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old()}
 function draw(top){const f=document.activeElement?.id;halt?.();halt=null;
  $.innerHTML={home,les:lesson,quiz,result,code,mis,lab:labv,ref:refv,step,game:gamev,play,walk:walkv,news}[V.v]();sync();{const w=document.getElementById('wcode'),l=w?.querySelector('.on');if(l)w.scrollTop=l.offsetTop-w.clientHeight/2+20;const c=document.getElementById('bcode')||$.querySelector('.built');if(c)c.scrollTop=c.scrollHeight;
