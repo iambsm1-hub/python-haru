@@ -103,6 +103,10 @@ for x in G["bot"]:
 for x in G["art"] + G["line"]:
     out, err = run(x["c"]); o = x["o"]
     if err or out != tidy("\n".join(o) if isinstance(o, list) else o): fail.append(f"게임 코드 {out!r} {err} :: {x['c']}")
+for q in G["bug"]:
+    for src, o in ((q["c"], q["x"]), (q["c"][:q["b"]] + [q["f"]] + q["c"][q["b"] + 1:], q["y"])):
+        out, err = run("\n".join(src))
+        if o is None or not (o == err or (o.endswith("…") and out.startswith(o[:-1].strip())) or (not err and out == tidy(o)) or "function" in out and o == "함수 정보가 나옴"): fail.append(f"버그 {q.get('id', '')} {o!r} 실제 {out[:80]!r} {err} :: {src}")
 for p in G["box"]:
     if re.search("undefined|NaN|\\(를\\)|\\(는\\)", json.dumps(p, ensure_ascii=False)) or any(len({s[2], *s[3]}) != len(s[3]) + 1 for s in p["s"]): fail.append(f"상자 보기 {p}")
     seen, g, last = [], {}, [None]
@@ -120,7 +124,7 @@ for p in G["box"]:
         while at < len(seen) and not ok(seen[at]): at += 1
         if at == len(seen): fail.append(f"상자 값 {v}={val} :: {p['c']}"); break
         at += 1
-print("게임 로봇", len(G["bot"]), "그림", len(G["art"]), "한 줄", len(G["line"]), "상자", len(G["box"]))
+print("게임 로봇", len(G["bot"]), "그림", len(G["art"]), "한 줄", len(G["line"]), "상자", len(G["box"]), "버그", len(G["bug"]))
 for m in data["mk"]:
     want = [t.get("v", tidy(t.get("o", ""))) for t in m["T"]]; code = "\n".join(m["a"])
     for t, w in zip(m["T"], want):

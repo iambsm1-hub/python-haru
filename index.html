@@ -173,7 +173,7 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 const KIND={read:['실행 결과 맞히기','이 코드를 실행하면 무엇이 나올까요?'],bug:['버그 찾기','잘못된 줄을 찾아 누르세요.'],fill:['빈칸 채우기','결과가 아래처럼 나오려면 빈칸에 무엇이 들어가야 할까요?'],order:['코드 블록 맞추기','결과가 아래처럼 나오도록 블록을 순서대로 누르세요.']};
 
 // ───────── 상태와 저장 ─────────
-const VER=14;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
+const VER=15;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
 const APP=window.HaruApp;   // 안드로이드 앱 안에서만 있습니다
 const upState=()=>{try{return JSON.parse(APP.update('status'))}catch{return{}}};
 const upText=()=>{const u=upState();return u.last?'마지막 확인: '+new Date(u.last).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'앱을 열 때 자동으로 확인합니다.'};
@@ -450,8 +450,8 @@ function step(){const c=V.c,a=stars(c),L=ms(c),line=(on,n,t,d,id)=>`<button clas
  <button class="go" id="${a[0]?a[1]?'nextgo':'quizgo2':'read2'}">${a[0]?a[1]?a[2]?'길로 돌아가기':prs(c).length?'PC 실습 보기':'코딩 문제 풀기':'퀴즈 풀기':'개념부터 시작하기'}</button></main>`}
 const mem=()=>Math.max(0,...Q.filter(q=>P.s[q.id]).map(chap));
 // 게임(game.js): [이름, 설명, 배우는 것, 기록 단위, 끝났을 때 설명, 전체 판 수(판을 차례로 깨는 게임만)]
-const GM={bot:['로봇 코딩','빈칸에 코드를 넣고 실행하면 로봇이 그대로 움직입니다.','순서, 반복, 조건, 함수','판','12판을 모두 깼습니다. 앞 판으로 돌아가 다시 해 볼 수 있습니다.',12],
- art:['코드 화가','코드를 바꾸면 그림이 바로 바뀝니다. 목표와 똑같이 만드세요.','print와 반복','판','12판을 모두 깼습니다. 앞 판으로 돌아가 다시 해 볼 수 있습니다.',12],
+const GM={bot:['로봇 코딩','빈칸에 코드를 넣고 실행하면 로봇이 그대로 움직입니다.','순서, 반복, 조건, 함수','판','모두 깼습니다. 한 판 더를 누르면 새로 만든 판 6개가 나옵니다.',12],
+ art:['코드 화가','코드를 바꾸면 그림이 바로 바뀝니다. 목표와 똑같이 만드세요.','print와 반복','판','모두 깼습니다. 한 판 더를 누르면 새로 만든 판 6개가 나옵니다.',12],
  line:['한 줄 만들기','조각을 차례로 눌러 빠진 코드 한 줄을 씁니다.','문법','개','8문제 가운데 한 번에 맞힌 수입니다.'],
  box:['내가 컴퓨터','코드를 한 줄씩 실행하며 상자에 들어갈 값을 고릅니다.','변수와 실행 순서','점','한 번에 맞힌 수입니다. 코드는 할 때마다 바뀝니다.'],
  bug:['버그 잡기','결과가 이상한 코드에서 잘못된 줄을 찾아 누릅니다.','에러와 디버깅','마리','6마리 가운데 한 번에 잡은 수입니다.']};
@@ -461,14 +461,14 @@ const gpic={bot:pv(rc(8,14,24,22,'#14a06f',6),'<path d="M20 14V7" stroke="#6fe3b
  line:pv(rc(3,15,22,18,'#ffd0dc',5),rc(28,15,13,18,'#6fe3b6',5),'<rect x="45" y="16" width="16" height="16" rx="4" stroke="#8f9ae0" stroke-width="2" stroke-dasharray="4 3"/>'),
  box:pv('<path d="M10 16h20v24H10zM38 16h16v24H38" stroke="#7f95ff" stroke-width="3"/><path d="M38 16v24M20 22v12M17 24l3-2M44 24c0-4 6-4 6 0 0 2-3 2-3 5M47 33v.5" stroke="#fff" stroke-width="2.500"/><path d="M14 8h12M40 8h12" stroke="#ff8b73" stroke-width="3"/>'),
  bug:pv('<path d="M22 14l-6-7M42 14l6-7M18 26H6M46 26h12M20 36l-9 6M44 36l9 6" stroke="#ff8b73" stroke-width="3"/><ellipse cx="32" cy="27" rx="14" ry="16" fill="#ff8b73" stroke="none"/><path d="M32 14v28" stroke="#14183a" stroke-width="2.500"/><circle cx="26" cy="24" r="2.500" fill="#14183a" stroke="none"/><circle cx="38" cy="30" r="2.500" fill="#14183a" stroke="none"/>')};
-const rec=k=>{const b=P.g.b[k],z=GM[k][5];return z?b>=z?'모두 깼습니다':b?`${b} / ${z}판 깸, 이어서 하기`:'1판부터 시작':b===undefined?'아직 기록이 없습니다':'최고 기록 '+b+GM[k][3]};
+const rec=k=>{const b=P.g.b[k],z=GM[k][5];return z?b>=z?'모두 깼습니다. 새 판 하기':b?`${b} / ${z}판 깸, 이어서 하기`:'1판부터 시작':b===undefined?'아직 기록이 없습니다':'최고 기록 '+b+GM[k][3]};
 function gamev(){const x=xp(),l=lev(x),n=BADGE.filter(b=>b[2]()).length;return `<div class="view"><header class="head"><div class="in"><h1 tabindex="-1">게임</h1><p>코드를 직접 움직이며 배웁니다. 누르기만 하면 되고, 시간 제한이 없습니다.</p></div></header><main class="sec">
  <div class="games">${Object.keys(GM).map(k=>`<button id="g${k}" data-g="${k}"><span>${gpic[k]}</span><span><b>${GM[k][0]}</b><small>${GM[k][1]}</small><em>${rec(k)}</em></span></button>`).join('')}</div>
  <h2>내 기록<small>매번 새로 만든 문제를 ${P.g.n}개 맞혔습니다</small></h2><dl class="mine"><div><dt>레벨</dt><dd>${l}</dd></div><div><dt>경험치</dt><dd>${x}</dd></div><div><dt>퀴즈</dt><dd>${nq()}<small>/${Q.length}</small></dd></div><div><dt>코딩</dt><dd>${solved()}<small>/${MS.length}</small></dd></div></dl>
  <h2>배지<small>${BADGE.length}개 중 ${n}개를 모았습니다</small></h2><ul class="badges">${BADGE.map(b=>{const y=b[2]();return `<li class="${y?'on':''}">${ic('medal')}<b>${b[0]}</b><small>${y?'획득':b[1]}</small></li>`}).join('')}</ul></main></div>${tabs('game')}`}
 // 버그 잡기 문제: 한 줄만 다른 '자주 하는 실수'와 버그 퀴즈에서, 배운 데까지만
 function bugs(){const m=Math.max(5,mem()+1),L=[];OOPS.forEach((A,c)=>{if(c<=m&&c<WORK)for(const[a,x,b,y,why]of A){const p=a.split('\n'),q=b.split('\n'),d=p.map((l,i)=>l===q[i]?-1:i).filter(i=>i>=0);if(p.length>1&&p.length===q.length&&d.length===1)L.push({n:c,c:p,b:d[0],f:q[d[0]],x,y,m:why})}});
- for(const q of Q)if(q.t==='bug'&&chap(q)<=m&&chap(q)<WORK)L.push({n:chap(q),c:q.c,b:q.b,f:q.f,x:/^\w+Error/.exec(q.m)?.[0]||'결과가 다름',y:'',m:q.m.replace(/^\w+Error: /,'')});return L}
+ for(const q of Q)if(q.t==='bug'&&chap(q)<=m&&chap(q)<WORK){const[y,x]=GAMES.res[q.id];L.push({n:chap(q),c:q.c,b:q.b,f:q.f,x,y,m:q.m.replace(/^\w+Error: /,'')})}L.push(...GAMES.more.filter(q=>q.n<=m));return L}
 function play(){const k=V.g;return `<main class="sec" style="padding-block:0"><div class="bar"><button id="quit" aria-label="게임 그만하기">${ic('x')}</button><h1 tabindex="-1" class="gt">${GM[k][0]}</h1></div>${V.over?`<div class="over">${V.nb?party():''}<p class="tag">${V.nb?'새 기록입니다':rec(k)}</p><p class="big">${V.score}<small> ${GM[k][3]}</small></p><p>${GM[k][4]}</p><button class="go" id="again">한 판 더</button><button class="sub" id="togame">다른 게임 고르기</button></div>`:'<div id="stage"></div>'}</main>`}
 let halt=null;
 // 판을 하나 깨거나 게임을 마치면 기록하고, 오늘의 도전에 셉니다
