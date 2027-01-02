@@ -168,6 +168,7 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 @media (max-height:720px){.talk{min-height:60px;grid-template-columns:46px 1fr auto}.talk .bud svg{width:46px;height:54px}.talk .gsay{min-height:0;padding:7px 12px;line-height:1.4}.talk .tipb{min-height:56px;width:54px}}
 .bar #solve,.bar #backm{width:auto;margin:0;padding:0 4px;font-weight:650;font-size:.95rem;color:var(--blue);white-space:nowrap}.card1{flex:1}.card1 h1{font-size:1rem;color:var(--mut);font-weight:600;margin:0 0 14px}.card1 .les{padding:0}.card1 .les h3{font-size:1.45rem;line-height:1.35;margin-bottom:10px}.card1 .les p{font-size:1.08rem}.card1 .res{animation:slide .35s}.card1 .wait{border:2px dashed var(--line);background:none;color:var(--mut);animation:none}.lv3{display:inline-flex;gap:3px;vertical-align:middle;margin-left:8px}.lv3 i{width:8px;height:8px;border-radius:50%;background:var(--line)}.lv3 .on{background:var(--hit)}
 @media (prefers-reduced-motion:reduce){.card1 .res{animation:none}}
+.nws{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;font-size:.92rem;color:var(--mut)}.nws button{min-height:40px;padding:0 14px;border:1.5px solid var(--line);color:var(--blue);font-weight:650;font-family:var(--mono,monospace)}
 </style></head><body><div id="app"></div><div id="toast" role="status"></div>
 <script src="lessons.js"></script>
 <script src="more.js"></script>
@@ -183,13 +184,14 @@ textarea.in2{font-family:var(--mono);resize:vertical}
 <script src="news.js"></script>
 <script src="code-gen.js"></script>
 <script src="blocks.js"></script>
+<script src="words.js"></script>
 <script src="game.js"></script>
 <script>
 {
 const KIND={read:['실행 결과 맞히기','이 코드를 실행하면 무엇이 나올까요?'],bug:['버그 찾기','잘못된 줄을 찾아 누르세요.'],fill:['빈칸 채우기','결과가 아래처럼 나오려면 빈칸에 무엇이 들어가야 할까요?'],order:['코드 블록 맞추기','결과가 아래처럼 나오도록 블록을 순서대로 누르세요.']};
 
 // ───────── 상태와 저장 ─────────
-const VER=19;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
+const VER=20;   // 학습 내용 번호. 내용을 고쳐 배포할 때 1씩 올립니다
 const APP=window.HaruApp;   // 안드로이드 앱 안에서만 있습니다
 const upState=()=>{try{return JSON.parse(APP.update('status'))}catch{return{}}};
 const upText=()=>{const u=upState();return u.last?'마지막 확인: '+new Date(u.last).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'앱을 열 때 자동으로 확인합니다.'};
@@ -387,7 +389,7 @@ function tapv(m){const A=BLK.ask(m),z=V.end?m.a.length:A[V.n],nw=V.n?A[V.n-1]:-1
  return `<div class="qz"><div class="qmid"><p class="tag">${m.c<CH.length?m.c+1+'장 ':''}${GROUPS[m.c]}${m.g?' · 새 문제':''}</p><h1 tabindex="-1">${esc(m.n)}</h1><p style="margin-top:6px">${esc(m.q)}</p>
  <div class="io">${two?`<div><small>${t.x?'이렇게 부르면':'입력이 이러면'}</small>${esc(t.x||t.i)}</div>`:''}<div class="${two?'':'wide1'}"><small>${t.x?'이 값이 나와야 해요':'이렇게 나와야 해요'}</small>${esc(t.x?t.v:t.o)}</div></div>
  <div class="code bcode" id="bcode" tabindex="0" aria-label="지금까지 쓴 코드">${m.a.slice(0,z).map((l,i)=>`<span class="l ${i===nw&&!V.ok?'new':''}">${paint(l)||' '}</span>`).join('')}${V.end?'':`<span class="ask" style="margin-left:${16+pad*9}px"><b>?</b> 여기에 올 줄은? ${left>1?`(남은 줄 ${left}개)`:'(마지막 줄)'}</span>`}</div></div>
- ${V.end?`<p class="kind" id="stat" role="status"></p><div id="res">${V.html||''}</div>`:`<div class="qdock" id="qdock">${talk(V.n?esc(V.why||'좋아요!')+' 다음 줄은?':'코드를 첫 줄부터 함께 만들어요. 맞는 줄을 누르세요.',V.n?'good':'',1)}<div class="opts">${V.ops.map((l,i)=>`<button id="ln${i}" data-ln="${i}" ${V.cut.includes(i)?'disabled class="cut"':''}>${esc(l)}</button>`).join('')}</div></div>`}</div>
+ ${V.end?`<p class="kind" id="stat" role="status"></p><div id="res">${V.html||''}</div>`:`<div class="qdock" id="qdock">${talk(V.n?esc(V.why||'좋아요!')+' 다음 줄은?':'코드를 첫 줄부터 함께 만들어요. 맞는 줄을 누르세요.',V.n?'good':'',1)}${nws(V.ops.join('\n'),m.c)}<div class="opts">${V.ops.map((l,i)=>`<button id="ln${i}" data-ln="${i}" ${V.cut.includes(i)?'disabled class="cut"':''}>${esc(l)}</button>`).join('')}</div></div>`}</div>
  ${V.end&&V.tried?`<div class="sheet">${V.ok?talk(V.slip?'완성! 진짜 파이썬으로 확인했어요.':'한 번에 완성! 진짜 파이썬으로 확인했어요.','good'):talk('파이썬을 실행하지 못했어요. 다시 해 볼까요?','no')}<div class="duo">${V.ok?`<button class="sub" id="mytry">직접 써 보기</button>${nextb(m)}`:'<button class="sub" id="tocode2">목록으로</button><button class="go" id="grade">다시 실행</button>'}</div></div>`:''}`}
 const nextb=m=>{const n=MS[MS.indexOf(m)+1];return m.g?`<button class="go" data-k="${V.st!==undefined?V.st:'s'+stOf(m.c)}">새 문제 하나 더</button>`:n?`<button class="go" data-m="${n.id}">다음 문제</button>`:'<button class="go" id="tocode2">목록으로</button>'};
 function lab(){V={v:'lab',code:P.pg.s||SAMPLES[1][1],inp:P.pg.i||''};badLine=0;engine();draw(1)}
@@ -513,6 +515,8 @@ function addStar(n){const a=stars2(),b=a+n,g=GAMES.hats.findIndex(h=>h[1]>a&&h[1
  if(g>0){hat=g;try{localStorage.setItem('py5-hat',g)}catch{}toast(['선물 도착: '+GAMES.hats[g][0],'로봇에 씌웠습니다'],1);setTimeout(()=>GAMES.snd('gift'),500)}return g>0}
 // 로봇 친구의 말풍선과 힌트 단추
 const talk=(t,c='',tip='')=>`<div class="talk"><span class="bud" id="qbud">${GAMES.bud(hat,c)}</span><p class="gsay ${c}" id="qsay" role="status">${t}</p>${tip?`<button class="tipb" id="qtip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0v0h-7z"/></svg>힌트</button>`:''}</div>`;
+// 아직 배우지 않은 말: 누르면 로봇이 뜻을 말해 줍니다(words.js)
+const nws=(src,c)=>{const L=WORDS.of(src,c);return L.length?`<div class="nws"><span>새로 나온 말</span>${L.map(w=>`<button data-nw="${w}">${esc(WORDS.name(w))}</button>`).join('')}</div>`:''};
 const tell=(t,c)=>{const e=document.getElementById('qsay');if(e){e.textContent=t;e.className='gsay '+c;document.getElementById('qbud').innerHTML=GAMES.bud(hat,c)}},shake=b=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')};
 const starb=()=>`<span id="gstar" aria-label="별 ${stars2()}개">${STARI}<b>${stars2()}</b></span><button id="gsnd" aria-pressed="${!GAMES.mute}" aria-label="소리">${sndi()}</button>`;
 const STARI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L12 16.900 6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></svg>',sndi=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="${GAMES.mute?'M16 9.500l5 5M21 9.500l-5 5':'M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11'}"/></svg>`;
@@ -593,7 +597,7 @@ function quiz(){const q=find(V.ids[V.i]),D=V.done,ok=D&&right(q),cut=V.cut||[];l
  <p class="kind">${q.t==="order"?"올바른 순서와 해설":"한 줄씩 보기"}</p><dl>${q.c.map(l=>l.replace('___',q.t==='fill'?q.o[0]:'___')).map((l,i)=>q.e[i]?`<dt>${esc(l)}</dt><dd>${esc(q.e[i])}</dd>`:'').join('')}</dl>${!q.x&&can(chap(q))?wbtn('q'):''}${ok?'':`<button class="sub look" data-look="${chap(q)}">${chap(q)+1}장 개념 다시 보기</button>`}</section>`:'';
  const ask=V.easy&&!V.tipd?'하나는 제가 지워 뒀어요. 천천히 골라 봐요.':q.t==='order'?V.seq.length?'좋아요! 다음 줄은 무엇일까요?':'어느 줄이 가장 먼저일까요?':q.t==='bug'?'이상한 줄을 눌러 보세요.':'맞는 답을 눌러 보세요.',word=ok?V.run>2?V.run+'문제 연속 정답! 대단해요':'맞았어요!':q.t==='order'?'완성했어요. 헷갈린 순서는 복습에 넣어 둘게요.':'괜찮아요. 초록색이 정답이에요. 복습에 넣어 둘게요.';
  return `<main><div class="bar"><button id="quit" aria-label="닫기">${ic('x')}</button><div><i style="width:${(V.i+D)/V.ids.length*100}%"></i></div><span aria-label="${V.ids.length}문제 중 ${V.i+1}번째">${V.i+1}/${V.ids.length}</span>${starb()}</div>
- <div class="qz ${D&&!q.o?'flat':''}"><div class="qmid"><p class="tag">${q.x?'도구 사용법':KIND[q.t][0]} · ${chap(q)+1}장${q.g?' · 새 문제':''}</p><h2 tabindex="-1">${esc(q.q||KIND[q.t][1])}</h2>${q.t==='bug'?b:top}</div><div class="qdock" id="qdock">${D?'':talk(ask,'',V.t===undefined&&!V.tipd)}${q.t==='bug'?'':b}</div></div>${fb}
+ <div class="qz ${D&&!q.o?'flat':''}"><div class="qmid"><p class="tag">${q.x?'도구 사용법':KIND[q.t][0]} · ${chap(q)+1}장${q.g?' · 새 문제':''}</p><h2 tabindex="-1">${esc(q.q||KIND[q.t][1])}</h2>${D?'':nws(q.c.join('\n'),chap(q))}${q.t==='bug'?b:top}</div><div class="qdock" id="qdock">${D?'':talk(ask,'',V.t===undefined&&!V.tipd)}${q.t==='bug'?'':b}</div></div>${fb}
  ${D?`<div class="sheet">${talk(word,ok?'good':'no')}<button class="go" id="next">${V.i+1<V.ids.length?'다음 문제':'결과 보기'}</button></div>`:''}</main>`}
 // 에러 사전: 앱이 쓰는 우리말 풀이와, 그 에러가 나는 '자주 하는 실수'를 함께 보여줍니다
 const errs=w=>{const L=Object.entries(ERR).filter(([k,x])=>/Error$/.test(k)&&(k+x.join(' ')+' 에러 오류 error').toLowerCase().includes(w));return L.length?`<h2>에러 메시지</h2>${L.map(([k,[h,t]])=>{const c=OOPS.findIndex(a=>a.some(o=>o[1]===k)),o=OOPS[c]?.find(o=>o[1]===k);return `<section class="ref"><h3>${k}</h3><p><b>${h}.</b> ${esc(t)}</p>${o?`<p class="kind">이런 코드에서 납니다 (${c+1}장)</p><div class="code">${lines(o[0])}</div><p class="kind">고친 코드</p><div class="code">${lines(o[2])}</div>`:''}</section>`}).join('')}`:''};
@@ -627,7 +631,7 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
  if(d.g){V={v:'play',g:d.g};return draw(1)}
  if(d.hat){hat=+d.hat;try{localStorage.setItem('py5-hat',hat)}catch{}return draw()}
  if(d.test){const i=+d.test,s=STAGE[i];start(fresh(CH.map((_,c)=>c).slice(s.a,s.z),10),s.n+' 단계 시험');V.t=i;return}
- if(d.p)return tap(+d.p,b);if(d.ln)return picl(+d.ln,b);
+ if(d.nw){const[t,x,r,y]=WORD[d.nw];GAMES.snd('tap');tell(t+(x?` 예: ${y||x}${r?` → ${r}`:''}`:''),'');return}if(d.p)return tap(+d.p,b);if(d.ln)return picl(+d.ln,b);
  ({today,lrun(){V.ran=1;GAMES.snd('good');draw();document.querySelector('.card1 .res')?.scrollIntoView({block:'center',behavior:'smooth'})},lnext(){lgo((V.p||0)+1)},loops(){lgo((V.p||0)+1)},lprev(){lgo(V.p-1)},lgo(){document.getElementById(V.from?'backm':'solve').click()},qtip(){V.v==='mis'?tipm():tipq()},gsnd(){GAMES.mute=!GAMES.mute;try{localStorage.setItem('py5-snd',GAMES.mute?'0':'1')}catch{}b.innerHTML=sndi();b.setAttribute('aria-pressed',!GAMES.mute);GAMES.snd('tap')},
   review(){start(shuf(wrong()).slice(0,10).map(q=>q.id),'틀린 문제 복습')},
   solve(){const{ids,title,st,c}=V;gain(()=>{if(!P.les.includes(c))P.les.push(c)});save();start(ids,title);if(st!==undefined)V.st=st},
